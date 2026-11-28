@@ -10,6 +10,7 @@
 Each PR branches from reviewed main and remains unmerged until owner review. Prefer working vertical slices over large speculative frameworks. Vitest, React Testing Library, Workers integration and Playwright introduced as needed. Record test results and limitations in PRs.
 
 ## Location roadmap
+- Daily itinerary includes a collapsible saved-place list and direct add-to-selected-day action; create missing day automatically. Map view should toggle scheduled and other saved places.
 - Saved places with English/local addresses, coordinates and navigation links; link activities to saved places.
 - Place search/autocomplete and interactive destination/day maps; evaluate provider terms and costs before choosing.
 
