@@ -27,7 +27,7 @@ export function LiveApp(){
  <Route index element={trip?<><TripHero trip={trip} today={localDate()}/><Link to="/explore">Explore destinations</Link><Link to="/lists">Packing and pre-trip tasks</Link></>:unavailable}/>
  <Route path="trips" element={manage}/>
  <Route path="explore" element={trip?<ExplorePage trip={trip}/>:unavailable}/>
- <Route path="explore/:destinationId" element={trip?<DestinationPage trip={trip}/>:unavailable}/>
+ <Route path="explore/:destinationId" element={trip?<DestinationPage trip={trip} demo={false} readOnly={record?.role==='viewer'} currencies={Object.fromEntries(destinations.map(d=>[d.id,d.currency]))}/>:unavailable}/>
  <Route path="lists" element={record&&subject?<LiveListsPage key={JSON.stringify([subject,record.id])} scope={{accountId:subject,tripId:record.id}} readOnly={record.role==='viewer'}/>:unavailable}/>
  <Route path="*" element={<EmptyState title="Coming soon" description="This feature is not connected to your private trip yet."/>}/>
  </Route></Routes>;
