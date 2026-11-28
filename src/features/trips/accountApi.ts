@@ -1,0 +1,19 @@
+import type {Role,TripRecord,DestinationRecord} from '../../../shared/types/core';
+export type Account={id:string;subject:string};
+export type MemberTrip=TripRecord&{role:Role};
+export function accountApi(fetcher:typeof fetch=fetch){
+ async function read<T>(path:string,init?:RequestInit):Promise<T>{
+  const response=await fetcher(path,{...init,credentials:'same-origin',cache:'no-store',redirect:'error'});
+  if(!response.ok)throw new Error('Account request failed ('+response.status+')');
+  return response.json() as Promise<T>;
+ }
+ return {
+  async initialize():Promise<Account>{
+   const account=await read<Account>('/api/account',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
+   if(typeof account?.id!=='string'||!account.id||typeof account.subject!=='string'||!account.subject)throw new Error('Invalid account');
+   return account;
+  },
+  async trips():Promise<MemberTrip[]>{const result=await read<{trips:MemberTrip[]}>('/api/trips');if(!Array.isArray(result?.trips))throw new Error('Invalid trips');return result.trips;},
+  async destinations(tripId:string):Promise<DestinationRecord[]>{const result=await read<{destinations:DestinationRecord[]}>('/api/trips/'+encodeURIComponent(tripId)+'/destinations');if(!Array.isArray(result?.destinations))throw new Error('Invalid destinations');return result.destinations;}
+ };
+}
