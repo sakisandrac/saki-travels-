@@ -1,3 +1,4 @@
+import type {DestinationWrite} from '../../../shared/destinationValidation';
 import type {NewTrip} from '../../../shared/tripValidation';
 import type {Role,TripRecord,DestinationRecord} from '../../../shared/types/core';
 export type Account={id:string;subject:string};
@@ -20,6 +21,11 @@ export function accountApi(fetcher:typeof fetch=fetch){
    return result.id;
   },
   async trips():Promise<MemberTrip[]>{const result=await read<{trips:MemberTrip[]}>('/api/trips');if(!Array.isArray(result?.trips))throw new Error('Invalid trips');return result.trips;},
+  async saveDestination(tripId:string,id:string,value:DestinationWrite):Promise<number>{
+   const result=await read<{id:string;version:number}>('/api/trips/'+encodeURIComponent(tripId)+'/destinations/'+encodeURIComponent(id),{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(value)});
+   if(result?.id!==id||result.version!==value.baseVersion+1)throw new Error('Invalid destination response');
+   return result.version;
+  },
   async destinations(tripId:string):Promise<DestinationRecord[]>{const result=await read<{destinations:DestinationRecord[]}>('/api/trips/'+encodeURIComponent(tripId)+'/destinations');if(!Array.isArray(result?.destinations))throw new Error('Invalid destinations');return result.destinations;}
  };
 }
