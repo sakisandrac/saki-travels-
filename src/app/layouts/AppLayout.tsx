@@ -4,7 +4,7 @@ import { navigation } from '../navigation';
 export function AppLayout() {
   return <div className="shell">
     <a className="skip-link" href="#main">Skip to content</a>
-    <header><Link className="brand" to="/">saki travels <Heart size={20} aria-hidden="true"/></Link><span className="demo">Demo trip</span></header>
+    <header><Link className="brand" to="/">saki travels <Heart size={20} aria-hidden="true"/></Link><Link className="demo" to="/trips">My trips · Demo</Link></header>
     <main id="main" tabIndex={-1}><Outlet/></main>
     <nav aria-label="Main navigation">{navigation.map(({path,label,icon:Icon})=><NavLink key={path} to={path} end={path==='/'}><Icon size={22} aria-hidden="true"/><span>{label}</span></NavLink>)}</nav>
   </div>;
