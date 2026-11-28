@@ -1,7 +1,15 @@
 {
   "name": "saki-travels",
   "compatibility_date": "2026-11-28",
-  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
-,
-  "previews": {}
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api",
+      "/api/*"
+    ]
+  },
+  "previews": {},
+  "main": "worker/index.ts"
 }

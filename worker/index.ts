@@ -1,0 +1,19 @@
+import { authenticate, type AccessConfig, type Authenticate } from './auth/access';
+import { json } from './http';
+type Env = AccessConfig & { ASSETS: { fetch(request: Request): Promise<Response> } };
+
+export function createHandler(verify: Authenticate = authenticate) {
+  return async (request: Request, env: Env): Promise<Response> => {
+    const path = new URL(request.url).pathname;
+    if (path !== '/api' && !path.startsWith('/api/')) return env.ASSETS.fetch(request);
+    if (!env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) return json({ error: 'Authentication not configured' }, 503);
+    const identity = await verify(request, env);
+    if (!identity) return json({ error: 'Unauthorized' }, 401);
+    if (path === '/api/me') {
+      if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
+      return json({ email: identity.email, subject: identity.subject });
+    }
+    return json({ error: 'Not found' }, 404);
+  };
+}
+export default { fetch: createHandler() };
