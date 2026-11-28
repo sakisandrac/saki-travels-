@@ -7,7 +7,8 @@ test('checklist migration enforces trip and item constraints',()=>{
  try{
  db.exec('PRAGMA foreign_keys=ON');
  for(const name of ['0001_core.sql','0002_checklists.sql'])db.exec(readFileSync(new URL('../../migrations/'+name,import.meta.url),'utf8'));
- db.exec("INSERT INTO trips(id,name,start_date,end_date) VALUES('t','Demo','2027-01-01','2027-01-02')");
+ db.exec("INSERT INTO users(id,access_subject,email) VALUES('u','subject','demo@example.com')");
+ db.exec("INSERT INTO trips(id,name,start_date,end_date,created_by,updated_by) VALUES('t','Demo','2027-01-01','2027-01-02','u','u')");
  const insert=db.prepare("INSERT INTO checklist_items(trip_id,id,kind,name,category,owner,quantity,location) VALUES(?,?,'packing','Passport','Essentials','Me',?,'Purse')");
  insert.run('t','a',1);
  assert.equal(db.prepare("SELECT version FROM checklist_items").get().version,1);
