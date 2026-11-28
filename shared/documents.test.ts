@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';
+import {validDocument,MAX_DOCUMENT_BYTES} from './documents';
+describe('document validation',()=>{it('accepts PDF signature',()=>expect(validDocument(new TextEncoder().encode('%PDF-1.7'),'application/pdf')).toBe(true));it('rejects mismatched type',()=>expect(validDocument(new Uint8Array([255,216,255]),'image/png')).toBe(false));it('rejects SVG',()=>expect(validDocument(new TextEncoder().encode('<svg/>'),'image/svg+xml')).toBe(false));it('rejects oversized content',()=>expect(validDocument(new Uint8Array(MAX_DOCUMENT_BYTES+1),'application/pdf')).toBe(false));});
