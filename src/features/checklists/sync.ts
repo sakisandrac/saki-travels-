@@ -19,12 +19,12 @@ export async function cachedChecklist(scope:Scope,db:OfflineDatabase=offlineDb):
  return rows.map(r=>r.record as StoredItem);
 }
 export function queueChecklist(scope:Scope,item:StoredItem,db:OfflineDatabase=offlineDb){return queueEdit(scope,entity,item,db);}
-// One explicit attempt. Ambiguous failures remain queued; no automatic retries until receipts exist.
+// Explicit retries reuse the persisted mutation ID.
 export async function flushChecklist(scope:Scope,api:Api=checklistApi(),db:OfflineDatabase=offlineDb):Promise<'saved'|'conflict'|'pending'>{
  for(const mutation of (await pendingEdits(scope,db)).filter(m=>m.entity===entity)){
   const item=mutation.record as StoredItem;
   let version:number;
-  try{version=await api.write(scope,{item,baseVersion:mutation.baseVersion,deleted:item.deletedAt!==null});}
+  try{version=await api.write(scope,{item,baseVersion:mutation.baseVersion,deleted:item.deletedAt!==null},mutation.id);}
   catch(error){return error instanceof ChecklistApiError&&error.status===409?'conflict':'pending';}
   await db.transaction('rw',db.records,db.mutations,async()=>{
    if(!await db.mutations.get(mutation.id))return;

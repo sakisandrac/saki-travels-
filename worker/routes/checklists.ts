@@ -13,7 +13,9 @@ export async function checklistRoutes(request:Request,db:Database|undefined,subj
     const value=await request.json().catch(()=>null);
     const write=parseChecklistWrite(value);
     if(!write)return json({error:'Invalid checklist item'},400);
-    const status=await writeChecklist(db,subject,match[1],write);
+    const mutationId=request.headers.get('Idempotency-Key');
+    if(!mutationId||!/^[a-zA-Z0-9_-]{1,128}$/.test(mutationId))return json({error:'Invalid mutation ID'},400);
+    const status=await writeChecklist(db,subject,match[1],write,mutationId);
     return status===200||status===201?json({version:write.baseVersion+1},status):json({error:status===409?'Version conflict':status===403?'Forbidden':'Not found'},status);
   }
   const items=await listChecklist(db,subject,match[1]);
