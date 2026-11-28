@@ -1,0 +1,3 @@
+# Persistent trip creation
+POST /api/trips accepts name, startDate and endDate. The verified Access subject must have an initialized account. D1 batch executes trip insertion, creator admin membership and default checklist seeding atomically. The same shared template and date validation are used by the demo and server. All items start unchecked. No new migration is needed beyond existing migrations.
+The client method is not mounted in the demo UI. Destination writes, trip editing, invitations and persistent UI remain pending. Trip creation is not yet idempotent: do not automatically retry a failed or ambiguous creation; reload the trip list first. Verify actual D1 batch behavior in integration tests before activation. No production records were created.
