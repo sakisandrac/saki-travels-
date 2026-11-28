@@ -1,3 +1,4 @@
+import { accountRoutes } from './routes/account';
 import { checklistRoutes } from './routes/checklists';
 import { authenticate, type AccessConfig, type Authenticate } from './auth/access';
 import { json } from './http';
@@ -17,7 +18,7 @@ export function createHandler(verify: Authenticate = authenticate) {
       return json({ email: identity.email, subject: identity.subject });
     }
     try {
-      return await checklistRoutes(request, env.DB, identity.subject) ?? await tripRoutes(request, env.DB, identity.subject) ?? json({ error: 'Not found' }, 404);
+      return await accountRoutes(request, env.DB, identity) ?? await checklistRoutes(request, env.DB, identity.subject) ?? await tripRoutes(request, env.DB, identity.subject) ?? json({ error: 'Not found' }, 404);
     } catch {
       return json({ error: 'Internal server error' }, 500);
     }
