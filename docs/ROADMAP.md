@@ -26,3 +26,8 @@ Each PR branches from reviewed main and remains unmerged until owner review. Pre
 ## Streamlined v1 delivery
 - Place search, interactive maps, one reusable booking interface, private documents, simple expenses/currency, homepage, verified production authentication and migrations, essential offline/PWA and end-to-end polish.
 - Bring production setup forward before private data entry; use email allowlist and simple membership setup. Defer advanced invitations, live collaboration, route optimization, push notifications and advanced expense splitting.
+
+## Essential offline UX (required for v1)
+- Shared connectivity hook and offline banner; distinguish offline from provider/server failure, with retry controls.
+- Maps: explicit offline fallback to cached saved addresses; retry tiles when connected. Place search: explain internet requirement and retain manual entry.
+- Display cached itinerary/bookings/lists only when actually downloaded; show connection-required empty state otherwise. Pending edits and sync status must be truthful. Do not claim external navigation works offline unless downloaded separately.
