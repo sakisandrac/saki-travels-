@@ -5,7 +5,7 @@
 4. Verify Cloudflare Access on all URLs, provision D1 and R2 as needed, migrations and role middleware. Verify free-tier/billing and deployment settings with owner.
 5. Offline vertical slice: IndexedDB, service worker, snapshot/change/mutation sync, conflicts and status. Test one checklist end-to-end before expanding.
 6. Core features in small PRs: trips/destinations, itinerary/places, bookings, packing/tasks, documents.
-7. Shopping, expenses, currency, countdown/today view.
+7. Expenses, currency, countdown/today view.
 8. Mobile/foldable/desktop, real iOS offline, authorization and timezone tests; populate real data only after security verification; invite family.
 Each PR branches from reviewed main and remains unmerged until owner review. Prefer working vertical slices over large speculative frameworks. Vitest, React Testing Library, Workers integration and Playwright introduced as needed. Record test results and limitations in PRs.
 
@@ -14,6 +14,7 @@ Each PR branches from reviewed main and remains unmerged until owner review. Pre
 - Place search/autocomplete and interactive destination/day maps; evaluate provider terms and costs before choosing.
 
 ## Backlog (deferred by owner)
+- Dedicated shopping wishlist; saved shops and place notes remain available. No Shopping destination tab in v1.
 - Dedicated show-taxi-driver interface. Local-language addresses remain in scope.
 - Create, edit and save reusable custom packing templates. Built-in templates and individual item editing remain available.
 
