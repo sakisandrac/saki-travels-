@@ -1,3 +1,5 @@
+import {PlacesMap} from '../places/PlacesMap';
+import {mapPins} from '../places/mapPins';
 import type {SavedPlace} from '../../../shared/types/places';
 import {activityDraft} from '../places/location';
 import {useEffect,useRef,useState,type FormEvent} from 'react';
@@ -14,7 +16,7 @@ export function ItineraryPanel({destination,demo=true,readOnly=false,currency='J
  const [data,setData]=useState<Itinerary>(()=>demo?sample(destination):empty),[ready,setReady]=useState(demo),[busy,setBusy]=useState(false),[error,setError]=useState(''),[date,setDate]=useState(destination.arrivalDate),[editing,setEditing]=useState<string|null>(null);
  const [draft,setDraft]=useState<ReturnType<typeof activityDraft>|null>(null);
  useEffect(()=>{if(placeDraft&&!readOnly&&ready&&!busy){setDraft(activityDraft(placeDraft));setDate('unscheduled');setEditing('new');onDraftConsumed?.();}},[placeDraft,readOnly,ready,busy,onDraftConsumed]);
- const [showPlaces,setShowPlaces]=useState(true);
+ const [showPlaces,setShowPlaces]=useState(true),[showMap,setShowMap]=useState(false),[includeOther,setIncludeOther]=useState(false);
  const lock=useRef(false);
  const api=itineraryApi(destination.id);
  const dates=itineraryDates(destination.arrivalDate,destination.departureDate);
@@ -31,6 +33,7 @@ export function ItineraryPanel({destination,demo=true,readOnly=false,currency='J
  return <><h2>Itinerary ♡</h2>{demo&&<p className="preview-note">Demo · changes reset when leaving this screen.</p>}{error&&<p role="alert">{error}</p>}{!demo&&<button disabled={busy} onClick={()=>void run(async()=>{setData(await api.load());setReady(true);})}>Refresh itinerary</button>}
  {!ready?<p role="status">Connect to load itinerary.</p>:<fieldset disabled={busy} className="editor-form"><FormField label="Day"><select value={date} onChange={e=>{setDate(e.target.value);setEditing(null);setDraft(null);}}>{dates.map(d=><option key={d}>{d}</option>)}<option value="unscheduled">Unscheduled ideas</option></select></FormField>
  {date!=='unscheduled'&&<Card><h3>{day?.title||date}</h3><p>{day?.notes}</p>{!readOnly&&<button onClick={()=>setEditing('day')}>{day?'Edit day':'Plan this day'}</button>}{editing==='day'&&<form className="editor-form" onSubmit={submitDay}><FormField label="Day title"><input name="title" maxLength={150} defaultValue={day?.title}/></FormField><FormField label="Notes"><textarea name="notes" maxLength={2000} defaultValue={day?.notes}/></FormField><button>Save day</button></form>}</Card>}
+ <button type="button" onClick={()=>setShowMap(v=>!v)}>{showMap?'Hide map':'Show day map'}</button>{showMap&&<><label><input type="checkbox" checked={includeOther} onChange={e=>setIncludeOther(e.target.checked)}/> Include other saved places</label><PlacesMap pins={mapPins(places,visible,includeOther)}/></>}
  {visible.map(a=><Card key={a.id}><strong>{a.title}</strong><p>{a.startTime??'Flexible'}{a.endTime?' – '+a.endTime:''} · {a.status}</p>{a.address&&<p>{a.address} · <a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.address)} target="_blank" rel="noreferrer">Map</a></p>}{a.estimatedCostMinor!==null&&<p>{a.currency} {a.estimatedCostMinor} minor units</p>}<p>{a.notes}</p>{!readOnly&&<button onClick={()=>setEditing(a.id)}>Edit activity</button>}</Card>)}
  {!visible.length&&<p>No activities yet.</p>}{!readOnly&&(day||date==='unscheduled')&&<button onClick={()=>{setDraft(null);setEditing('new');}}>+ Add activity</button>}
  {!readOnly&&(editing==='new'||activity)&&<Card><form key={editing+(draft?.title??"")} className="editor-form" onSubmit={submitActivity}><FormField label="Activity"><input name="title" required maxLength={150} defaultValue={activity?.title??draft?.title}/></FormField><FormField label="Day"><select name="dayId" defaultValue={activity?.dayId??day?.id??''}><option value="">Unscheduled</option>{data.days.map(d=><option key={d.id} value={d.id}>{d.date}</option>)}</select></FormField>
