@@ -4,7 +4,7 @@ import type {Database} from '../db/types';
 const item={id:'a',name:'Passport',category:'Essentials',owner:'Me',kind:'packing',quantity:1,location:'Purse',notes:'',done:false};
 function fixture(role:string,success=true){
  const all=vi.fn().mockResolvedValueOnce({results:role?[{role}]:[]}).mockResolvedValueOnce({results:success?[{version:2}]:[]});
- const bind=vi.fn(()=>({all}));const prepare=vi.fn(()=>({bind}));const db:Database={prepare};return {db,all,bind,prepare};
+ const bind=vi.fn((..._values:string[])=>({all}));const prepare=vi.fn((_sql:string)=>({bind}));const db:Database={prepare};return {db,all,bind,prepare};
 }
 const request=(baseVersion=1,record:unknown=item,deleted=false)=>new Request('https://example.com/api/trips/t/checklists',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({baseVersion,item:record,deleted})});
 describe('checklist writes',()=>{
