@@ -1,3 +1,4 @@
+import {LiveApp} from './LiveApp';
 import { ListsPage } from '../features/checklists/pages/ListsPage';
 import { defaultItems } from '../features/checklists/templates';
 import type { Item } from '../features/checklists/types';
@@ -10,7 +11,8 @@ import { EmptyState } from '../components/ui/EmptyState';
 import { HomePage } from '../features/trips/pages/HomePage';
 import { ExplorePage, DestinationPage } from '../features/trips/pages/ExplorePage';
 import { demoTrip } from '../features/trips/demoTrip';
-export function App() {
+export function App(){return import.meta.env.VITE_LIVE_TRIPS==='true'?<LiveApp/>:<DemoApp/>;}
+function DemoApp() {
   const [trips,setTrips]=useState<Trip[]>([demoTrip]);
   const [lists,setLists]=useState<Record<string,Item[]>>(()=>({[demoTrip.id]:defaultItems()}));
   const [selected,setSelected]=useState(demoTrip.id);
