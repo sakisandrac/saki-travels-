@@ -27,9 +27,9 @@ export function checklistApi(fetcher:typeof fetch=fetch){
     return {...parsed.item,version:i.version,deletedAt:null};
    });
   },
-  async write(scope:Scope,write:ChecklistWrite):Promise<number>{
+  async write(scope:Scope,write:ChecklistWrite,mutationId:string):Promise<number>{
    await verify(scope);
-   const result=await json(path(scope),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(write)}) as {version?:number};
+   const result=await json(path(scope),{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':mutationId},body:JSON.stringify(write)}) as {version?:number};
    if(result?.version!==write.baseVersion+1)throw new Error('Invalid write response');
    return result.version;
   }
