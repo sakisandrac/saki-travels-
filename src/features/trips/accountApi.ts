@@ -1,3 +1,4 @@
+import type {NewTrip} from '../../../shared/tripValidation';
 import type {Role,TripRecord,DestinationRecord} from '../../../shared/types/core';
 export type Account={id:string;subject:string};
 export type MemberTrip=TripRecord&{role:Role};
@@ -12,6 +13,11 @@ export function accountApi(fetcher:typeof fetch=fetch){
    const account=await read<Account>('/api/account',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});
    if(typeof account?.id!=='string'||!account.id||typeof account.subject!=='string'||!account.subject)throw new Error('Invalid account');
    return account;
+  },
+  async createTrip(trip:NewTrip):Promise<string>{
+   const result=await read<{id:string}>('/api/trips',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(trip)});
+   if(typeof result?.id!=='string'||!result.id)throw new Error('Invalid trip ID');
+   return result.id;
   },
   async trips():Promise<MemberTrip[]>{const result=await read<{trips:MemberTrip[]}>('/api/trips');if(!Array.isArray(result?.trips))throw new Error('Invalid trips');return result.trips;},
   async destinations(tripId:string):Promise<DestinationRecord[]>{const result=await read<{destinations:DestinationRecord[]}>('/api/trips/'+encodeURIComponent(tripId)+'/destinations');if(!Array.isArray(result?.destinations))throw new Error('Invalid destinations');return result.destinations;}

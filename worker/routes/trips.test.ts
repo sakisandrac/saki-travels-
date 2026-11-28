@@ -10,7 +10,7 @@ function fakeDb(rows: unknown[][]) {
 }
 describe('trip routes',()=>{
   it('returns 503 without binding',async()=>expect((await tripRoutes(req(),undefined,'s1'))?.status).toBe(503));
-  it('rejects writes',async()=>expect((await tripRoutes(req('/api/trips','POST'),undefined,'s1'))?.status).toBe(405));
+  it('rejects writes',async()=>expect((await tripRoutes(req('/api/trips','PUT'),undefined,'s1'))?.status).toBe(405));
   it('lists trips using verified subject',async()=>{
     const {db,bind}=fakeDb([[{id:'t1',role:'viewer'}]]);
     expect(await (await tripRoutes(req(),db,'s1'))?.json()).toEqual({trips:[{id:'t1',role:'viewer'}]});
