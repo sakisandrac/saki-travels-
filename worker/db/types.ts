@@ -1,8 +1,5 @@
-// Minimal structural subset of the D1 binding used by read queries.
+export interface BoundStatement {all<T>():Promise<{results:T[]}>;}
 export interface Database {
-  prepare(sql: string): {
-    bind(...values: string[]): {
-      all<T>(): Promise<{ results: T[] }>;
-    };
-  };
+ prepare(sql:string):{bind(...values:string[]):BoundStatement};
+ batch?(statements:BoundStatement[]):Promise<unknown>;
 }
