@@ -8,3 +8,10 @@
 7. Shopping, expenses, currency, taxi address, countdown/today view.
 8. Mobile/foldable/desktop, real iOS offline, authorization and timezone tests; populate real data only after security verification; invite family.
 Each PR branches from reviewed main and remains unmerged until owner review. Prefer working vertical slices over large speculative frameworks. Vitest, React Testing Library, Workers integration and Playwright introduced as needed. Record test results and limitations in PRs.
+
+## Backlog (deferred by owner)
+- Create, edit and save reusable custom packing templates. Built-in templates and individual item editing remain available.
+
+## Checklist persistence slice
+- First: versioned checklist schema and authenticated member-scoped read API.
+- Next: authorized version-checked writes, idempotency, bootstrap and offline reconciliation. The current UI remains demo-only until these and Access verification are complete.
