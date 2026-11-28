@@ -1,0 +1,5 @@
+{
+  "name": "saki-travels",
+  "compatibility_date": "2026-11-28",
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+}
