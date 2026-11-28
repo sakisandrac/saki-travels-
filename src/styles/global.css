@@ -59,3 +59,11 @@ nav a.active { color: var(--rose); font-weight: 700; }
 .editor-form input,.editor-form textarea,.form-field select { width:100%; min-width:0; min-height:44px; font:inherit; font-size:16px; color:var(--ink); background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px; }
 .editor-form button,.editor-actions button,.editor-stack>button { min-height:44px; font:inherit; color:var(--rose); background:var(--sakura); border:1px solid var(--border); border-radius:12px; padding:10px 16px; cursor:pointer; }
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid var(--rose); outline-offset:2px; }
+
+.checklist-item + .checklist-item { border-top:1px solid var(--border); }
+.checklist-row { display:flex; align-items:center; gap:8px; justify-content:space-between; min-height:48px; }
+.checklist-row label { display:flex; align-items:center; gap:10px; flex:1; min-width:0; min-height:44px; }
+.checklist-row input { width:20px; height:20px; flex-shrink:0; accent-color:var(--rose); }
+.checklist-row button { min-height:44px; border:0; background:transparent; color:var(--rose); font:inherit; cursor:pointer; }
+.checked-item { text-decoration:line-through; color:var(--muted); }
+.editor-actions button[aria-pressed=true] { background:var(--rose); color:white; }
