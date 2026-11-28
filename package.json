@@ -10,7 +10,11 @@
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",
     "test": "vitest run --exclude 'tests/database/**' && npm run test:db",
-    "test:db": "node --test tests/database/*.test.mjs"
+    "test:db": "node --test tests/database/*.test.mjs",
+    "deploy:production": "npm run build && wrangler deploy --config wrangler.production.jsonc",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local --config wrangler.production.jsonc",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote --config wrangler.production.jsonc",
+    "test:d1": "node tests/database/local-d1.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
