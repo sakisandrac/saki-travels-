@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",
-    "test": "vitest run"
+    "test": "vitest run --exclude 'tests/database/**' && npm run test:db",
+    "test:db": "node --test tests/database/*.test.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",

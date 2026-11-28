@@ -1,4 +1,5 @@
-export type Role = 'admin' | 'editor' | 'viewer';
+import type { Role } from '../../shared/types/core';
+export type { Role } from '../../shared/types/core';
 export type Permission = 'read' | 'edit' | 'manage';
 export function can(role: Role | null, permission: Permission): boolean {
   if (role === 'admin') return true;
