@@ -1,0 +1,4 @@
+import {describe,it,expect} from 'vitest';
+import {parseBooking} from './bookings';
+const v={kind:'flight',title:'Flight',startDate:'2027-01-03',startTime:'17:00',startZone:'Asia/Tokyo',endDate:'2027-01-03',endTime:'10:00',endZone:'America/Denver',provider:'',reference:'',origin:'',destination:'',address:'',details:'',notes:'',baseVersion:0,deleted:false};
+describe('bookings',()=>{it('allows cross-zone local dates and times',()=>expect(parseBooking(v)).not.toBeNull());it('rejects reversed same-zone times',()=>expect(parseBooking({...v,endZone:v.startZone})).toBeNull());it('rejects invalid zone',()=>expect(parseBooking({...v,startZone:'wrong'})).toBeNull());it('rejects invalid date',()=>expect(parseBooking({...v,startDate:'2027-02-30'})).toBeNull());it('allows date-only reservation',()=>expect(parseBooking({...v,kind:'reservation',startTime:'',endDate:'',endTime:'',endZone:''})).not.toBeNull());});

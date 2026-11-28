@@ -1,3 +1,4 @@
+import {bookingRoutes} from './routes/bookings';
 import {placeSearch} from './routes/placeSearch';
 import {placeRoutes} from './routes/places';
 import {itineraryRoutes} from './routes/itinerary';
@@ -21,7 +22,7 @@ export function createHandler(verify: Authenticate = authenticate) {
       return json({ email: identity.email, subject: identity.subject });
     }
     try {
-      return await accountRoutes(request, env.DB, identity) ?? await checklistRoutes(request, env.DB, identity.subject) ?? await placeSearch(request,env.DB,identity.subject,env.GEOAPIFY_API_KEY) ?? await placeRoutes(request, env.DB, identity.subject) ?? await itineraryRoutes(request, env.DB, identity.subject) ?? await tripRoutes(request, env.DB, identity.subject) ?? json({ error: 'Not found' }, 404);
+      return await accountRoutes(request, env.DB, identity) ?? await bookingRoutes(request,env.DB,identity.subject) ?? await checklistRoutes(request, env.DB, identity.subject) ?? await placeSearch(request,env.DB,identity.subject,env.GEOAPIFY_API_KEY) ?? await placeRoutes(request, env.DB, identity.subject) ?? await itineraryRoutes(request, env.DB, identity.subject) ?? await tripRoutes(request, env.DB, identity.subject) ?? json({ error: 'Not found' }, 404);
     } catch {
       return json({ error: 'Internal server error' }, 500);
     }
