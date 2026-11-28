@@ -1,0 +1,23 @@
+{
+  "name": "saki-travels",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api",
+      "/api/*"
+    ]
+  },
+  "main": "worker/index.ts",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "saki-travels-db",
+      "database_id": "3187f009-4512-470b-b18e-ee895ac74c12",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "preview_urls": false
+}
