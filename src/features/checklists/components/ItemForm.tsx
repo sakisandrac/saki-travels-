@@ -1,0 +1,20 @@
+import {useState,type FormEvent} from 'react';
+import {FormField} from '../../../components/ui/FormField';
+import {owners,locations,type Item,type Kind,type Owner} from '../types';
+export function ItemForm({item,kind,owner,onSave,onCancel}:{item?:Item;kind:Kind;owner:Owner;onSave:(item:Item)=>void;onCancel:()=>void}){
+  const [error,setError]=useState('');
+  function submit(e:FormEvent<HTMLFormElement>){
+    e.preventDefault();const data=new FormData(e.currentTarget);const get=(k:string)=>String(data.get(k)??'').trim();
+    const name=get('name'),category=get('category'),quantity=kind==='packing'?Number(get('quantity')):1;
+    if(!name||!category||!Number.isSafeInteger(quantity)||quantity<1){setError('Enter a name, category and valid quantity.');return;}
+    onSave({id:item?.id??crypto.randomUUID(),kind,name,category,quantity,owner:get('owner') as Owner,location:kind==='packing'?get('location'):'Not assigned',notes:get('notes'),done:item?.done??false});
+  }
+  return <form className="editor-form" onSubmit={submit}>
+    <FormField label="Item name"><input name="name" required maxLength={150} defaultValue={item?.name}/></FormField>
+    <FormField label="Category"><input name="category" required maxLength={80} defaultValue={item?.category??'Other'}/></FormField>
+    <FormField label="Assigned to"><select name="owner" defaultValue={item?.owner??owner}>{owners.map(o=><option key={o}>{o}</option>)}</select></FormField>
+    {kind==='packing'&&<><FormField label="Quantity"><input name="quantity" type="number" min="1" max="999" required defaultValue={item?.quantity??1}/></FormField><FormField label="Pack in"><select name="location" defaultValue={item?.location??locations[0]}>{locations.map(l=><option key={l}>{l}</option>)}</select></FormField></>}
+    <FormField label="Notes"><textarea name="notes" maxLength={2000} defaultValue={item?.notes}/></FormField>
+    {error&&<p role="alert">{error}</p>}<button type="submit">Save item</button><button type="button" onClick={onCancel}>Cancel</button>
+  </form>;
+}
