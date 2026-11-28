@@ -1,0 +1,3 @@
+# Account initialization
+POST /api/account registers the verified Access subject and email, or returns the existing subject's account ID. It never grants trip membership or links by email alone. Email collisions require administrator review. Access policy must be verified before real use.
+The client adapter initializes an account and retrieves member-scoped trips and destinations. It is not yet mounted in the demo UI. Use the Access subject (not internal user ID) for offline scope. Trip creation, membership invitations, atomic default checklist seeding, authenticated UI state and logout remain separate work. No production accounts or trips are created by this PR.
