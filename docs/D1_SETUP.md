@@ -1,9 +1,9 @@
-# D1 foundation
-This migration establishes users, trips, memberships, destinations and family profiles. No database is provisioned or bound by this PR; no production data is written. The frontend remains fictional. SQL is the canonical schema for now; defer Drizzle until query code needs it to avoid maintaining two schemas prematurely.
-## Provisioning (after review)
-Use a local authenticated Wrangler CLI or Cloudflare dashboard to create separate production and development databases. Example: npx wrangler d1 create saki-travels-db. Do not bind production data to branch previews. Record the returned database ID and add the DB binding in a follow-up reviewed PR; no placeholder IDs in deploy config.
-Apply migrations locally first: npx wrangler d1 migrations apply DB --local (after binding exists). Apply remotely only to the intended database after review: npx wrangler d1 migrations apply DB --remote. Never run remote migrations automatically on branch previews.
-## Tests
-npm run test:db runs the actual SQL in in-memory SQLite using Node 22.13+ (node:sqlite). This is not a D1 runtime integration test. Verify migrations against local Wrangler D1 before remote application.
-## Security and invariants
-Access subject is unique; email is not a substitute for verified subject. No automatic membership grants. Family profiles may have no login; linked users must be members of the same trip. Membership deletion requires unlinking associated profiles first. Future API must enforce active trip membership, prevent removing the last admin, validate ISO dates/timezones/currency, update audit/version fields and enforce soft deletion. No user provisioning, API, sync or private data in this PR. Before real data, verify Access on all hostnames and preview isolation.
+# D1 setup
+Production database: saki-travels-db. Binding: DB.
+The default wrangler.jsonc deliberately has no database binding. Branch previews must continue using that default configuration and npx wrangler preview. Production uses wrangler.production.jsonc, which binds the real database and disables version preview URLs for that deployment. Keep the two configurations aligned when changing shared settings.
+## Deployment
+After merging, set the Cloudflare production deploy command to npx wrangler deploy --config wrangler.production.jsonc. Keep both build commands npm run build and the branch deploy command unchanged. Never use the production config for remote branch previews. Verify bindings and alternate URLs in the dashboard.
+## Migrations
+With Node 22+ and npm install, run npm run test:d1 (isolated temporary local D1 smoke test), then npm run db:migrate:local for persistent local development. After reviewing the migration and authenticating Wrangler (npx wrangler login), run npm run db:migrate:remote once against the intended production database. No automatic remote migrations in CI. Alternatively use Cloudflare's D1 console to execute the reviewed migration only if you also reconcile Wrangler migration tracking; prefer Wrangler.
+## Security
+Verify Cloudflare Access on all reachable production hostnames before entering private data. Branch previews remain demo-only and have no DB binding. No user provisioning or membership bootstrap yet. Local D1 uses local storage, not remote mode. The smoke test verifies migration application and table existence, not full API integration.
