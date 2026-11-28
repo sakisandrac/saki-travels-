@@ -1,0 +1,14 @@
+import type { Database } from '../db/types';
+import { listTrips, listDestinations } from '../db/trips';
+import { json } from '../http';
+
+export async function tripRoutes(request: Request, db: Database | undefined, subject: string): Promise<Response | null> {
+  const path = new URL(request.url).pathname;
+  const match = /^\/api\/trips\/([a-zA-Z0-9_-]{1,128})\/destinations$/.exec(path);
+  if (path !== '/api/trips' && !match) return null;
+  if (request.method !== 'GET') return json({error:'Method not allowed'},405);
+  if (!db) return json({error:'Database not configured'},503);
+  if (!match) return json({trips:await listTrips(db,subject)});
+  const destinations = await listDestinations(db,subject,match[1]);
+  return destinations === null ? json({error:'Not found'},404) : json({destinations});
+}
