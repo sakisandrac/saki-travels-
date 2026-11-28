@@ -1,3 +1,4 @@
+import {BookingsPage} from '../features/bookings/BookingsPage';
 import {LiveApp} from './LiveApp';
 import { ListsPage } from '../features/checklists/pages/ListsPage';
 import { defaultItems } from '../features/checklists/templates';
@@ -23,7 +24,7 @@ function DemoApp() {
     <Route path="explore" element={<ExplorePage trip={trip}/>}/>
     <Route path="explore/:destinationId" element={<DestinationPage trip={trip}/>}/>
     <Route path="trips" element={<ManageTripsPage trips={trips} trip={trip} onSelect={setSelected} onSave={save}/>}/>
-    <Route path="bookings" element={<EmptyState title="Bookings" description="Flights, hotels and reservations will live here."/>}/>
+    <Route path="bookings" element={<BookingsPage key={trip.id} tripId={trip.id} demo/>}/>
     <Route path="lists" element={<ListsPage key={trip.id} items={lists[trip.id]??[]} onChange={items=>setLists(old=>({...old,[trip.id]:items}))}/>}/>
     <Route path="documents" element={<EmptyState title="Documents" description="Private document storage is coming later."/>}/>
     <Route path="*" element={<EmptyState title="Page not found" description="Choose a tab to continue."/>}/>
