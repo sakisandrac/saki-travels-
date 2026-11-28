@@ -1,0 +1,25 @@
+CREATE TABLE saved_places (
+ id TEXT PRIMARY KEY NOT NULL,
+ destination_id TEXT NOT NULL REFERENCES destinations(id) ON DELETE CASCADE,
+ name TEXT NOT NULL CHECK(length(trim(name)) BETWEEN 1 AND 150),
+ category TEXT NOT NULL CHECK(category IN ('shopping','restaurant','cafe','entertainment','sightseeing','other')),
+ neighborhood TEXT NOT NULL DEFAULT '',
+ address TEXT NOT NULL DEFAULT '',
+ local_address TEXT NOT NULL DEFAULT '',
+ latitude REAL,
+ longitude REAL,
+ maps_url TEXT NOT NULL DEFAULT '',
+ website_url TEXT NOT NULL DEFAULT '',
+ opening_hours TEXT NOT NULL DEFAULT '',
+ priority TEXT NOT NULL DEFAULT 'normal' CHECK(priority IN ('normal','must_visit')),
+ status TEXT NOT NULL DEFAULT 'want' CHECK(status IN ('want','visited','skipped')),
+ notes TEXT NOT NULL DEFAULT '',
+ created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+ updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+ created_by TEXT NOT NULL REFERENCES users(id),
+ updated_by TEXT NOT NULL REFERENCES users(id),
+ version INTEGER NOT NULL DEFAULT 1 CHECK(version>=1),
+ deleted_at TEXT,
+ CHECK((latitude IS NULL AND longitude IS NULL) OR (latitude IS NOT NULL AND longitude IS NOT NULL AND latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180))
+);
+CREATE INDEX saved_places_destination_idx ON saved_places(destination_id,deleted_at,category);
