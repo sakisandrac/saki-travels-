@@ -1,6 +1,8 @@
 import { authenticate, type AccessConfig, type Authenticate } from './auth/access';
 import { json } from './http';
-type Env = AccessConfig & { ASSETS: { fetch(request: Request): Promise<Response> } };
+import type { Database } from './db/types';
+import { tripRoutes } from './routes/trips';
+type Env = AccessConfig & { DB?: Database; ASSETS: { fetch(request: Request): Promise<Response> } };
 
 export function createHandler(verify: Authenticate = authenticate) {
   return async (request: Request, env: Env): Promise<Response> => {
@@ -13,7 +15,11 @@ export function createHandler(verify: Authenticate = authenticate) {
       if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
       return json({ email: identity.email, subject: identity.subject });
     }
-    return json({ error: 'Not found' }, 404);
+    try {
+      return await tripRoutes(request, env.DB, identity.subject) ?? json({ error: 'Not found' }, 404);
+    } catch {
+      return json({ error: 'Internal server error' }, 500);
+    }
   };
 }
 export default { fetch: createHandler() };
