@@ -22,3 +22,7 @@ Each PR branches from reviewed main and remains unmerged until owner review. Pre
 ## Checklist persistence slice
 - First: versioned checklist schema and authenticated member-scoped read API.
 - Next: authorized version-checked writes, idempotency, bootstrap and offline reconciliation. The current UI remains demo-only until these and Access verification are complete.
+
+## Streamlined v1 delivery
+- Place search, interactive maps, one reusable booking interface, private documents, simple expenses/currency, homepage, verified production authentication and migrations, essential offline/PWA and end-to-end polish.
+- Bring production setup forward before private data entry; use email allowlist and simple membership setup. Defer advanced invitations, live collaboration, route optimization, push notifications and advanced expense splitting.
