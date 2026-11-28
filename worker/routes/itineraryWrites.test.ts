@@ -16,6 +16,8 @@ describe('itinerary writes',()=>{
  it('hides nonmember destinations',async()=>expect((await itineraryWrites(request(),fixture('').db,'s'))?.status).toBe(404));
  it('creates day',async()=>expect((await itineraryWrites(request(),fixture().db,'s'))?.status).toBe(201));
  it('creates flexible activity',async()=>expect((await itineraryWrites(request(activity,'activities'),fixture().db,'s'))?.status).toBe(201));
+ it('rejects malformed place ID',async()=>expect((await itineraryWrites(request({...activity,placeId:'bad/id'},'activities'),fixture().db,'s'))?.status).toBe(400));
+ it('guards linked place scope',async()=>{const {db,prepare}=fixture();expect((await itineraryWrites(request({...activity,placeId:'p'},'activities'),db,'s'))?.status).toBe(201);expect(prepare.mock.calls[1][0]).toContain('p.destination_id=?');});
  it('rejects reversed times',async()=>expect((await itineraryWrites(request({...activity,startTime:'12:00',endTime:'10:00'},'activities'),fixture().db,'s'))?.status).toBe(400));
  it('returns conflict on stale edit',async()=>expect((await itineraryWrites(request({...activity,baseVersion:1},'activities'),fixture('editor',false).db,'s'))?.status).toBe(409));
  it('soft deletes activity',async()=>{const {db,prepare}=fixture();expect((await itineraryWrites(request({...activity,baseVersion:1,deleted:true},'activities'),db,'s'))?.status).toBe(200);expect(prepare.mock.calls[1][0]).toContain('SET deleted_at=');});
