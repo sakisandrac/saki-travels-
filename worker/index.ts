@@ -1,3 +1,4 @@
+import {documentRoutes,type DocumentBucket} from './routes/documents';
 import {bookingRoutes} from './routes/bookings';
 import {placeSearch} from './routes/placeSearch';
 import {placeRoutes} from './routes/places';
@@ -8,7 +9,7 @@ import { authenticate, type AccessConfig, type Authenticate } from './auth/acces
 import { json } from './http';
 import type { Database } from './db/types';
 import { tripRoutes } from './routes/trips';
-type Env = AccessConfig & { DB?: Database; GEOAPIFY_API_KEY?: string; ASSETS: { fetch(request: Request): Promise<Response> } };
+type Env = AccessConfig & { DB?: Database; DOCUMENTS?: DocumentBucket; GEOAPIFY_API_KEY?: string; ASSETS: { fetch(request: Request): Promise<Response> } };
 
 export function createHandler(verify: Authenticate = authenticate) {
   return async (request: Request, env: Env): Promise<Response> => {
@@ -22,7 +23,7 @@ export function createHandler(verify: Authenticate = authenticate) {
       return json({ email: identity.email, subject: identity.subject });
     }
     try {
-      return await accountRoutes(request, env.DB, identity) ?? await bookingRoutes(request,env.DB,identity.subject) ?? await checklistRoutes(request, env.DB, identity.subject) ?? await placeSearch(request,env.DB,identity.subject,env.GEOAPIFY_API_KEY) ?? await placeRoutes(request, env.DB, identity.subject) ?? await itineraryRoutes(request, env.DB, identity.subject) ?? await tripRoutes(request, env.DB, identity.subject) ?? json({ error: 'Not found' }, 404);
+      return await accountRoutes(request, env.DB, identity) ?? await documentRoutes(request,env.DB,env.DOCUMENTS,identity.subject) ?? await bookingRoutes(request,env.DB,identity.subject) ?? await checklistRoutes(request, env.DB, identity.subject) ?? await placeSearch(request,env.DB,identity.subject,env.GEOAPIFY_API_KEY) ?? await placeRoutes(request, env.DB, identity.subject) ?? await itineraryRoutes(request, env.DB, identity.subject) ?? await tripRoutes(request, env.DB, identity.subject) ?? json({ error: 'Not found' }, 404);
     } catch {
       return json({ error: 'Internal server error' }, 500);
     }
