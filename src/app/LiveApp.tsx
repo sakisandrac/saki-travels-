@@ -1,3 +1,4 @@
+import {MembersPage} from '../features/trips/pages/MembersPage';
 import {DashboardPage} from '../features/trips/pages/DashboardPage';
 import {CurrencyConverter} from '../features/expenses/CurrencyConverter';
 import {ExpensesPage} from '../features/expenses/ExpensesPage';
@@ -28,9 +29,10 @@ export function LiveApp(){
  const unavailable=<><p role="status">{record?(loaded==='error'?'Unable to load destinations.':'Loading destinations…'):'No trips yet.'}</p><Link to="/trips">My trips</Link><button onClick={reload}>Reload</button></>;
  return <Routes><Route element={<AppLayout demo={false}/>}>
  <Route index element={trip?<DashboardPage key={JSON.stringify([subject,trip.id])} trip={trip} destinations={destinations} subject={subject}/>:unavailable}/>
- <Route path="trips" element={manage}/>
+ <Route path="trips" element={<>{manage}{record?.role==='admin'&&<Link to="/members">Family access</Link>}</>}/>
  <Route path="explore" element={trip?<ExplorePage trip={trip}/>:unavailable}/>
  <Route path="explore/:destinationId" element={trip?<DestinationPage trip={trip} demo={false} readOnly={record?.role==='viewer'} currencies={Object.fromEntries(destinations.map(d=>[d.id,d.currency]))}/>:unavailable}/>
+ <Route path="members" element={record?.role==='admin'?<MembersPage key={record.id} tripId={record.id}/>:unavailable}/>
  <Route path="documents" element={record?<DocumentsPage key={record.id} tripId={record.id} readOnly={record.role==='viewer'}/>:unavailable}/>
  <Route path="currency" element={<CurrencyConverter/>}/>
  <Route path="expenses" element={trip?<ExpensesPage key={trip.id} trip={trip} readOnly={record?.role==='viewer'}/>:unavailable}/>
