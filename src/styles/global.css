@@ -410,8 +410,8 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
  .shell:has(> .trip-navigation){
   --trip-rail-width:52px;
   --trip-rail-gutter:8px;
-  padding-left:env(safe-area-inset-left,0px);
-  padding-right:max(env(safe-area-inset-right,0px),calc(var(--trip-rail-width) + 2 * var(--trip-rail-gutter)));
+  --trip-content-inset:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px),calc(var(--trip-rail-width) + 2 * var(--trip-rail-gutter)));
+  padding-inline:var(--trip-content-inset);
  }
  .shell:has(> .trip-navigation)>main{
   padding-bottom:max(24px,env(safe-area-inset-bottom,0px));
