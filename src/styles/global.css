@@ -504,3 +504,41 @@ button[data-action="delete"], .editor-form button[data-action="delete"], .editor
 /* Match checklist edit form actions without stretching unrelated toolbar buttons. */
 .checklist-item .editor-actions:has(> button[data-action="delete"]){margin:12px 0 0;}
 .checklist-item .editor-actions > button[data-action="delete"]{width:100%;box-sizing:border-box;min-height:44px;}
+
+/* Consistent stacked form actions; leave inline tools and modal rows alone. */
+.editor-form > button[data-action], .editor-stack > button[data-action], .editor-form > .editor-actions:has(> button[data-action]):not(:has(> button:not([data-action]))) > button[data-action] {box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:10px 16px;border-radius:12px;font:inherit;}
+.editor-form > .editor-actions:has(> button[data-action]):not(:has(> button:not([data-action]))) {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;}
+.editor-form input,.editor-form textarea,.form-field select {box-sizing:border-box;max-width:100%;}
+
+/* Full-width journal activity cards. */
+.compact-itinerary .activity-timeline{margin:0;gap:12px;}
+.compact-itinerary .compact-activity{display:block;min-width:0;}
+.compact-itinerary .compact-activity .card{padding:12px 14px;background:#fffafb;border-radius:16px;display:grid;gap:6px;}
+.compact-itinerary .activity-timeline .card::before{display:none;}
+.activity-card-top{display:flex;align-items:center;gap:8px;}
+.activity-card-spacer{flex:1;}
+.activity-card-time,.activity-card-status{display:inline-flex;align-items:center;gap:5px;color:var(--rose);font-size:.8rem;}
+.activity-card-time{background:#f5dce6;border-radius:8px;padding:5px 8px;}
+.activity-card-title{font-size:1.1rem;overflow-wrap:anywhere;}
+.activity-card-address{border-top:1px solid var(--border);padding-top:8px;margin-top:3px;display:grid;gap:6px;font-size:.85rem;color:#80636f;}
+.activity-card-address>div{display:flex;align-items:flex-start;gap:7px;overflow-wrap:anywhere;}
+.activity-card-address svg{flex-shrink:0;color:var(--rose);}
+.activity-card-address a{justify-self:end;display:inline-flex;align-items:center;gap:4px;color:var(--rose);}
+
+.saved-places-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.saved-places-heading h2{margin:0;}
+.saved-places-heading>div{display:flex;gap:4px;flex-shrink:0;}
+.saved-places-heading button{min-width:44px;min-height:44px;display:grid;place-items:center;}
+.saved-places-heading button[aria-pressed=true]{background:#f5dce6;border-radius:10px;}
+.saved-places-toolbar{display:grid;gap:12px;min-width:0;}
+.saved-places-toolbar .saved-places-search{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;}
+.saved-places-filters{display:flex;flex-wrap:wrap;gap:6px;}
+.saved-places-filters button{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;min-height:40px;padding:6px 10px;border-radius:999px;font-size:.85rem;background:#fffafb;color:var(--rose);border:1px solid var(--border);}
+.saved-places-filters button[aria-pressed=true]{background:var(--rose);color:white;border-color:var(--rose);}
+
+.saved-place-card-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.saved-place-card-heading h3{margin:0;min-width:0;overflow-wrap:anywhere;}
+.saved-place-card-heading button{flex-shrink:0;min-width:44px;min-height:44px;}
+.saved-place-inline-editor{border-top:1px solid var(--border);padding-top:12px;margin-top:12px;min-width:0;}
+.saved-place-inline-editor .editor-form{min-width:0;}
+.saved-places-grid{align-items:start;}
