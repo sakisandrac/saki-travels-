@@ -1,4 +1,6 @@
 import {useState,type FormEvent} from 'react';
+import {Pencil,MapPin} from 'lucide-react';
+import {formatDate} from '../../../lib/dates';
 import {Card} from '../../../components/Card';
 import {FormField} from '../../../components/ui/FormField';
 import {TimezoneSelect,CurrencySelect} from '../../../components/ui/TravelSelect';
@@ -24,7 +26,7 @@ export function LiveTripsPage({trips,selected,destinations,onSelect,onCreate,onD
  {trips.length>0&&<FormField label="Current trip"><select value={selected} onChange={e=>{setEditing(null);onSelect(e.target.value);}}>{trips.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></FormField>}
  <button onClick={()=>setEditing('new')}>New trip</button>
  {editing==='new'&&<Card><TripForm onSave={v=>void save(()=>onCreate(v))}/></Card>}
- {trip&&<><h2>Destinations</h2>{destinations.map(d=><Card key={d.id}><strong>{d.city}, {d.country}</strong>{trip.role!=='viewer'&&<button onClick={()=>setEditing(d.id)}>Edit destination</button>}</Card>)}
+ {trip&&<><h2>Destinations</h2>{destinations.map(d=><Card key={d.id}><div className="trip-destination-row"><MapPin size={22} aria-hidden="true"/><div className="trip-destination-copy"><strong>{d.city}</strong><small>{d.country}</small><small>{formatDate(d.arrivalDate)} – {formatDate(d.departureDate)}</small></div>{trip.role!=='viewer'&&<button type="button" className="icon-action" aria-label={'Edit '+d.city} onClick={()=>setEditing(d.id)}><Pencil size={18}/></button>}</div></Card>)}
  {trip.role!=='viewer'&&<button onClick={()=>setEditing('destination')}>Add destination</button>}
  {(editing==='destination'||destination)&&<Card><form key={editing} className="editor-form" onSubmit={submit}>
  {(['city','country'] as const).map(key=><FormField key={key} label={key==='city'?'City':'Country'}><input name={key} required maxLength={100} defaultValue={destination?.[key]}/></FormField>)}
