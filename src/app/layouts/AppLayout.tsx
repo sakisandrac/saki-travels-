@@ -1,16 +1,15 @@
 import {useOnline} from '../../offline/connectivity';
-import { Heart, Settings, BookHeart, Archive } from 'lucide-react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Heart, Settings, BookHeart, Archive, CalendarDays } from 'lucide-react';
+import { Link, NavLink, Outlet } from 'react-router-dom';
 import { navigation } from '../navigation';
 export function AppLayout({demo=true,trip}:{demo?:boolean;trip?:{id:string;name:string;startDate:string;endDate:string}}) {
-  const location=useLocation();
   const base=trip?'/trips/'+encodeURIComponent(trip.id):'';
   const online=useOnline();
   return <div className="shell">
     <a className="skip-link" href="#main">Skip to content</a>
-    <header><Link className="brand" to={demo?"/":"/trips"}>saki travels <Heart size={20} aria-hidden="true"/></Link><div className="header-actions">{(demo||location.pathname!=='/trips')&&<Link className="demo" to="/trips">My trips{demo?' · Demo':''}</Link>}{!demo&&<Link className="settings-link" to="/settings" aria-label="Settings"><Settings size={22}/></Link>}</div></header>
+    {demo?<header><Link className="brand" to="/">saki travels <Heart size={20} aria-hidden="true"/></Link><Link className="demo" to="/trips">My trips · Demo</Link></header>:!trip?<Link to="/trips" aria-label="Travel diaries home" className="hub-hero journal-hero journal-home-link"><div className="journal-paper"><small>MY LITTLE</small><span className="journal-brand-title">travel diaries</span><p>collect moments, not things ♡</p></div><svg className="journal-bow" viewBox="0 0 80 70" aria-hidden="true"><path d="M39 28C8 0 0 12 9 32Q18 48 39 28C70 0 80 12 71 32Q62 48 39 28M36 33L19 66 35 57 40 65 45 34M43 33L62 66 48 57 43 65" fill="#f3b5ca" stroke="#a3446c" strokeWidth="1.5"/><circle cx="40" cy="29" r="6" fill="#e9a2bd" stroke="#a3446c"/></svg></Link>:null}
     {trip&&<Link className="workspace-banner" to="/trips"><small>YOUR CURRENT ADVENTURE</small><strong>{trip.name} ♡</strong><span>{trip.startDate} – {trip.endDate} · Switch adventure ↗</span></Link>}{trip&&<Link className="workspace-manage" to={base+'/manage'}>Manage adventure</Link>}
     <main id="main" tabIndex={-1}>{!online&&<p role="status">You’re offline. Some features require a connection.</p>}<Outlet/></main>
-    {(demo||trip)&&<nav aria-label="Main navigation">{navigation.map(({path,label,icon:Icon})=><NavLink key={path} to={base+(path==='/'?'':path)||'/'} end={path==='/'}><Icon size={22} aria-hidden="true"/><span>{label}</span></NavLink>)}</nav>}{!demo&&!trip&&<nav aria-label="Travel hub navigation">{[{path:'/trips',label:'Journals',Icon:BookHeart},{path:'/archive',label:'Archive',Icon:Archive},{path:'/settings',label:'Settings',Icon:Settings}].map(({path,label,Icon})=><NavLink key={path} to={path}><Icon size={22}/><span>{label}</span></NavLink>)}</nav>}
+    {(demo||trip)&&<nav aria-label="Main navigation">{navigation.map(({path,label,icon:Icon})=><NavLink key={path} to={base+(path==='/'?'':path)||'/'} end={path==='/'}><Icon size={22} aria-hidden="true"/><span>{label}</span></NavLink>)}</nav>}{!demo&&!trip&&<nav aria-label="Travel hub navigation">{[{path:'/trips',label:'Journals',Icon:BookHeart},{path:'/calendar',label:'Calendar',Icon:CalendarDays},{path:'/archive',label:'Archive',Icon:Archive},{path:'/settings',label:'Settings',Icon:Settings}].map(({path,label,Icon})=><NavLink key={path} to={path}><Icon size={22}/><span>{label}</span></NavLink>)}</nav>}
   </div>;
 }

@@ -1,3 +1,4 @@
+import {CalendarPage} from '../features/trips/pages/CalendarPage';
 import {readTrust,trustDevice,forgetTrust,clearDeviceAccount} from '../offline/trustedDevice';
 import {useOnline} from '../offline/connectivity';
 import {downloadTrip} from '../offline/download';
@@ -41,6 +42,7 @@ export function LiveApp(){
  return <Routes><Route element={<AppLayout demo={false} trip={record}/>}>
  <Route index element={<Navigate to="/trips" replace/>}/>
  <Route path="trips" element={manage}/>
+ <Route path="calendar" element={<CalendarPage key={subject} trips={trips}/>}/>
  <Route path="archive" element={manage}/>
  <Route path="currency" element={<CurrencyConverter/>}/>
  <Route path="trips/:tripId" element={trip?<DashboardPage key={JSON.stringify([subject,trip.id])} trip={trip} destinations={destinations} subject={subject}/>:unavailable}/>
