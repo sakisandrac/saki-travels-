@@ -67,3 +67,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .checklist-row button { min-height:44px; border:0; background:transparent; color:var(--rose); font:inherit; cursor:pointer; }
 .checked-item { text-decoration:line-through; color:var(--muted); }
 .editor-actions button[aria-pressed=true] { background:var(--rose); color:white; }
+
+/* Shared mobile controls */
+fieldset { border:0; padding:0; margin:0; min-inline-size:0; }
+.card { padding:14px; overflow-wrap:anywhere; }
+.card p { margin: .4rem 0; }
+.card h3 { margin: .25rem 0 .5rem; }
+button { font:inherit; color:var(--rose); background:var(--sakura); border:1px solid var(--border); border-radius:12px; padding:9px 12px; min-height:44px; cursor:pointer; }
+button:disabled { opacity:.55; cursor:default; }
+select, input:not([type=checkbox]):not([type=radio]), textarea { max-width:100%; min-width:0; }
+select { font:inherit; font-size:16px; color:var(--ink); background:var(--surface); border:1px solid var(--border); border-radius:12px; min-height:44px; padding:8px; }
+input[type=checkbox] { accent-color:var(--rose); }
+input::file-selector-button { font:inherit; color:var(--rose); background:var(--sakura); border:0; border-radius:8px; padding:8px; }
+[role=alert] { color:#922b48; background:#fff0f3; padding:10px; border-radius:10px; }
+main { padding-bottom:calc(120px + env(safe-area-inset-bottom)); }
+summary { cursor:pointer; color:var(--rose); padding:10px 0; }
+.checklist-item>p { margin:0 0 8px 30px; font-size:.85rem; }
+@media(min-width:800px){main{padding-bottom:24px;}}
