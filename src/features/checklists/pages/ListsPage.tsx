@@ -17,6 +17,7 @@ export function ListsPage({items,onChange,demo=true,readOnly=false,bags=defaultL
   const defaultOwner=owner==='all'?'Me':owner;
   const visible=items.filter(i=>i.kind===kind&&(owner==='all'||i.owner===owner)&&(kind==='tasks'||location==='All bags'||i.location===location)&&(kind!=='packing'||screen!=='sort'||!unassigned||i.location==='Not assigned'));
   const groupKey=(i:Item)=>kind==='tasks'||groupBy==='category'?i.category:groupBy==='owner'?i.owner:i.location;
+  if(kind==='packing')visible.sort((a,b)=>owners.indexOf(a.owner)-owners.indexOf(b.owner)||a.category.localeCompare(b.category)||a.name.localeCompare(b.name));
   const categories=[...new Set(kind==='packing'&&groupBy==='location'?locations.filter(l=>location==='All bags'||l===location):visible.map(groupKey))];
   const availableCategories=[...new Set(items.filter(i=>i.kind===kind).map(i=>i.category))];
   const selectedVisible=visible.filter(i=>selected.includes(i.id));
