@@ -286,3 +286,33 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .adventure-header{min-width:0;overflow-wrap:anywhere}.adventure-header-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}.adventure-manage-link{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:var(--rose);text-decoration:none;font-size:.85rem}.adventure-manage-link:hover{text-decoration:underline}
 
 .packing-owner-me{--owner-bg:#f8dce8;--owner-fg:#98385f}.packing-owner-noah{--owner-bg:#dfeaf8;--owner-fg:#345b87}.packing-owner-cillian{--owner-bg:#e6ddf7;--owner-fg:#67478c}.packing-owner-shared{--owner-bg:#dfede0;--owner-fg:#386548}.packing-owner-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;min-width:0}.packing-owner-tag,.packing-people button[class*='packing-owner-']{background:var(--owner-bg,#f3e5eb);color:var(--owner-fg,#563b49)}.packing-owner-tag{display:inline-block;border-radius:6px;padding:2px 8px;font-weight:600;white-space:nowrap}
+
+/* Wide landscape only: retain the existing portrait reading order. */
+.calendar-layout,.calendar-agenda-column,.itinerary-layout,.itinerary-map-column,.itinerary-plans-column,.packing-detail-layout,.packing-task-layout,.packing-detail-content{display:contents}
+.packing-landscape-sidebar{display:none}
+@media (min-width:900px) and (orientation:landscape){
+ .shell{max-width:1280px;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+ main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+ .shell nav{position:fixed;bottom:0;left:0;right:0;margin:0;border-radius:0;border:0;border-top:1px solid var(--border);padding:6px max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));z-index:1000}
+ .shell nav a{max-width:160px}
+ .dashboard{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .dashboard>.dash-hero,.dashboard>.dash-signoff,.dashboard>.preview-note{grid-column:1/-1}
+ .dashboard>.dash-notes{display:contents}
+ .dashboard>.dash-notes>.dash-booking{grid-column:1/-1}
+ .calendar-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
+ .calendar-agenda-column{display:grid;gap:12px;min-width:0}
+ .calendar-agenda-column>.calendar-agenda{margin-top:0}
+ .calendar-layout-day{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+ .calendar-cell{min-height:54px}
+ .itinerary-layout{display:grid;gap:16px;min-width:0}
+ .itinerary-layout.with-map{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .itinerary-map-column{display:grid;gap:10px;min-width:0;grid-column:2;grid-row:1}
+ .itinerary-plans-column{display:grid;gap:12px;min-width:0;grid-column:1;grid-row:1}
+ .packing-detail-layout{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,3fr);gap:20px;align-items:start}
+ .packing-landscape-sidebar{display:grid;gap:8px;background:#f5e2ea;border-radius:16px;padding:14px;min-width:0}
+ .packing-landscape-sidebar h2{margin:8px 0 0}
+ .packing-landscape-sidebar button{text-align:left;background:white;overflow-wrap:anywhere}
+ .packing-landscape-sidebar button[aria-pressed=true]{background:var(--rose);color:white}
+ .packing-detail-content{display:block;min-width:0}
+ .packing-bag-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+}
