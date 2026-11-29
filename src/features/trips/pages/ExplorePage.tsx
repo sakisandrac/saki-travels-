@@ -1,3 +1,5 @@
+import {PageHeading} from '../../../components/ui/PageHeading';
+import {Map} from 'lucide-react';
 import type {Itinerary} from '../../../../shared/types/itinerary';
 import {useState} from 'react';
 import {PlacesPanel} from '../../places/PlacesPanel';
@@ -9,7 +11,7 @@ import { DestinationCard } from '../components/DestinationCard';
 import { formatDate } from '../../../lib/dates';
 import type { Trip } from '../types';
 export function ExplorePage({ trip }: { trip: Trip }) {
-  return <><h1>Explore ♡</h1><div className="destination-list">{trip.destinations.map(destination=><DestinationCard key={destination.id} destination={destination}/>)}</div></>;
+  return <><PageHeading title="Explore" icon={Map}/><div className="destination-list">{trip.destinations.map(destination=><DestinationCard key={destination.id} destination={destination}/>)}</div></>;
 }
 export function DestinationPage({ trip,demo=true,readOnly=false,currencies={} }: { trip: Trip;demo?:boolean;readOnly?:boolean;currencies?:Record<string,string> }) {
   const { destinationId } = useParams();
