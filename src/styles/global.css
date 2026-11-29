@@ -251,3 +251,5 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .travel-calendar .calendar-paper{padding:8px}
 
 .journal-back-link{display:flex;align-items:center;gap:4px;margin:max(8px,env(safe-area-inset-top)) var(--space) 6px;min-height:44px;width:fit-content;color:#a3446c;font-size:.85rem;font-weight:600;text-decoration:none}
+
+.map-scope button{font-size:.85rem;min-height:44px;padding:6px 8px}.map-pin-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0;font-size:.78rem;color:#795b69}.map-pin-legend span{display:inline-flex;align-items:center;gap:5px}.map-pin-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#81919f}.map-pin-legend .map-pin-planned{background:#a3446c}
