@@ -10,12 +10,18 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  if(query.length<3||query.length>150)return json({error:'Enter 3–150 characters'},400);
  const {results}=await db.prepare("SELECT d.city,d.country FROM destinations d JOIN trips t ON t.id=d.trip_id JOIN trip_members m ON m.trip_id=t.id JOIN users u ON u.id=m.user_id WHERE d.id=? AND u.access_subject=? AND d.deleted_at IS NULL AND t.deleted_at IS NULL AND m.role IN ('admin','editor')").bind(match[1],subject).all<{city:string;country:string}>();
  if(!results.length)return json({error:'Not found'},404);
+ key=key?.trim();
  if(!key)return json({error:'Place search not configured'},503);
  const endpoint=new URL('https://api.geoapify.com/v1/geocode/search');
  endpoint.search=new URLSearchParams({text:[query,results[0].city,results[0].country].join(', '),limit:'5',format:'json',lang:'en',apiKey:key}).toString();
  try{
  const response=await fetcher(endpoint,{signal:AbortSignal.timeout(8000),redirect:'error'});
- if(!response.ok)return json({error:'Location provider unavailable'},502);
+ if(!response.ok){
+ console.warn('Place search provider HTTP status',response.status);
+ if(response.status===401||response.status===403)return json({error:'Location provider rejected the server API key. Check its permissions and restrictions.'},502);
+ if(response.status===429)return json({error:'Location provider rate limit reached. Try again later.'},502);
+ return json({error:'Location provider unavailable'},502);
+ }
  const data=await response.json() as {results?:unknown[]};
  const places:PlaceResult[]=[];
  for(const raw of Array.isArray(data.results)?data.results.slice(0,5):[]){
@@ -25,5 +31,5 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  places.push({name:(typeof p.name==='string'&&p.name.trim()?p.name:query).slice(0,150),address:p.formatted,latitude:p.lat,longitude:p.lon,attribution:typeof p.datasource?.attribution==='string'?p.datasource.attribution.slice(0,500):'OpenStreetMap contributors'});
  }
  return json({places});
- }catch{return json({error:'Location provider unavailable'},502);}
+ }catch(e){console.warn('Place search provider request failed',e instanceof Error?e.name:'UnknownError');return json({error:'Location provider request failed. Try again later.'},502);}
 }

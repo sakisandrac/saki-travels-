@@ -105,3 +105,82 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .activity-timeline .card { position:relative; }
 .activity-timeline .card::before { content:""; position:absolute; left:-21px; top:20px; width:10px; height:10px; border-radius:50%; background:var(--rose); }
 .activity-timeline .card p:empty { display:none; }
+
+.checklist-toolbar { display:flex; align-items:flex-start; flex-wrap:wrap; gap:10px; margin:16px 0; }
+.checklist-toolbar details { flex:1; min-width:150px; }
+.checklist-toolbar summary { min-height:44px; padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+.template-options { display:grid; gap:8px; padding:10px 0; }
+.template-options button { text-align:left; }
+.document-toolbar { align-items:center; margin:16px 0; }
+.document-list { display:grid; gap:12px; }
+.document-list .editor-actions { align-items:center; margin:12px 0 0; }
+
+/* Photo-free dashboard: compact, editorial, mobile-first. */
+.dashboard { display:grid; gap:24px; --dash-ink:#49313f; }
+.dashboard h2 { font-size:1.2rem; line-height:1.25; color:var(--dash-ink); margin:0; }
+.dash-hero { background:#f8e0e8; border-radius:16px; padding:20px; display:grid; gap:12px; }
+.dash-hero-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.dash-hero-top>div { min-width:0; overflow-wrap:anywhere; }
+.dash-hero h1 { font-family:Georgia,serif; font-weight:500; color:var(--dash-ink); font-size:clamp(1.8rem,5vw,2.5rem); margin:8px 0; }
+.dash-hero p { margin:0; font-size:.9rem; }
+.dash-hero .hero-art { width:72px; }
+.dash-status { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; border-top:1px solid #e5bdce; padding-top:12px; font-size:.85rem; }
+.dash-status span { display:flex; align-items:center; gap:5px; }
+.dash-status strong { color:var(--rose); }
+.dash-hero progress { height:5px; }
+.dash-section { display:grid; gap:12px; min-width:0; }
+.dash-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.dash-heading a,.dash-add { font-size:.85rem; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+.dash-kicker { color:var(--muted); font-size:.75rem; letter-spacing:.04em; }
+.dash-list { background:var(--surface); border-radius:14px; padding:0 14px; }
+.dash-row { display:flex; align-items:center; gap:12px; padding:12px 0; text-decoration:none; color:var(--dash-ink); min-height:64px; }
+.dash-row+.dash-row { border-top:1px solid var(--border); }
+.dash-row>span:nth-child(2) { flex:1; min-width:0; display:grid; gap:4px; overflow-wrap:anywhere; }
+.dash-row small { color:var(--muted); font-size:.8rem; }
+.dash-row>svg { flex-shrink:0; color:var(--rose); }
+.dash-icon { display:grid; place-items:center; width:44px; height:44px; flex-shrink:0; background:#f7e7ed; border-radius:12px; color:var(--rose); }
+.dash-empty { margin:0; padding:14px 0; font-size:.9rem; }
+.dash-add { justify-self:center; }
+.dash-shortcuts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.dash-shortcuts a { display:grid; justify-items:center; gap:6px; text-decoration:none; color:var(--ink); font-size:.8rem; padding:6px 0; }
+.dash-shortcuts .dash-icon { width:52px; height:52px; border-radius:14px; }
+.dash-destinations { display:grid; gap:10px; }
+.dash-destinations .destination-card { border:0; border-radius:12px; padding:12px; }
+.dash-destinations .dash-kicker { display:block; margin-bottom:6px; }
+.dashboard .progress { margin:0; }
+.dashboard .preview-note { margin:0; }
+@media(min-width:600px){.dash-shortcuts{grid-template-columns:repeat(6,minmax(0,1fr));}}
+
+/* Travel stationery edition */
+.dashboard {gap:22px;}
+.dashboard .dash-hero {padding:12px;background-color:#fae6ed;background-image:repeating-linear-gradient(90deg,transparent 0 12px,#e8adc340 12px 24px),repeating-linear-gradient(0deg,transparent 0 12px,#e8adc340 12px 24px);}
+.dash-paper {position:relative;display:grid;gap:10px;background:#fffaf8;border:1px dashed #cf94ae;border-radius:10px;padding:22px 14px 14px;text-align:center;}
+.dash-bow {position:absolute;right:9px;top:0;color:#b66a8c;font-size:30px;line-height:1;transform:rotate(12deg);}
+.dashboard .dash-hero-top {justify-content:center;}
+.dashboard .dash-hero h1 {font-style:italic;line-height:1.15;}
+.dashboard .dash-status {justify-content:center;border:0;padding:0;gap:8px;}
+.dashboard .dash-status strong {background:#f8dce6;border-radius:30px;padding:6px 12px;}
+.dashboard .dash-essentials h2 {font-family:Georgia,serif;font-style:italic;font-weight:400;color:#a3446c;}
+.dashboard .dash-shortcuts {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.dashboard .dash-shortcuts .dash-icon {background:#f7dce8;color:#a3446c;}
+.dashboard .dash-shortcuts a:nth-child(2) .dash-icon {background:#f6e8d9;}
+.dashboard .dash-shortcuts a:nth-child(3) .dash-icon {background:#eee5f7;}
+.dashboard .dash-shortcuts a:nth-child(4) .dash-icon {background:#f8e4e9;}
+.dashboard .dash-destinations {background:#fff;border-radius:14px;padding:0 12px;gap:0;}
+.dash-journey-row {display:flex;align-items:center;gap:10px;padding:12px 0;min-height:56px;text-decoration:none;color:#563b49;}
+.dash-journey-row+.dash-journey-row {border-top:1px solid #f3dfe7;}
+.dash-date {flex-shrink:0;min-width:56px;text-align:center;background:#fff0f4;color:#a3446c;padding:8px 5px;border-radius:7px;font-size:.72rem;text-transform:uppercase;font-weight:600;}
+.dash-journey-copy {flex:1;min-width:0;display:grid;gap:3px;overflow-wrap:anywhere;}
+.dash-journey-copy small {font-size:.75rem;color:#795b69;}
+.dash-journey-row>svg {flex-shrink:0;color:#a3446c;}
+.dash-notes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.dash-notes:empty {display:none;}
+.dash-notes>section:only-child {grid-column:1/-1;}
+.dash-packing,.dash-booking {border-radius:14px;padding:14px;overflow-wrap:anywhere;}
+.dash-packing {background:#fff0d9;}
+.dash-booking {background:#f6e2eb;}
+.dash-booking .dash-list {background:transparent;padding:0;border-top:1px dashed #dcb2c5;border-radius:0;}
+.dash-booking .dash-row {flex-wrap:wrap;}
+.dash-booking .dash-row>span:nth-child(2) {flex-basis:80px;}
+.dash-signoff {text-align:center;font-family:Georgia,serif;font-style:italic;color:#a3446c;margin:0;font-size:.9rem;}
+@media(max-width:360px){.dash-notes {grid-template-columns:1fr;}.dashboard .dash-shortcuts .dash-icon {width:44px;height:44px;}}
