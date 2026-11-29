@@ -488,3 +488,6 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .booking-type-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:540px;width:100%}
 .booking-type-filters button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;min-width:0;font-size:clamp(10px,2.5vw,13px);line-height:1.2;white-space:nowrap}
 .booking-type-filters button[aria-pressed="true"]{background:#9e4067;color:white}
+
+.booking-filters button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex-shrink:0;padding:6px 12px;font-size:.875rem;line-height:1.25;border-radius:12px}
+.booking-filters button small{font-size:.7rem;line-height:1.2;color:inherit;white-space:nowrap}
