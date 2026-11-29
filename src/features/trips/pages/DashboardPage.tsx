@@ -42,5 +42,5 @@ export function DashboardPage({trip,destinations=[],subject='',demoItems}:{trip:
  {(<section className="dash-section"><div className="dash-heading"><h2>Our journey ♡</h2><Link to={demo?"/explore":"/trips/"+trip.id+"/explore"}>Explore →</Link></div><div className="dash-destinations">{trip.destinations.map(d=><Link className="dash-journey-row" key={d.id} to={(demo?'':'/trips/'+trip.id)+'/explore/'+d.id}><span className="dash-date">{formatDate(d.arrivalDate)}</span><span className="dash-journey-copy"><strong>{d.city}</strong><small>{d.id===current?.id?'Currently here':d.country}</small></span><span aria-hidden="true">{d.flag}</span><ChevronRight size={16}/></Link>)}</div>{!trip.destinations.length&&<Link to={demo?"/trips":"/trips/"+trip.id+"/manage"}>Add destinations</Link>}</section>)}
  {phase!=='after'&&packingSection}
  <p className="dash-signoff">collecting little memories ♡</p>
- {demo&&<p className="preview-note">Demo · live bookings and itinerary are not connected.</p>}{!demo&&<p className="preview-note">Progress reflects server-saved items.</p>}</div>;
+ {demo&&<p className="preview-note">Demo · live bookings and itinerary are not connected.</p>}</div>;
 }
