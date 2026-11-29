@@ -105,3 +105,13 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .activity-timeline .card { position:relative; }
 .activity-timeline .card::before { content:""; position:absolute; left:-21px; top:20px; width:10px; height:10px; border-radius:50%; background:var(--rose); }
 .activity-timeline .card p:empty { display:none; }
+
+.checklist-toolbar { display:flex; align-items:flex-start; flex-wrap:wrap; gap:10px; margin:16px 0; }
+.checklist-toolbar details { flex:1; min-width:150px; }
+.checklist-toolbar summary { min-height:44px; padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+.template-options { display:grid; gap:8px; padding:10px 0; }
+.template-options button { text-align:left; }
+.document-toolbar { align-items:center; margin:16px 0; }
+.document-list { display:grid; gap:12px; }
+.document-list .editor-actions { align-items:center; margin:12px 0 0; }
+.document-list .editor-actions button:last-child { background:var(--surface); }
