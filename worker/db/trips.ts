@@ -16,7 +16,7 @@ export async function listDestinations(db: Database, subject: string, tripId: st
   ).bind(subject,tripId).all<{role: Role}>();
   if (!members.length) return null;
   const { results } = await db.prepare(
-    'SELECT d.id,d.trip_id AS tripId,d.city,d.country,d.timezone,d.arrival_date AS arrivalDate,d.departure_date AS departureDate,d.currency,d.sort_order AS sortOrder,d.notes,d.created_at AS createdAt,d.updated_at AS updatedAt,d.created_by AS createdBy,d.updated_by AS updatedBy,d.version,d.deleted_at AS deletedAt FROM destinations d JOIN trips t ON t.id=d.trip_id '+membership+' WHERE u.access_subject=? AND t.id=? AND t.deleted_at IS NULL AND d.deleted_at IS NULL ORDER BY d.sort_order,d.id'
+    'SELECT d.id,d.trip_id AS tripId,d.city,d.country,d.timezone,d.arrival_date AS arrivalDate,d.departure_date AS departureDate,d.currency,d.sort_order AS sortOrder,d.notes,d.created_at AS createdAt,d.updated_at AS updatedAt,d.created_by AS createdBy,d.updated_by AS updatedBy,d.version,d.deleted_at AS deletedAt FROM destinations d JOIN trips t ON t.id=d.trip_id '+membership+' WHERE u.access_subject=? AND t.id=? AND t.deleted_at IS NULL AND d.deleted_at IS NULL ORDER BY d.arrival_date,d.departure_date,d.sort_order,d.id'
   ).bind(subject,tripId).all<DestinationRecord>();
   return results;
 }
