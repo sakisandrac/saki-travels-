@@ -379,3 +379,13 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
  .dashboard>.dash-schedule:has(+.dash-schedule){grid-column:auto}
  .dashboard>.dash-signoff,.dashboard>.preview-note{grid-column:1/-1}
 }
+
+/* Booking cards adapt to available content width, not device pixel count. */
+.booking-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start;min-width:0;overflow-wrap:anywhere}
+.booking-grid>*{min-width:0;margin:0}
+.booking-grid:empty{display:none}
+.booking-grid-editor{grid-column:1/-1}
+@media (orientation:landscape) and (min-width:600px){
+ .booking-grid:not(.booking-grid-focused){grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+ .booking-grid:not(.booking-grid-focused)>:only-child{max-width:540px;width:100%}
+}
