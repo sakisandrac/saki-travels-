@@ -34,7 +34,7 @@ export async function tripRoutes(request: Request, db: Database | undefined, sub
   }
   if (request.method !== 'GET') return json({error:'Method not allowed'},405);
   if (!db) return json({error:'Database not configured'},503);
-  if (!match) return json({trips:await listTrips(db,subject)});
+  if (!match) return json({trips:await listTrips(db,subject,new URL(request.url).searchParams.get('archived')==='true')});
   const destinations = await listDestinations(db,subject,match[1]);
   return destinations === null ? json({error:'Not found'},404) : json({destinations});
 }
