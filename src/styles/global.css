@@ -361,3 +361,21 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 }
 .dashboard .dash-hero.dash-countdown{background:#fffaf8;background-image:none;border:1px solid #e8cbd8;padding:8px}
 .dash-countdown .dash-paper{background:transparent;border:0;padding:8px 12px}
+
+/* Overview: consistent spacing and a balanced summary at wide landscape sizes. */
+.dashboard{margin-top:16px;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+.dash-summary{display:grid;gap:16px;min-width:0;grid-column:1/-1}
+.dashboard .dash-summary .dash-countdown{align-content:center;min-width:0}
+.dashboard .dash-heading{gap:8px}
+.dashboard .dash-booking,.dashboard .dash-packing{padding:14px;gap:8px}
+.dashboard .dash-heading a{min-height:44px}
+@media (min-width:900px) and (orientation:landscape){
+ .dashboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+ .dash-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+ .dash-summary>:only-child{grid-column:1/-1}
+ .dashboard>.dash-schedule:has(+.dash-summary),.dashboard>.dash-schedule:has(+p),.dashboard>.dash-schedule:only-of-type{grid-column:1/-1}
+ .dashboard>.dash-schedule:has(+.dash-summary):not(.dash-schedule + .dash-schedule){grid-column:1/-1}
+ .dashboard>.dash-schedule + .dash-schedule{grid-column:auto}
+ .dashboard>.dash-schedule:has(+.dash-schedule){grid-column:auto}
+ .dashboard>.dash-signoff,.dashboard>.preview-note{grid-column:1/-1}
+}
