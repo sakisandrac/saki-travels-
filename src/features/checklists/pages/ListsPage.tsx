@@ -1,4 +1,5 @@
-import {Luggage,UserRound,Package,ChevronRight} from 'lucide-react';
+import {PageHeading} from '../../../components/ui/PageHeading';
+import {Luggage,UserRound,Package,ChevronRight,ListChecks} from 'lucide-react';
 import {useState} from 'react';
 import {Card} from '../../../components/Card';
 import {Progress} from '../../../components/ui/Progress';
@@ -25,7 +26,7 @@ export function ListsPage({items,onChange,demo=true,readOnly=false,bags=defaultL
   function moveSelected(){if(readOnly||!selectedVisible.length)return;const ids=new Set(selectedVisible.map(i=>i.id));onChange(items.map(i=>ids.has(i.id)?{...i,location:target}:i));resetSelection();}
 
   function save(item:Item){onChange(items.some(i=>i.id===item.id)?items.map(i=>i.id===item.id?item:i):[...items,item]);setEditing(null);}
-  return <><h1>{kind==='packing'?'Let’s get packing!':'Before we go ♡'}</h1>{demo&&<p className="preview-note">Demo only · changes reset on refresh.</p>}
+  return <><PageHeading title="Packing & lists" icon={ListChecks}/>{demo&&<p className="preview-note">Demo only · changes reset on refresh.</p>}
     <div className="editor-actions"><button aria-pressed={kind==='packing'} onClick={()=>{setKind('packing');open('home');}}>Packing</button><button aria-pressed={kind==='tasks'} onClick={()=>{setKind('tasks');open('all');}}>Pre-trip tasks</button></div>
     {kind==='packing'&&screen==='home'?<div className="packing-hub">
       <Card><Progress label="Getting ready" completed={packing.filter(i=>i.done).length} total={packing.length}/></Card>
