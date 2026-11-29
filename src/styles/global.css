@@ -524,3 +524,14 @@ button[data-action="delete"], .editor-form button[data-action="delete"], .editor
 .activity-card-address>div{display:flex;align-items:flex-start;gap:7px;overflow-wrap:anywhere;}
 .activity-card-address svg{flex-shrink:0;color:var(--rose);}
 .activity-card-address a{justify-self:end;display:inline-flex;align-items:center;gap:4px;color:var(--rose);}
+
+.saved-places-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.saved-places-heading h2{margin:0;}
+.saved-places-heading>div{display:flex;gap:4px;flex-shrink:0;}
+.saved-places-heading button{min-width:44px;min-height:44px;display:grid;place-items:center;}
+.saved-places-heading button[aria-pressed=true]{background:#f5dce6;border-radius:10px;}
+.saved-places-toolbar{display:grid;gap:12px;min-width:0;}
+.saved-places-toolbar .saved-places-search{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;}
+.saved-places-filters{display:flex;flex-wrap:wrap;gap:6px;}
+.saved-places-filters button{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;min-height:40px;padding:6px 10px;border-radius:999px;font-size:.85rem;background:#fffafb;color:var(--rose);border:1px solid var(--border);}
+.saved-places-filters button[aria-pressed=true]{background:var(--rose);color:white;border-color:var(--rose);}
