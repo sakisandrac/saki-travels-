@@ -84,3 +84,8 @@ main { padding-bottom:calc(120px + env(safe-area-inset-bottom)); }
 summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .checklist-item>p { margin:0 0 8px 30px; font-size:.85rem; }
 @media(min-width:800px){main{padding-bottom:24px;}}
+
+.document-title { display:flex; align-items:center; gap:10px; }
+.document-title svg { flex-shrink:0; color:var(--rose); }
+.file-action { display:inline-flex; align-items:center; min-height:44px; padding:9px 12px; border-radius:12px; background:var(--sakura); text-decoration:none; }
+.editor-actions details button { display:block; margin:6px 0; }
