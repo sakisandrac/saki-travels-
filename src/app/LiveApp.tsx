@@ -1,3 +1,4 @@
+import {DocumentsPage} from '../features/documents/DocumentsPage';
 import {BookingsPage} from '../features/bookings/BookingsPage';
 import {LiveListsPage} from '../features/checklists/pages/LiveListsPage';
 import {useEffect,useState} from 'react';
@@ -29,6 +30,7 @@ export function LiveApp(){
  <Route path="trips" element={manage}/>
  <Route path="explore" element={trip?<ExplorePage trip={trip}/>:unavailable}/>
  <Route path="explore/:destinationId" element={trip?<DestinationPage trip={trip} demo={false} readOnly={record?.role==='viewer'} currencies={Object.fromEntries(destinations.map(d=>[d.id,d.currency]))}/>:unavailable}/>
+ <Route path="documents" element={record?<DocumentsPage key={record.id} tripId={record.id} readOnly={record.role==='viewer'}/>:unavailable}/>
  <Route path="bookings" element={record?<BookingsPage key={record.id} tripId={record.id} readOnly={record.role==='viewer'}/>:unavailable}/>
  <Route path="lists" element={record&&subject?<LiveListsPage key={JSON.stringify([subject,record.id])} scope={{accountId:subject,tripId:record.id}} readOnly={record.role==='viewer'}/>:unavailable}/>
  <Route path="*" element={<EmptyState title="Coming soon" description="This feature is not connected to your private trip yet."/>}/>
