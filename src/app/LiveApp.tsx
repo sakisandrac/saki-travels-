@@ -1,3 +1,5 @@
+import {DashboardPage} from '../features/trips/pages/DashboardPage';
+import {CurrencyConverter} from '../features/expenses/CurrencyConverter';
 import {ExpensesPage} from '../features/expenses/ExpensesPage';
 import {DocumentsPage} from '../features/documents/DocumentsPage';
 import {BookingsPage} from '../features/bookings/BookingsPage';
@@ -9,8 +11,6 @@ import type {DestinationRecord} from '../../shared/types/core';
 import {toTrip} from '../features/trips/recordMapping';
 import {LiveTripsPage} from '../features/trips/pages/LiveTripsPage';
 import {ExplorePage,DestinationPage} from '../features/trips/pages/ExplorePage';
-import {TripHero} from '../features/trips/components/TripHero';
-import {localDate} from '../lib/dates';
 import {AppLayout} from './layouts/AppLayout';
 import {EmptyState} from '../components/ui/EmptyState';
 const api=accountApi();
@@ -27,11 +27,12 @@ export function LiveApp(){
  const manage=<LiveTripsPage key={selected} trips={trips} selected={selected} destinations={loaded===selected?destinations:[]} onSelect={setSelected} onCreate={async v=>{const id=await api.createTrip(v);setTrips(await api.trips());setSelected(id);}} onDestination={async(id,v)=>{await api.saveDestination(selected,id,v);setDestinations(await api.destinations(selected));}}/>;
  const unavailable=<><p role="status">{record?(loaded==='error'?'Unable to load destinations.':'Loading destinations…'):'No trips yet.'}</p><Link to="/trips">My trips</Link><button onClick={reload}>Reload</button></>;
  return <Routes><Route element={<AppLayout demo={false}/>}>
- <Route index element={trip?<><TripHero trip={trip} today={localDate()}/><Link to="/explore">Explore destinations</Link><Link to="/lists">Packing and pre-trip tasks</Link></>:unavailable}/>
+ <Route index element={trip?<DashboardPage key={JSON.stringify([subject,trip.id])} trip={trip} destinations={destinations} subject={subject}/>:unavailable}/>
  <Route path="trips" element={manage}/>
  <Route path="explore" element={trip?<ExplorePage trip={trip}/>:unavailable}/>
  <Route path="explore/:destinationId" element={trip?<DestinationPage trip={trip} demo={false} readOnly={record?.role==='viewer'} currencies={Object.fromEntries(destinations.map(d=>[d.id,d.currency]))}/>:unavailable}/>
  <Route path="documents" element={record?<DocumentsPage key={record.id} tripId={record.id} readOnly={record.role==='viewer'}/>:unavailable}/>
+ <Route path="currency" element={<CurrencyConverter/>}/>
  <Route path="expenses" element={trip?<ExpensesPage key={trip.id} trip={trip} readOnly={record?.role==='viewer'}/>:unavailable}/>
  <Route path="bookings" element={record?<BookingsPage key={record.id} tripId={record.id} readOnly={record.role==='viewer'}/>:unavailable}/>
  <Route path="lists" element={record&&subject?<LiveListsPage key={JSON.stringify([subject,record.id])} scope={{accountId:subject,tripId:record.id}} readOnly={record.role==='viewer'}/>:unavailable}/>
