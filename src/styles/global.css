@@ -484,3 +484,7 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .packing-template-menu{position:relative;margin-left:auto;align-self:center}
 .packing-template-options{position:absolute;right:0;top:100%;z-index:20;display:grid;gap:4px;padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;min-width:190px;box-shadow:0 6px 20px #0001}
 .packing-template-options button{text-align:left;white-space:nowrap}
+
+.booking-type-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:540px;width:100%}
+.booking-type-filters button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;min-width:0;font-size:clamp(10px,2.5vw,13px);line-height:1.2;white-space:nowrap}
+.booking-type-filters button[aria-pressed="true"]{background:#9e4067;color:white}
