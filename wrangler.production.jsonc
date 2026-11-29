@@ -26,5 +26,9 @@
       "bucket_name": "saki-travels-documents"
     }
   ],
-  "keep_vars": true
+  "keep_vars": true,
+  "vars": {
+    "ACCESS_AUD": "5f9a6f4838b49891ff22407d9ba6c5e1ff002536ee8c0b016802cd246bf7740b",
+    "ACCESS_TEAM_DOMAIN": "cool-smoke-7ff3.cloudflareaccess.com"
+  }
 }
