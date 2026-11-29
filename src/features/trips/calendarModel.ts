@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
 import {accountApi,type MemberTrip} from './accountApi';
 import {itineraryApi} from '../itinerary/api';
-import {todaysActivities} from '../dashboard';
+import {todaysActivities} from './dashboard';
 import type {Booking} from '../../../shared/bookings';
 import type {DestinationRecord} from '../../../shared/types/core';
 import type {Itinerary} from '../../../shared/types/itinerary';
