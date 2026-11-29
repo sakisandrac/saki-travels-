@@ -361,3 +361,14 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 }
 .dashboard .dash-hero.dash-countdown{background:#fffaf8;background-image:none;border:1px solid #e8cbd8;padding:8px}
 .dash-countdown .dash-paper{background:transparent;border:0;padding:8px 12px}
+
+.booking-card-grid{display:grid;gap:12px;min-width:0}
+.booking-card-grid:empty{display:none}
+@media (min-width:900px) and (orientation:landscape){
+ .booking-card-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+ .booking-card-grid>*{min-width:0;overflow-wrap:anywhere}
+ .booking-card-grid>.booking-grid-editor{grid-column:1/-1}
+ .bookings-layout .booking-grid-editor{width:100%;max-width:760px}
+ .bookings-layout>.booking-filters{flex-wrap:wrap;overflow:visible}
+ .bookings-layout>label{max-width:340px}
+}
