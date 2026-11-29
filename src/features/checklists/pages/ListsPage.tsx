@@ -1,6 +1,6 @@
 import {BackControl} from '../../../components/ui/BackControl';
 import {PageHeading} from '../../../components/ui/PageHeading';
-import {Luggage,UserRound,Package,ChevronRight,ListChecks} from 'lucide-react';
+import {Luggage,UserRound,Package,ChevronRight,ListChecks,Plus} from 'lucide-react';
 import {useState} from 'react';
 import {Card} from '../../../components/Card';
 import {Progress} from '../../../components/ui/Progress';
@@ -33,8 +33,7 @@ export function ListsPage({items,onChange,demo=true,readOnly=false,bags=defaultL
     {kind==='packing'&&screen==='home'?<div className="packing-hub">
       <Card><Progress label="Getting ready" completed={packing.filter(i=>i.done).length} total={packing.length}/></Card>
       <div className="packing-group-heading"><h2>Our bags</h2>{manageBags&&!readOnly&&<button onClick={manageBags}>Manage</button>}</div>
-      <div className="packing-bag-grid">{locations.filter(l=>l!=='Not assigned').map(l=>{const list=packing.filter(i=>i.location===l);return <button className="packing-tile" key={l} onClick={()=>open('bag','all',l)}><Luggage/><strong>{l}</strong><small>{list.filter(i=>i.done).length} / {list.length} packed</small></button>;})}</div>
-      {manageBags&&!readOnly&&<button onClick={manageBags}>+ Add a bag</button>}
+      <div className="packing-bag-grid">{locations.filter(l=>l!=='Not assigned').map(l=>{const list=packing.filter(i=>i.location===l);return <button className="packing-tile" key={l} onClick={()=>open('bag','all',l)}><Luggage/><strong>{l}</strong><small>{list.filter(i=>i.done).length} / {list.length} packed</small></button>;})}{manageBags&&!readOnly&&<button type="button" className="packing-tile" onClick={manageBags} style={{border:'1px dashed #c77c9b',background:'transparent',alignItems:'center',justifyContent:'center',textAlign:'center',color:'#a3446c'}}><Plus aria-hidden="true"/><strong>Add a bag</strong></button>}</div>
       <h2>Packing by person</h2><div className="packing-people">{owners.map(o=><button className={ownerClass(o)} key={o} onClick={()=>open('person',o)}><UserRound/><span>{ownerLabel(o)}</span></button>)}</div>
       <button className="packing-tile packing-wide" onClick={()=>open('sort')}><Package/><span><strong>Organize my packing</strong><small>{packing.filter(i=>i.location==='Not assigned').length} items need a bag</small></span><ChevronRight/></button>
       <button onClick={()=>open('all')}>View all items</button>
