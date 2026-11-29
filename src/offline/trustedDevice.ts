@@ -8,8 +8,9 @@ export function readTrust(){try{return trustedSubject(localStorage.getItem(trust
 export function trustDevice(subject:string){if(!subject)throw Error('Sign in first');localStorage.setItem(trustKey,JSON.stringify({subject,expires:Date.now()+trustDuration}));}
 export function forgetTrust(){localStorage.removeItem(trustKey);}
 export async function clearDeviceAccount(subject:string,db:OfflineDatabase=offlineDb){
- await db.transaction('rw',db.downloads,db.records,db.mutations,async()=>{
- if(await db.mutations.where('accountId').equals(subject).count())throw Error('Unsynced edits remain. Reconnect and sync before clearing.');
+ await db.transaction('rw',db.downloads,db.records,db.mutations,db.files,db.expenseDrafts,async()=>{
+ if(await db.expenseDrafts.where('subject').equals(subject).count()||await db.mutations.where('accountId').equals(subject).count())throw Error('Unsynced edits remain. Reconnect and sync before clearing.');
+ await db.files.where('subject').equals(subject).delete();
  await db.downloads.where('subject').equals(subject).delete();
  await db.records.where('accountId').equals(subject).delete();
  });
