@@ -316,3 +316,48 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
  .packing-detail-content{display:block;min-width:0}
  .packing-bag-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
 }
+
+/* Tablet landscape refinement; portrait keeps the original layout. */
+.saved-places-controls,.saved-places-grid,.saved-place-editor,.day-heading-actions{display:contents}
+@media (min-width:900px) and (orientation:landscape){
+ .calendar-layout{grid-template-columns:minmax(280px,2fr) minmax(0,3fr)}
+ .calendar-layout>.calendar-paper{position:sticky;top:12px;align-self:start}
+ .calendar-layout-day{grid-template-columns:minmax(220px,1fr) minmax(0,3fr)}
+ .calendar-agenda-column .agenda-row{grid-template-columns:58px 18px minmax(0,1fr) 16px}
+ .travel-calendar .calendar-tabs{max-width:460px}
+ .travel-calendar .calendar-controls{max-width:560px}
+ .destination-tabs:not(.map-scope){max-width:520px}
+ .compact-itinerary{margin-top:4px;gap:10px}
+ .compact-itinerary .date-strip button{min-width:54px;padding:5px 8px;gap:0}
+ .compact-itinerary .date-strip strong{font-size:1.15rem}
+ .day-heading{justify-content:flex-start;flex-wrap:wrap}
+ .day-heading>div:first-child{flex:0 1 auto}
+ .day-heading>.day-heading-actions{display:flex;flex:0 0 auto;gap:4px;margin-left:12px}
+ .itinerary-layout.with-map{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+ .itinerary-map-column{align-self:start}
+ .itinerary-map-column .map-scope button{font-size:.85rem;padding:6px 8px}
+ .itinerary-plans-column .add-day-action{justify-self:start;padding-inline:20px}
+ .itinerary-plans-column .add-day-menu{max-width:480px;width:100%}
+ .itinerary-plans-column .activity-timeline:empty{display:none}
+ .itinerary-plans-column>p{margin:4px 0}
+ .saved-places-controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px}
+ .saved-places-controls>.form-field{flex:0 1 220px;min-width:160px}
+ .saved-places-controls>button{flex:0 0 auto}
+ .saved-places-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+ .saved-places-grid:empty,.saved-place-editor:empty{display:none}
+ .saved-place-editor{display:grid;gap:12px;width:100%;max-width:640px;justify-self:start}
+ .saved-place-editor>section{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px}
+ .saved-place-editor>section>form{grid-template-columns:minmax(0,1fr) auto;align-items:end;margin-top:0}
+ .saved-place-editor>section>form>label{display:grid;gap:6px;min-width:0}
+ .saved-place-editor>.card>form{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+ .saved-place-editor>.card>form>[role=alert]{grid-column:1/-1}
+}
+
+/* Carry the journal gingham into every trip page, not just the overview. */
+.workspace-banner.adventure-header{
+ background-color:#fae6ed;
+ background-image:repeating-linear-gradient(90deg,transparent 0 12px,#e8adc340 12px 24px),repeating-linear-gradient(0deg,transparent 0 12px,#e8adc340 12px 24px);
+ border:1px solid #e8cbd8;
+}
+.dashboard .dash-hero.dash-countdown{background:#fffaf8;background-image:none;border:1px solid #e8cbd8;padding:8px}
+.dash-countdown .dash-paper{background:transparent;border:0;padding:8px 12px}
