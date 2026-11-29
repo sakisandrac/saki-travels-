@@ -1,7 +1,7 @@
-import {useState,type FormEvent} from 'react';
-import {Pencil,MapPin,MoreHorizontal,Plus} from 'lucide-react';
+import {useEffect,useState,type FormEvent} from 'react';
+import {Pencil,MapPin,MoreHorizontal,Plus,Map,Ticket,ListChecks,Folder,Calculator,Download,Archive,Settings} from 'lucide-react';
 import {formatDate} from '../../../lib/dates';
-import {Link} from 'react-router-dom';
+import {Link,useLocation} from 'react-router-dom';
 import {toTrip} from '../recordMapping';
 import {Card} from '../../../components/Card';
 import {FormField} from '../../../components/ui/FormField';
@@ -18,8 +18,13 @@ export function LiveTripsPage({trips,selected,destinations,onSelect,onCreate,onE
  const [editing,setEditing]=useState<string|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const [details,setDetails]=useState(false),[menu,setMenu]=useState(false);
  const [archived,setArchived]=useState<MemberTrip[]>([]),[removed,setRemoved]=useState<{id:string;name:string;version:number}[]>([]),[showArchive,setShowArchive]=useState(false);
+ const location=useLocation();
+ const [cities,setCities]=useState<Record<string,string[]>>({});
+ const [openMenu,setOpenMenu]=useState('');
+ useEffect(()=>{if(selected)return;let active=true;void Promise.all(trips.map(async t=>[t.id,(await api.destinations(t.id).catch(()=>[])).map(d=>d.city)] as const)).then(rows=>{if(active)setCities(Object.fromEntries(rows));});return()=>{active=false;};},[trips,selected]);
  const trip=trips.find(t=>t.id===selected);
  async function loadArchive(){await save(async()=>{setArchived(await api.trips(true));setRemoved(trip?.role==='admin'?await api.archivedDestinations(trip.id):[]);setShowArchive(true);});}
+ useEffect(()=>{if(location.pathname==='/archive')void loadArchive();},[location.pathname]);
  async function archive(id:string,version:number,value:boolean,destinationId?:string){if(value&&!window.confirm('Archive this '+(destinationId?'destination':'trip')+'? Its plans will be preserved.'))return;await save(async()=>{await api.archive(id,version,value,destinationId);onReload();});}
  async function save(action:()=>Promise<void>){if(busy)return;setBusy(true);setError('');try{await action();setEditing(null);}catch{setError('Save could not be confirmed. Reload your trips before trying again.');}finally{setBusy(false);}}
  const destination=destinations.find(d=>d.id===editing);
@@ -29,11 +34,11 @@ export function LiveTripsPage({trips,selected,destinations,onSelect,onCreate,onE
   if(!value){setError('Check all fields, including arrival and departure dates, time zone and currency.');return;}
   void save(()=>onDestination(destination?.id??crypto.randomUUID(),value));
  }
- return <><div className="adventure-heading"><h1>My adventures ♡</h1><button onClick={()=>setEditing('new')}><Plus size={16}/> New trip</button></div>{error&&<p role="alert">{error}</p>}<fieldset disabled={busy} className="editor-form">
+ return <>{trip?<div className="adventure-heading"><h1>Manage adventure ♡</h1></div>:location.pathname==='/archive'?<h1>Archived adventures ♡</h1>:<section className="hub-hero"><small>THE WORLD IS WAITING</small><h1>Where to next? ♡</h1><p>Little adventures, big memories.</p><button onClick={()=>setEditing('new')}><Plus size={16}/> Plan an adventure</button></section>}{error&&<p role="alert">{error}</p>}<fieldset disabled={busy} className="editor-form">
  {trip&&<section className="adventure-current"><small>Current adventure</small><div className="adventure-heading"><h2>{trip.name}</h2><button aria-label="Trip options" aria-expanded={menu} onClick={()=>setMenu(!menu)}><MoreHorizontal size={20}/></button></div><p>{formatDate(trip.startDate)} – {formatDate(trip.endDate)}</p><p>{destinations.map(d=>d.city).join(' · ')}</p><Link to={"/trips/"+trip.id}>Open trip →</Link>{menu&&<div className="editor-actions">{trip.role==='admin'&&<button onClick={()=>{setEditing('trip');setMenu(false);}}>Edit trip</button>}{trip.role==='admin'&&<button onClick={()=>void archive(trip.id,trip.version,true)}>Archive trip</button>}<button onClick={()=>{setDetails(true);setMenu(false);}}>Manage destinations</button>{trip.role==='admin'&&<Link to={"/trips/"+trip.id+"/members"}>Family access</Link>}</div>}</section>}
  {editing==='trip'&&trip&&<Card><TripForm key={trip.id} trip={toTrip(trip,destinations)} onSave={v=>void save(()=>onEdit(trip.id,v,trip.version))}/></Card>}
- {trips.some(t=>t.id!==selected)&&<><h2>{trip?'Other adventures':'Your adventures'}</h2>{trips.filter(t=>t.id!==selected).map(t=><Card key={t.id}><div className="adventure-heading"><div><strong>{t.name}</strong><p>{formatDate(t.startDate)} – {formatDate(t.endDate)}</p></div><button onClick={()=>onSelect(t.id)}>Open adventure</button><Link to={'/trips/'+t.id+'/manage'}>Manage</Link></div></Card>)}</>}
- <button className="adventure-new" onClick={()=>setEditing('new')}>+ Plan another adventure</button>
+ {!trip&&location.pathname!=='/archive'&&trips.length>0&&<><h2>My adventures</h2>{trips.filter(t=>t.id!==selected).map(t=><Card key={t.id}><div className="adventure-heading"><div><small>{t.startDate>new Date().toISOString().slice(0,10)?'UPCOMING ADVENTURE':'ADVENTURE'}</small><h3>{t.name}</h3><p>{formatDate(t.startDate)} – {formatDate(t.endDate)}</p><small>{cities[t.id]?.join(' · ')}</small></div><button aria-label={'Options for '+t.name} aria-expanded={openMenu===t.id} onClick={()=>setOpenMenu(openMenu===t.id?'':t.id)}><MoreHorizontal size={20}/></button></div>{openMenu===t.id&&<Link to={'/trips/'+t.id+'/manage'}>Manage adventure</Link>}<div className="hub-shortcuts">{[{path:'explore',label:'Explore',Icon:Map},{path:'bookings',label:'Bookings',Icon:Ticket},{path:'lists',label:'Lists',Icon:ListChecks},{path:'documents',label:'Docs',Icon:Folder}].map(({path,label,Icon})=><Link key={path} to={'/trips/'+t.id+'/'+path}><span><Icon size={22}/></span>{label}</Link>)}</div><button className="hub-open" onClick={()=>onSelect(t.id)}>Open adventure →</button></Card>)}</>}
+ {!trip&&location.pathname!=='/archive'&&<><h2>Travel essentials</h2><div className="hub-essentials">{[{path:'/currency',label:'Currency converter',Icon:Calculator},{path:'/settings#downloads',label:'Downloaded trips',Icon:Download},{path:'/archive',label:'Past adventures',Icon:Archive},{path:'/settings',label:'Settings',Icon:Settings}].map(({path,label,Icon})=><Link key={path} to={path}><Icon size={24}/>{label}</Link>)}</div></>}
  {editing==='new'&&<Card><TripForm onSave={v=>void save(()=>onCreate(v))}/></Card>}
  {trip&&<button aria-expanded={details} onClick={()=>setDetails(!details)}>{details?'Hide destinations':'Manage destinations'}</button>}{trip&&details&&<><h2>Destinations</h2>{destinations.map(d=><Card key={d.id}><div className="trip-destination-row"><MapPin size={22} aria-hidden="true"/><div className="trip-destination-copy"><strong>{d.city}</strong><small>{d.country}</small><small>{formatDate(d.arrivalDate)} – {formatDate(d.departureDate)}</small></div>{trip.role!=='viewer'&&<button type="button" className="icon-action" aria-label={'Edit '+d.city} onClick={()=>setEditing(d.id)}><Pencil size={18}/></button>}{trip.role==='admin'&&<button onClick={()=>void archive(trip.id,d.version,true,d.id)}>Archive</button>}</div></Card>)}
  {trip.role!=='viewer'&&<button onClick={()=>setEditing('destination')}>Add destination</button>}
@@ -42,6 +47,6 @@ export function LiveTripsPage({trips,selected,destinations,onSelect,onCreate,onE
  <FormField label="Time zone"><TimezoneSelect name="timezone" defaultValue={destination?.timezone} required/></FormField><FormField label="Currency"><CurrencySelect name="currency" defaultValue={destination?.currency} required/></FormField>{error&&<p role="alert">{error}</p>}<FormField label="Arrival"><input type="date" name="arrivalDate" required min={trip.startDate} max={trip.endDate} defaultValue={destination?.arrivalDate??trip.startDate}/></FormField>
  <FormField label="Departure"><input type="date" name="departureDate" required min={trip.startDate} max={trip.endDate} defaultValue={destination?.departureDate??trip.endDate}/></FormField>
  <FormField label="Notes"><textarea name="notes" maxLength={2000} defaultValue={destination?.notes??''}/></FormField><button type="submit">Save destination</button></form></Card>}</>}
- <button onClick={()=>showArchive?setShowArchive(false):void loadArchive()}>{showArchive?'Hide archive':'View archive'}</button>{showArchive&&<><h2>Archived adventures</h2>{archived.map(t=><Card key={t.id}><strong>{t.name}</strong><button onClick={()=>void archive(t.id,t.version,false)}>Restore trip</button></Card>)}{trip?.role==='admin'&&<><h2>Archived destinations</h2>{removed.map(d=><Card key={d.id}><strong>{d.name}</strong><button onClick={()=>void archive(trip.id,d.version,false,d.id)}>Restore destination</button></Card>)}</>}</>}
+ {trip&&<button onClick={()=>showArchive?setShowArchive(false):void loadArchive()}>{showArchive?'Hide archive':'View archive'}</button>}{showArchive&&<><h2>Archived adventures</h2>{archived.map(t=><Card key={t.id}><strong>{t.name}</strong><button onClick={()=>void archive(t.id,t.version,false)}>Restore trip</button></Card>)}{trip?.role==='admin'&&<><h2>Archived destinations</h2>{removed.map(d=><Card key={d.id}><strong>{d.name}</strong><button onClick={()=>void archive(trip.id,d.version,false,d.id)}>Restore destination</button></Card>)}</>}</>}
  {editing&&<button onClick={()=>setEditing(null)}>Cancel</button>}</fieldset>{busy&&<p role="status">Saving…</p>}</>;
 }
