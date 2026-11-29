@@ -1,9 +1,10 @@
 import {validDate} from './tripValidation';
 export const bookingKinds=['flight','hotel','transport','reservation'] as const;
 export type BookingKind=typeof bookingKinds[number];
-export type BookingFields={destinationId?:string;arrivalDestinationId?:string;kind:BookingKind;title:string;startDate:string;startTime:string;startZone:string;endDate:string;endTime:string;endZone:string;provider:string;reference:string;origin:string;destination:string;address:string;details:string;notes:string};
+export type BookingFields={mapsUrl?:string;destinationId?:string;arrivalDestinationId?:string;kind:BookingKind;title:string;startDate:string;startTime:string;startZone:string;endDate:string;endTime:string;endZone:string;provider:string;reference:string;origin:string;destination:string;address:string;details:string;notes:string};
 export type Booking=BookingFields&{id:string;version:number};
 export type BookingWrite=BookingFields&{baseVersion:number;deleted:boolean};
+export function validMapsUrl(value:string){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&(['maps.google.com','maps.app.goo.gl'].includes(u.hostname)||(['www.google.com','google.com'].includes(u.hostname)&&u.pathname.startsWith('/maps'))||(u.hostname==='goo.gl'&&u.pathname.startsWith('/maps/')));}catch{return false;}}
 export function parseBooking(raw:unknown):BookingWrite|null{
  if(!raw||typeof raw!=='object')return null;
  const v=raw as BookingWrite;
@@ -14,7 +15,8 @@ export function parseBooking(raw:unknown):BookingWrite|null{
  const zone=(s:string)=>{try{if(!s)return false;new Intl.DateTimeFormat('en',{timeZone:s});return true;}catch{return false;}};
  if(!v.title.trim()||!validDate(v.startDate)||!zone(v.startZone)||!time(v.startTime)||!time(v.endTime)||(v.endDate?(!validDate(v.endDate)||!zone(v.endZone)):!!(v.endTime||v.endZone)))return null;
  if(v.endDate&&v.startZone===v.endZone&&(v.endDate<v.startDate||(v.endDate===v.startDate&&v.startTime&&v.endTime&&v.endTime<v.startTime)))return null;
+ if(v.mapsUrl!==undefined&&(typeof v.mapsUrl!=='string'||v.mapsUrl.length>2000||(v.mapsUrl.trim()&&!validMapsUrl(v.mapsUrl.trim()))))return null;
  const fields=Object.fromEntries(Object.keys(limits).map(k=>[k,v[k as keyof typeof limits]])) as Pick<BookingFields,keyof typeof limits>;
  for(const id of [v.destinationId,v.arrivalDestinationId])if(id!==undefined&&(typeof id!=='string'||(id!==''&&!/^[a-zA-Z0-9_-]{1,128}$/.test(id))))return null;
- return {...fields,...(v.destinationId!==undefined?{destinationId:v.destinationId}:{}),...(v.arrivalDestinationId!==undefined?{arrivalDestinationId:v.arrivalDestinationId}:{}),title:v.title.trim(),kind:v.kind,baseVersion:v.baseVersion,deleted:v.deleted};
+ return {...fields,...(v.mapsUrl!==undefined?{mapsUrl:v.mapsUrl.trim()}:{}),...(v.destinationId!==undefined?{destinationId:v.destinationId}:{}),...(v.arrivalDestinationId!==undefined?{arrivalDestinationId:v.arrivalDestinationId}:{}),title:v.title.trim(),kind:v.kind,baseVersion:v.baseVersion,deleted:v.deleted};
 }
