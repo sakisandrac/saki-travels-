@@ -509,3 +509,18 @@ button[data-action="delete"], .editor-form button[data-action="delete"], .editor
 .editor-form > button[data-action], .editor-stack > button[data-action], .editor-form > .editor-actions:has(> button[data-action]):not(:has(> button:not([data-action]))) > button[data-action] {box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:10px 16px;border-radius:12px;font:inherit;}
 .editor-form > .editor-actions:has(> button[data-action]):not(:has(> button:not([data-action]))) {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;}
 .editor-form input,.editor-form textarea,.form-field select {box-sizing:border-box;max-width:100%;}
+
+/* Full-width journal activity cards. */
+.compact-itinerary .activity-timeline{margin:0;gap:12px;}
+.compact-itinerary .compact-activity{display:block;min-width:0;}
+.compact-itinerary .compact-activity .card{padding:12px 14px;background:#fffafb;border-radius:16px;display:grid;gap:6px;}
+.compact-itinerary .activity-timeline .card::before{display:none;}
+.activity-card-top{display:flex;align-items:center;gap:8px;}
+.activity-card-spacer{flex:1;}
+.activity-card-time,.activity-card-status{display:inline-flex;align-items:center;gap:5px;color:var(--rose);font-size:.8rem;}
+.activity-card-time{background:#f5dce6;border-radius:8px;padding:5px 8px;}
+.activity-card-title{font-size:1.1rem;overflow-wrap:anywhere;}
+.activity-card-address{border-top:1px solid var(--border);padding-top:8px;margin-top:3px;display:grid;gap:6px;font-size:.85rem;color:#80636f;}
+.activity-card-address>div{display:flex;align-items:flex-start;gap:7px;overflow-wrap:anywhere;}
+.activity-card-address svg{flex-shrink:0;color:var(--rose);}
+.activity-card-address a{justify-self:end;display:inline-flex;align-items:center;gap:4px;color:var(--rose);}
