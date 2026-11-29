@@ -407,16 +407,16 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
    available, otherwise reserve a narrow rail inside the web viewport.
    Keep the existing layout on portrait and short landscape screens. */
 @media (display-mode:standalone) and (orientation:landscape) and (min-width:600px) and (min-height:360px) and (pointer:coarse){
- .shell:has(> .trip-navigation){
+ .shell:has(> :is(.trip-navigation,.hub-navigation)){
   --trip-rail-width:52px;
   --trip-rail-gutter:8px;
   --trip-content-inset:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px),calc(var(--trip-rail-width) + 2 * var(--trip-rail-gutter)));
   padding-inline:var(--trip-content-inset);
  }
- .shell:has(> .trip-navigation)>main{
+ .shell:has(> :is(.trip-navigation,.hub-navigation))>main{
   padding-bottom:max(24px,env(safe-area-inset-bottom,0px));
  }
- .shell>.trip-navigation{
+ .shell>:is(.trip-navigation,.hub-navigation){
   position:fixed;
   inset:auto max(var(--trip-rail-gutter),calc((env(safe-area-inset-right,0px) - var(--trip-rail-width)) / 2)) max(12px,env(safe-area-inset-bottom,0px)) auto;
   width:var(--trip-rail-width);
@@ -434,7 +434,7 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
   overflow-y:auto;
   z-index:1000;
  }
- .shell>.trip-navigation>a{
+ .shell>:is(.trip-navigation,.hub-navigation)>a{
   flex:0 0 44px;
   min-height:44px;
   width:44px;
@@ -442,9 +442,9 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
   padding:0;
   border-radius:50%;
  }
- .shell>.trip-navigation>a.active{background:var(--sakura)}
- .shell>.trip-navigation>a:focus-visible{outline-offset:-3px}
- .shell>.trip-navigation>a span{
+ .shell>:is(.trip-navigation,.hub-navigation)>a.active{background:var(--sakura)}
+ .shell>:is(.trip-navigation,.hub-navigation)>a:focus-visible{outline-offset:-3px}
+ .shell>:is(.trip-navigation,.hub-navigation)>a span{
   position:absolute;
   width:1px;
   height:1px;
