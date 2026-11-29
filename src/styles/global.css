@@ -488,3 +488,12 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .booking-type-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:540px;width:100%}
 .booking-type-filters button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;min-width:0;font-size:clamp(10px,2.5vw,13px);line-height:1.2;white-space:nowrap}
 .booking-type-filters button[aria-pressed="true"]{background:#9e4067;color:white}
+
+/* Shared form action hierarchy, independent of layout. */
+button[data-action="save"], .editor-form button[data-action="save"], .editor-actions button[data-action="save"] {background:#a3446c;color:#fff;border:1px solid #a3446c;}
+button[data-action="cancel"], .editor-form button[data-action="cancel"], .editor-actions button[data-action="cancel"] {background:#fff;color:#68525e;border:1px solid #d8c4ce;}
+button[data-action="delete"], .editor-form button[data-action="delete"], .editor-actions button[data-action="delete"], .compact-itinerary button.quiet-action[data-action="delete"] {background:#fff0f0;color:#b42332;border:1px solid #e8b7bb;}
+
+.delete-confirmation{box-sizing:border-box;width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);border:1px solid #ead2dc;border-radius:20px;padding:20px;background:#fff;color:#583d4b;box-shadow:0 12px 48px #563b4930}
+.delete-confirmation::backdrop{background:#38232f66}
+.delete-confirmation-content{display:grid;gap:12px}.delete-confirmation-content>svg{color:#b42332}.delete-confirmation-content h2,.delete-confirmation-content p{margin:0}.delete-confirmation-content p{color:#795b69;overflow-wrap:anywhere}.delete-confirmation-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.delete-confirmation-actions button[data-action="delete"]{background:#b42332;color:white;border-color:#b42332}
