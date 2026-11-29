@@ -4,9 +4,9 @@ export type MemberTrip = TripRecord & { role: Role };
 
 const tripColumns = 't.id,t.name,t.description,t.start_date AS startDate,t.end_date AS endDate,t.base_currency AS baseCurrency,t.notes,t.created_at AS createdAt,t.updated_at AS updatedAt,t.created_by AS createdBy,t.updated_by AS updatedBy,t.version,t.deleted_at AS deletedAt';
 const membership = 'JOIN trip_members m ON m.trip_id=t.id JOIN users u ON u.id=m.user_id';
-export async function listTrips(db: Database, subject: string): Promise<MemberTrip[]> {
+export async function listTrips(db: Database, subject: string, archived = false): Promise<MemberTrip[]> {
   const { results } = await db.prepare(
-    'SELECT '+tripColumns+',m.role FROM trips t '+membership+' WHERE u.access_subject=? AND t.deleted_at IS NULL ORDER BY t.start_date,t.id'
+    'SELECT '+tripColumns+',m.role FROM trips t '+membership+' WHERE u.access_subject=? AND '+(archived?"t.deleted_at IS NOT NULL AND m.role='admin'":"t.deleted_at IS NULL")+' ORDER BY t.start_date,t.id'
   ).bind(subject).all<MemberTrip>();
   return results;
 }
