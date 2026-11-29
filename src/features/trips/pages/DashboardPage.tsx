@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
-import {Calculator,Wallet,Map,FileText} from 'lucide-react';
+import {Calculator,Map,FileText} from 'lucide-react';
 import {Card} from '../../../components/Card';
 import {Progress} from '../../../components/ui/Progress';
 import {localDate,formatDate,daysUntil} from '../../../lib/dates';
@@ -34,5 +34,5 @@ export function DashboardPage({trip,destinations=[],subject='',demoItems}:{trip:
  {phase==='during'&&current&&<><h2>Today's plans ♡</h2><Card>{plans.result.status==='ready'?<>{todaysActivities(plans.result.data,today).map(a=><p key={a.id}><strong>{a.startTime??'Flexible'}</strong> · {a.title}{a.status==='completed'?' ✓':''}</p>)}{!todaysActivities(plans.result.data,today).length&&<p>No activities planned today.</p>}</>:<SectionStatus status={plans.result.status} retry={plans.retry}/>}<Link to={'/explore/'+current.id}>View itinerary</Link></Card></>}
  {phase!=='after'&&<><h2>Coming up next</h2><Card>{demo?<p>No saved demo bookings.</p>:bookings.result.status==='ready'?next?<><strong>{next.title}</strong><p>{formatDate(next.startDate)} {next.startTime} · {next.startZone}</p><p>{next.kind} · {next.provider}</p></>:<p>No upcoming bookings.</p>:<SectionStatus status={bookings.result.status} retry={bookings.retry}/>}<Link to="/bookings">View bookings</Link></Card></>}
  {phase!=='after'&&<><h2>{phase==='before'?'Getting ready':'Packing and tasks'}</h2><Card>{items?<>{(['Me','Partner','Child','Shared'] as const).map(owner=><div key={owner}>{progress('packing',owner)}</div>)}{progress('tasks')}</>:<SectionStatus status={packing.result.status==='error'?'error':'loading'} retry={packing.retry}/>}<Link to="/lists">View lists</Link></Card></>}
- <h2>Quick access</h2><div className="tiles">{[{label:'Currency',path:'/currency',Icon:Calculator},{label:'Expenses',path:'/expenses',Icon:Wallet},{label:'Maps',path:current?'/explore/'+current.id:'/explore',Icon:Map},{label:'Docs',path:'/documents',Icon:FileText}].map(({label,path,Icon})=><Card key={label}><Link to={path}><Icon size={22} aria-hidden="true"/> {label}</Link></Card>)}</div>{demo&&<p className="preview-note">Demo · live bookings and itinerary are not connected.</p>}{!demo&&<p className="preview-note">Progress reflects server-saved items. Offline dashboard downloads are not enabled yet.</p>}</>;
+ <h2>Quick access</h2><div className="tiles">{[{label:'Currency',path:'/currency',Icon:Calculator},{label:'Maps',path:current?'/explore/'+current.id:'/explore',Icon:Map},{label:'Docs',path:'/documents',Icon:FileText}].map(({label,path,Icon})=><Card key={label}><Link to={path}><Icon size={22} aria-hidden="true"/> {label}</Link></Card>)}</div>{demo&&<p className="preview-note">Demo · live bookings and itinerary are not connected.</p>}{!demo&&<p className="preview-note">Progress reflects server-saved items. Offline dashboard downloads are not enabled yet.</p>}</>;
 }
