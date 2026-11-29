@@ -40,9 +40,9 @@ export function LiveApp(){
  <Route path="explore" element={trip?<ExplorePage trip={trip}/>:unavailable}/>
  <Route path="explore/:destinationId" element={trip?<DestinationPage trip={trip} demo={false} readOnly={record?.role==='viewer'} currencies={Object.fromEntries(destinations.map(d=>[d.id,d.currency]))}/>:unavailable}/>
  <Route path="members" element={record?.role==='admin'?<MembersPage key={record.id} tripId={record.id}/>:unavailable}/>
- <Route path="documents" element={record?<DocumentsPage key={record.id} tripId={record.id} readOnly={record.role==='viewer'}/>:unavailable}/>
+ <Route path="documents" element={record?<DocumentsPage subject={subject} key={record.id} tripId={record.id} readOnly={record.role==='viewer'}/>:unavailable}/>
  <Route path="currency" element={<CurrencyConverter/>}/>
- <Route path="expenses" element={trip?<ExpensesPage key={trip.id} trip={trip} readOnly={record?.role==='viewer'}/>:unavailable}/>
+ <Route path="expenses" element={trip?<ExpensesPage subject={subject} key={trip.id} trip={trip} readOnly={record?.role==='viewer'}/>:unavailable}/>
  <Route path="bookings" element={record?<BookingsPage key={record.id} tripId={record.id} readOnly={record.role==='viewer'}/>:unavailable}/>
  <Route path="lists" element={record&&subject?<LiveListsPage key={JSON.stringify([subject,record.id])} scope={{accountId:subject,tripId:record.id}} readOnly={record.role==='viewer'}/>:unavailable}/>
  <Route path="*" element={<EmptyState title="Coming soon" description="This feature is not connected to your private trip yet."/>}/>
