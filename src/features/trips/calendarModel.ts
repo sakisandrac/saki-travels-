@@ -10,7 +10,7 @@ export type Snapshot={trip:MemberTrip;bookings:Booking[];plans:{destination:Dest
 export function calendarEvents(s:Snapshot):CalendarEvent[]{
  const base='/trips/'+encodeURIComponent(s.trip.id),rows:CalendarEvent[]=[];
  const common={tripId:s.trip.id,tripName:s.trip.name};
- for(const {destination:d,itinerary} of s.plans)for(const day of itinerary.days)for(const a of todaysActivities(itinerary,day.date))rows.push({...common,id:base+'/'+d.id+'/'+a.id,sourceId:a.id,destinationId:d.id,title:a.title,date:day.date,time:a.startTime??'',zone:d.timezone,kind:'activity',label:d.city,path:base+'/explore/'+encodeURIComponent(d.id)});
+ for(const {destination:d,itinerary} of s.plans)for(const day of itinerary.days)for(const a of todaysActivities(itinerary,day.date))rows.push({...common,id:base+'/'+d.id+'/'+a.id,sourceId:a.id,destinationId:d.id,title:a.title,date:day.date,time:a.startTime??'',zone:d.timezone,kind:'activity',label:d.city,path:base+'/explore/'+encodeURIComponent(d.id)+'?'+new URLSearchParams({date:day.date,activity:a.id})});
  for(const b of s.bookings){const add=(date:string,time:string,zone:string,label:string,key:string,destinationId?:string)=>{if(date&&zone)rows.push({...common,id:base+'/booking/'+b.id+'/'+key,sourceId:b.id,destinationId,title:b.title,date,time,zone,kind:b.kind,label,path:base+'/bookings'});};add(b.startDate,b.startTime,b.startZone,b.kind==='hotel'?'Check-in':b.kind==='reservation'?'Reservation':'Departure','start',b.destinationId);if(b.kind!=='reservation')add(b.endDate,b.endTime,b.endZone,b.kind==='hotel'?'Check-out':'Arrival','end',b.arrivalDestinationId||b.destinationId);}
  return rows.sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'99:99').localeCompare(b.time||'99:99')||a.id.localeCompare(b.id));
 }
