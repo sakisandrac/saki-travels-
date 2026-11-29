@@ -285,7 +285,7 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 
 .adventure-header{min-width:0;overflow-wrap:anywhere}.adventure-header-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}.adventure-manage-link{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:var(--rose);text-decoration:none;font-size:.85rem}.adventure-manage-link:hover{text-decoration:underline}
 
-.packing-owner-me{--owner-bg:#f8dce8;--owner-fg:#98385f}.packing-owner-noah{--owner-bg:#dfeaf8;--owner-fg:#345b87}.packing-owner-cillian{--owner-bg:#e6ddf7;--owner-fg:#67478c}.packing-owner-shared{--owner-bg:#dfede0;--owner-fg:#386548}.packing-owner-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;min-width:0}.packing-owner-tag,.packing-people button[class*='packing-owner-']{background:var(--owner-bg,#f3e5eb);color:var(--owner-fg,#563b49)}.packing-owner-tag{display:inline-block;border-radius:6px;padding:2px 8px;font-weight:600;white-space:nowrap}
+.packing-owner-saki{--owner-bg:#f8dce8;--owner-fg:#98385f}.packing-owner-noah{--owner-bg:#dfeaf8;--owner-fg:#345b87}.packing-owner-cillian{--owner-bg:#e6ddf7;--owner-fg:#67478c}.packing-owner-shared{--owner-bg:#dfede0;--owner-fg:#386548}.packing-owner-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;min-width:0}.packing-owner-tag,.packing-people button[class*='packing-owner-']{background:var(--owner-bg,#f3e5eb);color:var(--owner-fg,#563b49)}.packing-owner-tag{display:inline-block;border-radius:6px;padding:2px 8px;font-weight:600;white-space:nowrap}
 
 /* Wide landscape only: retain the existing portrait reading order. */
 .calendar-layout,.calendar-agenda-column,.itinerary-layout,.itinerary-map-column,.itinerary-plans-column,.packing-detail-layout,.packing-task-layout,.packing-detail-content{display:contents}
@@ -361,3 +361,34 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 }
 .dashboard .dash-hero.dash-countdown{background:#fffaf8;background-image:none;border:1px solid #e8cbd8;padding:8px}
 .dash-countdown .dash-paper{background:transparent;border:0;padding:8px 12px}
+
+/* Overview: consistent spacing and a balanced summary at wide landscape sizes. */
+.dashboard{margin-top:16px;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+.dash-summary{display:grid;gap:16px;min-width:0;grid-column:1/-1}
+.dashboard .dash-summary .dash-countdown{align-content:center;min-width:0}
+.dashboard .dash-heading{gap:8px}
+.dashboard .dash-booking,.dashboard .dash-packing{padding:14px;gap:8px}
+.dashboard .dash-heading a{min-height:44px}
+@media (min-width:900px) and (orientation:landscape){
+ .dashboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+ .dash-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+ .dash-summary>:only-child{grid-column:1/-1}
+ .dashboard>.dash-schedule:has(+.dash-summary),.dashboard>.dash-schedule:has(+p),.dashboard>.dash-schedule:only-of-type{grid-column:1/-1}
+ .dashboard>.dash-schedule:has(+.dash-summary):not(.dash-schedule + .dash-schedule){grid-column:1/-1}
+ .dashboard>.dash-schedule + .dash-schedule{grid-column:auto}
+ .dashboard>.dash-schedule:has(+.dash-schedule){grid-column:auto}
+ .dashboard>.dash-signoff,.dashboard>.preview-note{grid-column:1/-1}
+}
+
+/* Booking cards adapt to available content width, not device pixel count. */
+.booking-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start;min-width:0;overflow-wrap:anywhere}
+.booking-grid>*{min-width:0;margin:0}
+.booking-grid:empty{display:none}
+.booking-grid-editor{grid-column:1/-1}
+@media (orientation:landscape) and (min-width:600px){
+ .booking-grid:not(.booking-grid-focused){grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+ .booking-grid:not(.booking-grid-focused)>:only-child{max-width:540px;width:100%}
+}
+
+.checklist-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block:12px}
+.checklist-toolbar>button{flex:0 0 auto;width:auto;max-width:100%;font-size:inherit;padding:8px 12px}
