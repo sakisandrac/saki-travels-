@@ -15,6 +15,7 @@ Each PR branches from reviewed main and remains unmerged until owner review. Pre
 - Place search/autocomplete and interactive destination/day maps; evaluate provider terms and costs before choosing.
 
 ## Backlog (deferred by owner)
+- In-app PDF/image viewer with zoom and offline preview; native download/open remains v1.
 - Visual polish: destination photography, homepage styling, consistent cards and responsive aesthetic refinement after functional work.
 - AI-assisted booking screenshot/PDF import: extract fields into editable booking draft, require review before saving, optionally attach original. Manual entry remains v1; no email or airline integrations.
 - Dedicated shopping wishlist; saved shops and place notes remain available. No Shopping destination tab in v1.
