@@ -15,7 +15,7 @@ export function DestinationPage({ trip,demo=true,readOnly=false,currencies={} }:
   const { destinationId } = useParams();
   const destination = trip.destinations.find(item=>item.id===destinationId);
   if (!destination) return <EmptyState title="Destination not found" description="Return to Explore to choose a destination."/>;
-  return <><Link to="/explore">← All destinations</Link><header className="destination-heading"><h1>{destination.city} {destination.flag}</h1><p>{destination.country} · {formatDate(destination.arrivalDate)} – {formatDate(destination.departureDate)}</p>{destination.notes&&<small>{destination.notes}</small>}</header><DestinationTabs key={destination.id} destination={destination} demo={demo} readOnly={readOnly} currency={currencies[destination.id]}/></>;
+  return <><Link to={demo?"/explore":"/trips/"+trip.id+"/explore"}>← All destinations</Link><header className="destination-heading"><h1>{destination.city} {destination.flag}</h1><p>{destination.country} · {formatDate(destination.arrivalDate)} – {formatDate(destination.departureDate)}</p>{destination.notes&&<small>{destination.notes}</small>}</header><DestinationTabs key={destination.id} destination={destination} demo={demo} readOnly={readOnly} currency={currencies[destination.id]}/></>;
 }
 
 function DestinationTabs({destination,demo,readOnly,currency}:{destination:Trip['destinations'][number];demo:boolean;readOnly:boolean;currency?:string}){

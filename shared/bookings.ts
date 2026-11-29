@@ -1,7 +1,7 @@
 import {validDate} from './tripValidation';
 export const bookingKinds=['flight','hotel','transport','reservation'] as const;
 export type BookingKind=typeof bookingKinds[number];
-export type BookingFields={kind:BookingKind;title:string;startDate:string;startTime:string;startZone:string;endDate:string;endTime:string;endZone:string;provider:string;reference:string;origin:string;destination:string;address:string;details:string;notes:string};
+export type BookingFields={destinationId?:string;arrivalDestinationId?:string;kind:BookingKind;title:string;startDate:string;startTime:string;startZone:string;endDate:string;endTime:string;endZone:string;provider:string;reference:string;origin:string;destination:string;address:string;details:string;notes:string};
 export type Booking=BookingFields&{id:string;version:number};
 export type BookingWrite=BookingFields&{baseVersion:number;deleted:boolean};
 export function parseBooking(raw:unknown):BookingWrite|null{
@@ -15,5 +15,6 @@ export function parseBooking(raw:unknown):BookingWrite|null{
  if(!v.title.trim()||!validDate(v.startDate)||!zone(v.startZone)||!time(v.startTime)||!time(v.endTime)||(v.endDate?(!validDate(v.endDate)||!zone(v.endZone)):!!(v.endTime||v.endZone)))return null;
  if(v.endDate&&v.startZone===v.endZone&&(v.endDate<v.startDate||(v.endDate===v.startDate&&v.startTime&&v.endTime&&v.endTime<v.startTime)))return null;
  const fields=Object.fromEntries(Object.keys(limits).map(k=>[k,v[k as keyof typeof limits]])) as Pick<BookingFields,keyof typeof limits>;
- return {...fields,title:v.title.trim(),kind:v.kind,baseVersion:v.baseVersion,deleted:v.deleted};
+ for(const id of [v.destinationId,v.arrivalDestinationId])if(id!==undefined&&(typeof id!=='string'||(id!==''&&!/^[a-zA-Z0-9_-]{1,128}$/.test(id))))return null;
+ return {...fields,...(v.destinationId!==undefined?{destinationId:v.destinationId}:{}),...(v.arrivalDestinationId!==undefined?{arrivalDestinationId:v.arrivalDestinationId}:{}),title:v.title.trim(),kind:v.kind,baseVersion:v.baseVersion,deleted:v.deleted};
 }
