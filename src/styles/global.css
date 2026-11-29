@@ -218,3 +218,5 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .day-notes p {margin:6px 0;white-space:pre-wrap;}
 
 .adventure-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.adventure-heading h1,.adventure-heading h2{margin:0}.adventure-heading button{display:inline-flex;align-items:center;gap:6px}.adventure-current{background:#fce7ef;border:1px solid #e9c7d5;border-radius:20px;padding:20px;display:grid;gap:10px}.adventure-current h2{font-family:Georgia,serif;font-style:italic;font-size:1.7rem}.adventure-current p{margin:0}.adventure-current small{text-transform:uppercase;letter-spacing:.12em;color:#a3446c}.adventure-new{border-style:dashed!important;background:transparent!important}.adventure-current .editor-actions{align-items:center;flex-wrap:wrap}
+
+.booking-filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.booking-filters button{flex-shrink:0;border-radius:999px;background:#f8e4ed;color:#a3446c;padding:8px 14px}.booking-filters button[aria-pressed=true]{background:#a3446c;color:white}
