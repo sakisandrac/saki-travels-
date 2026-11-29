@@ -352,3 +352,12 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
  .saved-place-editor>.card>form{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
  .saved-place-editor>.card>form>[role=alert]{grid-column:1/-1}
 }
+
+/* Carry the journal gingham into every trip page, not just the overview. */
+.workspace-banner.adventure-header{
+ background-color:#fae6ed;
+ background-image:repeating-linear-gradient(90deg,transparent 0 12px,#e8adc340 12px 24px),repeating-linear-gradient(0deg,transparent 0 12px,#e8adc340 12px 24px);
+ border:1px solid #e8cbd8;
+}
+.dashboard .dash-hero.dash-countdown{background:#fffaf8;background-image:none;border:1px solid #e8cbd8;padding:8px}
+.dash-countdown .dash-paper{background:transparent;border:0;padding:8px 12px}
