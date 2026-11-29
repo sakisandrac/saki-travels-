@@ -25,5 +25,6 @@
       "binding": "DOCUMENTS",
       "bucket_name": "saki-travels-documents"
     }
-  ]
+  ],
+  "keep_vars": true
 }
