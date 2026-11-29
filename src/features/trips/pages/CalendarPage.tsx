@@ -17,7 +17,7 @@ export function CalendarPage({trips}:{trips:MemberTrip[]}){
  const days=Array.from({length:view==='month'?42:7},(_,i)=>shiftDate(start,i));
  function move(n:number){if(view==='month'){const d=new Date(first+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);setDate(d.toISOString().slice(0,10));}else setDate(shiftDate(date,n*(view==='week'?7:1)));}
  const agendaDays=view==='week'?days:[date];
- return <section className="travel-calendar"><header className="calendar-cover"><CalendarDays size={24}/><h1>my travel calendar ♡</h1><p>Little plans, lovely memories.</p></header>
+ return <section className="travel-calendar"><div className="calendar-cover"><CalendarDays size={20}/><h1>my travel calendar ♡</h1></div>
  <div className="calendar-controls"><label>Adventure<select value={tripFilter} onChange={e=>setTripFilter(e.target.value)}><option value="all">All adventures</option>{trips.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label><label>Event type<select value={kind} onChange={e=>setKind(e.target.value)}>{['all','flight','hotel','transport','reservation','activity'].map(k=><option key={k} value={k}>{k==='all'?'All events':k}</option>)}</select></label></div>
  <div className="calendar-tabs">{(['month','week','day'] as const).map(v=><button key={v} aria-pressed={view===v} onClick={()=>setView(v)}>{v}</button>)}</div>
  <div className="calendar-paper"><div className="calendar-heading"><button aria-label="Previous period" onClick={()=>move(-1)}><ChevronLeft/></button><h2>{format(date,{month:'long',year:'numeric',...(view==='day'?{day:'numeric'}:{})})}</h2><button aria-label="Next period" onClick={()=>move(1)}><ChevronRight/></button></div><button className="calendar-today" onClick={()=>setDate(localToday())}>Today</button>
