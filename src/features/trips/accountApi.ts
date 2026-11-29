@@ -23,7 +23,9 @@ export function accountApi(fetcher:typeof fetch=fetch){
   async updateTrip(id:string,value:NewTrip,baseVersion:number):Promise<void>{
    await read('/api/trips/'+encodeURIComponent(id),{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({...value,baseVersion})});
   },
-  async trips():Promise<MemberTrip[]>{const result=await read<{trips:MemberTrip[]}>('/api/trips');if(!Array.isArray(result?.trips))throw new Error('Invalid trips');return result.trips;},
+  async archive(id:string,baseVersion:number,archived:boolean,destinationId?:string):Promise<void>{await read('/api/trips/'+encodeURIComponent(id)+(destinationId?'/destinations/'+encodeURIComponent(destinationId):'')+'/archive',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({baseVersion,archived})});},
+  async archivedDestinations(id:string):Promise<{id:string;name:string;version:number}[]>{return (await read<{destinations:{id:string;name:string;version:number}[]}>('/api/trips/'+encodeURIComponent(id)+'/archive')).destinations;},
+  async trips(archived=false):Promise<MemberTrip[]>{const result=await read<{trips:MemberTrip[]}>('/api/trips'+(archived?'?archived=true':''));if(!Array.isArray(result?.trips))throw new Error('Invalid trips');return result.trips;},
   async saveDestination(tripId:string,id:string,value:DestinationWrite):Promise<number>{
    const result=await read<{id:string;version:number}>('/api/trips/'+encodeURIComponent(tripId)+'/destinations/'+encodeURIComponent(id),{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(value)});
    if(result?.id!==id||result.version!==value.baseVersion+1)throw new Error('Invalid destination response');
