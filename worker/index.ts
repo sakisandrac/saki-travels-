@@ -1,3 +1,4 @@
+import {lifecycleRoutes} from './routes/lifecycle';
 import {memberRoutes} from './routes/members';
 import {expenseRoutes} from './routes/expenses';
 import {documentRoutes,type DocumentBucket} from './routes/documents';
@@ -25,7 +26,7 @@ export function createHandler(verify: Authenticate = authenticate) {
       return json({ email: identity.email, subject: identity.subject });
     }
     try {
-      return await accountRoutes(request, env.DB, identity) ?? await memberRoutes(request,env.DB,identity.subject) ?? await expenseRoutes(request,env.DB,identity.subject) ?? await documentRoutes(request,env.DB,env.DOCUMENTS,identity.subject) ?? await bookingRoutes(request,env.DB,identity.subject) ?? await checklistRoutes(request, env.DB, identity.subject) ?? await placeSearch(request,env.DB,identity.subject,env.GEOAPIFY_API_KEY) ?? await placeRoutes(request, env.DB, identity.subject) ?? await itineraryRoutes(request, env.DB, identity.subject) ?? await tripRoutes(request, env.DB, identity.subject) ?? json({ error: 'Not found' }, 404);
+      return await lifecycleRoutes(request,env.DB,identity.subject) ?? await accountRoutes(request, env.DB, identity) ?? await memberRoutes(request,env.DB,identity.subject) ?? await expenseRoutes(request,env.DB,identity.subject) ?? await documentRoutes(request,env.DB,env.DOCUMENTS,identity.subject) ?? await bookingRoutes(request,env.DB,identity.subject) ?? await checklistRoutes(request, env.DB, identity.subject) ?? await placeSearch(request,env.DB,identity.subject,env.GEOAPIFY_API_KEY) ?? await placeRoutes(request, env.DB, identity.subject) ?? await itineraryRoutes(request, env.DB, identity.subject) ?? await tripRoutes(request, env.DB, identity.subject) ?? json({ error: 'Not found' }, 404);
     } catch {
       return json({ error: 'Internal server error' }, 500);
     }
