@@ -468,3 +468,23 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .destination-heading .page-heading{margin:8px 0 12px}
 
 .full-itinerary-link{display:flex;align-items:center;gap:12px;padding:16px;margin:0 0 16px;border:1px solid #e8cbd8;border-radius:16px;background:#f8dfe9;color:inherit;text-decoration:none}.full-itinerary-link>svg{color:#a3446c;flex-shrink:0}.full-itinerary-link span{display:grid;gap:4px}.full-itinerary-link small{color:#795b69}
+
+/* Keep itinerary cards readable with or without the map. */
+.compact-itinerary .compact-activity p{font-size:.875rem;line-height:1.45;margin:4px 0}
+.compact-itinerary .compact-activity .card{padding:10px 12px;min-width:0}
+.compact-itinerary .day-notes{font-size:.9rem;line-height:1.45}
+.compact-itinerary .day-notes p{font-size:.875rem}
+.compact-itinerary .activity-timeline .card::before{left:-12px;width:7px;height:7px}
+.date-strip[aria-label="All trip days"] button{display:grid;justify-items:center;gap:2px;min-width:54px;padding:5px 8px}
+.date-strip[aria-label="All trip days"] strong{font-size:1.15rem}
+@media (orientation:landscape) and (min-width:600px){
+ .compact-itinerary .itinerary-layout:not(.with-map){display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:680px;justify-self:start}
+}
+
+.packing-template-menu{position:relative;margin-left:auto;align-self:center}
+.packing-template-options{position:absolute;right:0;top:100%;z-index:20;display:grid;gap:4px;padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;min-width:190px;box-shadow:0 6px 20px #0001}
+.packing-template-options button{text-align:left;white-space:nowrap}
+
+.booking-type-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:540px;width:100%}
+.booking-type-filters button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;min-width:0;font-size:clamp(10px,2.5vw,13px);line-height:1.2;white-space:nowrap}
+.booking-type-filters button[aria-pressed="true"]{background:#9e4067;color:white}
