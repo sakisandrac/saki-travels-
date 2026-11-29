@@ -500,3 +500,7 @@ button[data-action="delete"], .editor-form button[data-action="delete"], .editor
 
 .booking-filters button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex-shrink:0;padding:6px 12px;font-size:.875rem;line-height:1.25;border-radius:12px}
 .booking-filters button small{font-size:.7rem;line-height:1.2;color:inherit;white-space:nowrap}
+
+/* Match checklist edit form actions without stretching unrelated toolbar buttons. */
+.checklist-item .editor-actions:has(> button[data-action="delete"]){margin:12px 0 0;}
+.checklist-item .editor-actions > button[data-action="delete"]{width:100%;box-sizing:border-box;min-height:44px;}
