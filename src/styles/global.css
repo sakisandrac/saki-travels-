@@ -480,3 +480,7 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 @media (orientation:landscape) and (min-width:600px){
  .compact-itinerary .itinerary-layout:not(.with-map){display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:680px;justify-self:start}
 }
+
+.packing-template-menu{position:relative;margin-left:auto;align-self:center}
+.packing-template-options{position:absolute;right:0;top:100%;z-index:20;display:grid;gap:4px;padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;min-width:190px;box-shadow:0 6px 20px #0001}
+.packing-template-options button{text-align:left;white-space:nowrap}
