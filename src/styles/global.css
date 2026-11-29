@@ -410,15 +410,15 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
  .shell:has(> .trip-navigation){
   --trip-rail-width:52px;
   --trip-rail-gutter:8px;
-  padding-left:env(safe-area-inset-left,0px);
-  padding-right:max(env(safe-area-inset-right,0px),calc(var(--trip-rail-width) + 2 * var(--trip-rail-gutter)));
+  --trip-content-inset:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px),calc(var(--trip-rail-width) + 2 * var(--trip-rail-gutter)));
+  padding-inline:var(--trip-content-inset);
  }
  .shell:has(> .trip-navigation)>main{
   padding-bottom:max(24px,env(safe-area-inset-bottom,0px));
  }
  .shell>.trip-navigation{
   position:fixed;
-  inset:auto var(--trip-rail-gutter) max(12px,env(safe-area-inset-bottom,0px)) auto;
+  inset:auto max(var(--trip-rail-gutter),calc((env(safe-area-inset-right,0px) - var(--trip-rail-width)) / 2)) max(12px,env(safe-area-inset-bottom,0px)) auto;
   width:var(--trip-rail-width);
   max-height:calc(100dvh - max(72px,env(safe-area-inset-top,0px)) - max(12px,env(safe-area-inset-bottom,0px)));
   display:flex;
