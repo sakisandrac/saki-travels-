@@ -19,5 +19,11 @@
       "migrations_dir": "migrations"
     }
   ],
-  "preview_urls": false
+  "preview_urls": false,
+  "r2_buckets": [
+    {
+      "binding": "DOCUMENTS",
+      "bucket_name": "saki-travels-documents"
+    }
+  ]
 }
