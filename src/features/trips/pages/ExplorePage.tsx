@@ -1,5 +1,6 @@
+import {BackControl} from '../../../components/ui/BackControl';
 import {PageHeading} from '../../../components/ui/PageHeading';
-import {Map} from 'lucide-react';
+import {Map,MapPin} from 'lucide-react';
 import type {Itinerary} from '../../../../shared/types/itinerary';
 import {useState} from 'react';
 import {PlacesPanel} from '../../places/PlacesPanel';
@@ -19,7 +20,7 @@ export function DestinationPage({ trip,demo=true,readOnly=false,currencies={} }:
   const params=new URLSearchParams(search);
   const destination = trip.destinations.find(item=>item.id===destinationId);
   if (!destination) return <EmptyState title="Destination not found" description="Return to Explore to choose a destination."/>;
-  return <><Link to={demo?"/explore":"/trips/"+trip.id+"/explore"}>← All destinations</Link><header className="destination-heading"><h1>{destination.city} {destination.flag}</h1><p>{destination.country} · {formatDate(destination.arrivalDate)} – {formatDate(destination.departureDate)}</p>{destination.notes&&<small>{destination.notes}</small>}</header><DestinationTabs tripId={trip.id} key={destination.id+':'+key} initialDate={params.get('date')} focusActivity={params.get('activity')} destination={destination} demo={demo} readOnly={readOnly} currency={currencies[destination.id]}/></>;
+  return <><BackControl to={demo?"/explore":"/trips/"+trip.id+"/explore"} label="All destinations"/><header className="destination-heading"><PageHeading title={destination.city} icon={MapPin}/><p>{destination.country} · {formatDate(destination.arrivalDate)} – {formatDate(destination.departureDate)}</p>{destination.notes&&<small>{destination.notes}</small>}</header><DestinationTabs tripId={trip.id} key={destination.id+':'+key} initialDate={params.get('date')} focusActivity={params.get('activity')} destination={destination} demo={demo} readOnly={readOnly} currency={currencies[destination.id]}/></>;
 }
 
 function DestinationTabs({tripId,destination,demo,readOnly,currency,initialDate,focusActivity}:{initialDate:string|null;focusActivity:string|null;tripId:string;destination:Trip['destinations'][number];demo:boolean;readOnly:boolean;currency?:string}){
