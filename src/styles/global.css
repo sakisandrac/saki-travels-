@@ -455,3 +455,8 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
   white-space:nowrap;
  }
 }
+
+/* Shared journal page titles, independent of the page's content layout. */
+.page-heading{display:flex;align-items:center;gap:8px;font:italic clamp(1.35rem,2.5vw,1.65rem)/1.25 Georgia,serif;color:var(--rose);margin:16px 0;padding:0;text-align:left}
+.page-heading>svg{flex-shrink:0}
+.page-heading+.dashboard{margin-top:0}
