@@ -4,7 +4,7 @@ import {Progress} from '../../../components/ui/Progress';
 import {FormField} from '../../../components/ui/FormField';
 import {ItemForm} from '../components/ItemForm';
 import {applyTemplate,familyTemplate,taskTemplate,seasonalTemplate} from '../templates';
-import {owners,locations,type Item,type Kind,type Owner} from '../types';
+import {ownerLabel,owners,locations,type Item,type Kind,type Owner} from '../types';
 export function ListsPage({items,onChange,demo=true,readOnly=false}:{items:Item[];onChange:(items:Item[])=>void;demo?:boolean;readOnly?:boolean}){
   const [kind,setKind]=useState<Kind>('packing'),[owner,setOwner]=useState<Owner>('Me'),[location,setLocation]=useState('All bags'),[editing,setEditing]=useState<string|null>(null);
   const visible=items.filter(i=>i.kind===kind&&i.owner===owner&&(kind==='tasks'||location==='All bags'||i.location===location));
@@ -12,7 +12,7 @@ export function ListsPage({items,onChange,demo=true,readOnly=false}:{items:Item[
   function save(item:Item){onChange(items.some(i=>i.id===item.id)?items.map(i=>i.id===item.id?item:i):[...items,item]);setEditing(null);}
   return <><h1>{kind==='packing'?'Let’s get packing!':'Before we go ♡'}</h1>{demo&&<p className="preview-note">Demo only · changes reset on refresh.</p>}
     <div className="editor-actions"><button aria-pressed={kind==='packing'} onClick={()=>{setKind('packing');setOwner('Me');setEditing(null);}}>Packing</button><button aria-pressed={kind==='tasks'} onClick={()=>{setKind('tasks');setOwner('Shared');setEditing(null);}}>Pre-trip tasks</button></div>
-    <Card><FormField label="Family member"><select value={owner} onChange={e=>{setOwner(e.target.value as Owner);setEditing(null);}}>{owners.map(o=><option key={o}>{o}</option>)}</select></FormField>
+    <Card><FormField label="Family member"><select value={owner} onChange={e=>{setOwner(e.target.value as Owner);setEditing(null);}}>{owners.map(o=><option key={o} value={o}>{ownerLabel(o)}</option>)}</select></FormField>
     {kind==='packing'&&<FormField label="Packing location"><select value={location} onChange={e=>{setLocation(e.target.value);setEditing(null);}}>{['All bags',...locations].map(l=><option key={l}>{l}</option>)}</select></FormField>}
     <Progress label="Completed" completed={visible.filter(i=>i.done).length} total={visible.length}/></Card>
     {!readOnly&&<div className="checklist-toolbar"><button onClick={()=>setEditing('new')}>+ Add item</button><details><summary>Templates</summary><div className="template-options"><button onClick={()=>onChange(applyTemplate(items,kind==='packing'?familyTemplate.filter(i=>i.owner===owner):taskTemplate.filter(i=>i.owner===owner)))}>Add missing defaults</button>{kind==='packing'&&<><button onClick={()=>onChange(applyTemplate(items,seasonalTemplate(owner,'warm')))}>+ Warm weather</button><button onClick={()=>onChange(applyTemplate(items,seasonalTemplate(owner,'cold')))}>+ Cold weather</button></>}</div></details></div>}
