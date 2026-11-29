@@ -26,6 +26,6 @@ export function LiveListsPage({scope,readOnly}:{scope:Scope;readOnly:boolean}){
   if(mounted.current){setItems(await cachedChecklist(scope));setMessage('Saved on this device.');}
   if(navigator.onLine)await sync();
  });}
- return <><p role="status">{busy?'Working…':message}</p><div className="editor-actions"><button disabled={busy||!online} onClick={()=>void run(load)}>Refresh</button>{!readOnly&&<button disabled={busy||!ready||!online} onClick={()=>void run(sync)}>Sync pending changes</button>}</div>
+ return <><div className="packing-sync"><span role="status">{busy?'Working…':message}</span><div className="editor-actions"><button disabled={busy||!online} onClick={()=>void run(load)}>Refresh</button>{!readOnly&&<button disabled={busy||!ready||!online} onClick={()=>void run(sync)}>Sync</button>}</div></div>
  {ready?<ListsPage items={items} onChange={change} demo={false} readOnly={readOnly||busy}/>:<p>Connect to load your checklist.</p>}</>;
 }
