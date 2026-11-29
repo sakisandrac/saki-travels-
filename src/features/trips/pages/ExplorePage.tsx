@@ -3,7 +3,7 @@ import {useState} from 'react';
 import {PlacesPanel} from '../../places/PlacesPanel';
 import type {SavedPlace} from '../../../../shared/types/places';
 import {ItineraryPanel} from '../../itinerary/ItineraryPanel';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useLocation } from 'react-router-dom';
 import { EmptyState } from '../../../components/ui/EmptyState';
 import { DestinationCard } from '../components/DestinationCard';
 import { formatDate } from '../../../lib/dates';
@@ -13,13 +13,15 @@ export function ExplorePage({ trip }: { trip: Trip }) {
 }
 export function DestinationPage({ trip,demo=true,readOnly=false,currencies={} }: { trip: Trip;demo?:boolean;readOnly?:boolean;currencies?:Record<string,string> }) {
   const { destinationId } = useParams();
+  const {search,key}=useLocation();
+  const params=new URLSearchParams(search);
   const destination = trip.destinations.find(item=>item.id===destinationId);
   if (!destination) return <EmptyState title="Destination not found" description="Return to Explore to choose a destination."/>;
-  return <><Link to={demo?"/explore":"/trips/"+trip.id+"/explore"}>← All destinations</Link><header className="destination-heading"><h1>{destination.city} {destination.flag}</h1><p>{destination.country} · {formatDate(destination.arrivalDate)} – {formatDate(destination.departureDate)}</p>{destination.notes&&<small>{destination.notes}</small>}</header><DestinationTabs key={destination.id} destination={destination} demo={demo} readOnly={readOnly} currency={currencies[destination.id]}/></>;
+  return <><Link to={demo?"/explore":"/trips/"+trip.id+"/explore"}>← All destinations</Link><header className="destination-heading"><h1>{destination.city} {destination.flag}</h1><p>{destination.country} · {formatDate(destination.arrivalDate)} – {formatDate(destination.departureDate)}</p>{destination.notes&&<small>{destination.notes}</small>}</header><DestinationTabs tripId={trip.id} key={destination.id+':'+key} initialDate={params.get('date')} focusActivity={params.get('activity')} destination={destination} demo={demo} readOnly={readOnly} currency={currencies[destination.id]}/></>;
 }
 
-function DestinationTabs({destination,demo,readOnly,currency}:{destination:Trip['destinations'][number];demo:boolean;readOnly:boolean;currency?:string}){
+function DestinationTabs({tripId,destination,demo,readOnly,currency,initialDate,focusActivity}:{initialDate:string|null;focusActivity:string|null;tripId:string;destination:Trip['destinations'][number];demo:boolean;readOnly:boolean;currency?:string}){
  const [itinerary,setItinerary]=useState<Itinerary>({days:[],activities:[]});
  const [tab,setTab]=useState<'itinerary'|'places'>('itinerary'),[places,setPlaces]=useState<SavedPlace[]>([]),[draft,setDraft]=useState<SavedPlace|null>(null);
- return <><div className="destination-tabs"><button aria-pressed={tab==='itinerary'} onClick={()=>setTab('itinerary')}>Itinerary</button><button aria-pressed={tab==='places'} onClick={()=>setTab('places')}>Saved places</button></div><div hidden={tab!=='itinerary'}><ItineraryPanel destination={destination} demo={demo} readOnly={readOnly} currency={currency} places={places} onItinerary={setItinerary} placeDraft={draft} onDraftConsumed={()=>setDraft(null)}/></div><div hidden={tab!=='places'}><PlacesPanel destinationId={destination.id} demo={demo} readOnly={readOnly} places={places} onPlaces={setPlaces} itinerary={itinerary} onAdd={p=>{setDraft(p);setTab('itinerary');}}/></div></>;
+ return <><div className="destination-tabs"><button aria-pressed={tab==='itinerary'} onClick={()=>setTab('itinerary')}>Itinerary</button><button aria-pressed={tab==='places'} onClick={()=>setTab('places')}>Saved places</button></div><div hidden={tab!=='itinerary'}><ItineraryPanel initialDate={initialDate} focusActivity={focusActivity} tripId={tripId} destination={destination} demo={demo} readOnly={readOnly} currency={currency} places={places} onItinerary={setItinerary} placeDraft={draft} onDraftConsumed={()=>setDraft(null)}/></div><div hidden={tab!=='places'}><PlacesPanel destinationId={destination.id} demo={demo} readOnly={readOnly} places={places} onPlaces={setPlaces} itinerary={itinerary} onAdd={p=>{setDraft(p);setTab('itinerary');}}/></div></>;
 }

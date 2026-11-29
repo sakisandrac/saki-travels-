@@ -251,3 +251,5 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .travel-calendar .calendar-paper{padding:8px}
 
 .journal-back-link{display:flex;align-items:center;gap:4px;margin:max(8px,env(safe-area-inset-top)) var(--space) 6px;min-height:44px;width:fit-content;color:#a3446c;font-size:.85rem;font-weight:600;text-decoration:none}
+
+.linked-activity{outline:2px solid #c56b91;outline-offset:4px;border-radius:12px;scroll-margin-block:20px}
