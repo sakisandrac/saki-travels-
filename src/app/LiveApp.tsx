@@ -45,7 +45,7 @@ export function LiveApp(){
  <Route path="documents" element={record?<DocumentsPage subject={subject} key={record.id} tripId={record.id} readOnly={record.role==='viewer'}/>:unavailable}/>
  <Route path="currency" element={<CurrencyConverter/>}/>
  <Route path="expenses" element={trip?<ExpensesPage subject={subject} key={JSON.stringify([subject,trip.id])} trip={trip} readOnly={record?.role==='viewer'}/>:unavailable}/>
- <Route path="bookings" element={record?<BookingsPage key={record.id} tripId={record.id} readOnly={record.role==='viewer'}/>:unavailable}/>
+ <Route path="bookings" element={record?<BookingsPage key={record.id} destinations={loaded===selected?destinations:[]} tripId={record.id} readOnly={record.role==='viewer'}/>:unavailable}/>
  <Route path="lists" element={record&&subject?<LiveListsPage key={JSON.stringify([subject,record.id])} scope={{accountId:subject,tripId:record.id}} readOnly={record.role==='viewer'}/>:unavailable}/>
  <Route path="*" element={<EmptyState title="Coming soon" description="This feature is not connected to your private trip yet."/>}/>
  </Route></Routes>;
