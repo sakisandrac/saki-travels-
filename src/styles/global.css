@@ -394,3 +394,11 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .checklist-toolbar>button{flex:0 0 auto;width:auto;max-width:100%;font-size:inherit;padding:8px 12px}
 
 .booking-page-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-block:8px 12px}.booking-page-actions .booking-refresh{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:44px;padding:6px 8px;background:transparent;border:0;box-shadow:none;font-size:.875rem;margin-left:auto}.booking-page-actions .booking-refresh svg{flex-shrink:0}
+
+/* Compact checklist rows with consistent breathing room around dividers. */
+.checklist-item{padding-block:6px 10px}
+.checklist-row{min-height:44px;gap:8px}
+.checklist-row label{gap:10px}
+.packing-item-meta{margin-left:30px;margin-top:-3px;gap:4px 8px}
+.checklist-item>p{margin:4px 0 0 30px;font-size:.85rem;line-height:1.4;overflow-wrap:anywhere}
+.checklist-item:last-child{padding-bottom:6px}
