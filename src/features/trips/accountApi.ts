@@ -20,6 +20,9 @@ export function accountApi(fetcher:typeof fetch=fetch){
    if(typeof result?.id!=='string'||!result.id)throw new Error('Invalid trip ID');
    return result.id;
   },
+  async updateTrip(id:string,value:NewTrip,baseVersion:number):Promise<void>{
+   await read('/api/trips/'+encodeURIComponent(id),{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({...value,baseVersion})});
+  },
   async trips():Promise<MemberTrip[]>{const result=await read<{trips:MemberTrip[]}>('/api/trips');if(!Array.isArray(result?.trips))throw new Error('Invalid trips');return result.trips;},
   async saveDestination(tripId:string,id:string,value:DestinationWrite):Promise<number>{
    const result=await read<{id:string;version:number}>('/api/trips/'+encodeURIComponent(tripId)+'/destinations/'+encodeURIComponent(id),{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(value)});
