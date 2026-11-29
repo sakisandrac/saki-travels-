@@ -497,3 +497,6 @@ button[data-action="delete"], .editor-form button[data-action="delete"], .editor
 .delete-confirmation{box-sizing:border-box;width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);border:1px solid #ead2dc;border-radius:20px;padding:20px;background:#fff;color:#583d4b;box-shadow:0 12px 48px #563b4930}
 .delete-confirmation::backdrop{background:#38232f66}
 .delete-confirmation-content{display:grid;gap:12px}.delete-confirmation-content>svg{color:#b42332}.delete-confirmation-content h2,.delete-confirmation-content p{margin:0}.delete-confirmation-content p{color:#795b69;overflow-wrap:anywhere}.delete-confirmation-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.delete-confirmation-actions button[data-action="delete"]{background:#b42332;color:white;border-color:#b42332}
+
+.booking-filters button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex-shrink:0;padding:6px 12px;font-size:.875rem;line-height:1.25;border-radius:12px}
+.booking-filters button small{font-size:.7rem;line-height:1.2;color:inherit;white-space:nowrap}
