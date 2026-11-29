@@ -1,6 +1,7 @@
 import {useState,type FormEvent} from 'react';
 import {Card} from '../../../components/Card';
 import {FormField} from '../../../components/ui/FormField';
+import {TimezoneSelect,CurrencySelect} from '../../../components/ui/TravelSelect';
 import {TripForm} from '../components/TripForm';
 import {parseDestination} from '../../../../shared/destinationValidation';
 import type {DestinationRecord} from '../../../../shared/types/core';
@@ -16,7 +17,7 @@ export function LiveTripsPage({trips,selected,destinations,onSelect,onCreate,onD
  function submit(e:FormEvent<HTMLFormElement>){
   e.preventDefault();const data=new FormData(e.currentTarget);
   const value=parseDestination({...Object.fromEntries(data),baseVersion:destination?.version??0});
-  if(!value){setError('Check the destination fields and timezone.');return;}
+  if(!value){setError('Check all fields, including arrival and departure dates, time zone and currency.');return;}
   void save(()=>onDestination(destination?.id??crypto.randomUUID(),value));
  }
  return <><h1>My trips ♡</h1>{error&&<p role="alert">{error}</p>}<fieldset disabled={busy} className="editor-form">
@@ -26,8 +27,8 @@ export function LiveTripsPage({trips,selected,destinations,onSelect,onCreate,onD
  {trip&&<><h2>Destinations</h2>{destinations.map(d=><Card key={d.id}><strong>{d.city}, {d.country}</strong>{trip.role!=='viewer'&&<button onClick={()=>setEditing(d.id)}>Edit destination</button>}</Card>)}
  {trip.role!=='viewer'&&<button onClick={()=>setEditing('destination')}>Add destination</button>}
  {(editing==='destination'||destination)&&<Card><form key={editing} className="editor-form" onSubmit={submit}>
- {(['city','country','timezone','currency'] as const).map(key=><FormField key={key} label={key}><input name={key} required maxLength={key==='currency'?3:100} defaultValue={destination?.[key]} placeholder={key==='timezone'?'Asia/Tokyo':key==='currency'?'JPY':undefined}/></FormField>)}
- <FormField label="Arrival"><input type="date" name="arrivalDate" required min={trip.startDate} max={trip.endDate} defaultValue={destination?.arrivalDate??trip.startDate}/></FormField>
+ {(['city','country'] as const).map(key=><FormField key={key} label={key==='city'?'City':'Country'}><input name={key} required maxLength={100} defaultValue={destination?.[key]}/></FormField>)}
+ <FormField label="Time zone"><TimezoneSelect name="timezone" defaultValue={destination?.timezone} required/></FormField><FormField label="Currency"><CurrencySelect name="currency" defaultValue={destination?.currency} required/></FormField>{error&&<p role="alert">{error}</p>}<FormField label="Arrival"><input type="date" name="arrivalDate" required min={trip.startDate} max={trip.endDate} defaultValue={destination?.arrivalDate??trip.startDate}/></FormField>
  <FormField label="Departure"><input type="date" name="departureDate" required min={trip.startDate} max={trip.endDate} defaultValue={destination?.departureDate??trip.endDate}/></FormField>
  <FormField label="Notes"><textarea name="notes" maxLength={2000} defaultValue={destination?.notes??''}/></FormField><button type="submit">Save destination</button></form></Card>}</>}
  {editing&&<button onClick={()=>setEditing(null)}>Cancel</button>}</fieldset>{busy&&<p role="status">Saving…</p>}</>;
