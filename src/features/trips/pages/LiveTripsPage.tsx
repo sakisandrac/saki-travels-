@@ -1,6 +1,8 @@
 import {useState,type FormEvent} from 'react';
-import {Pencil,MapPin} from 'lucide-react';
+import {Pencil,MapPin,MoreHorizontal,Plus} from 'lucide-react';
 import {formatDate} from '../../../lib/dates';
+import {Link} from 'react-router-dom';
+import {toTrip} from '../recordMapping';
 import {Card} from '../../../components/Card';
 import {FormField} from '../../../components/ui/FormField';
 import {TimezoneSelect,CurrencySelect} from '../../../components/ui/TravelSelect';
@@ -10,9 +12,10 @@ import type {DestinationRecord} from '../../../../shared/types/core';
 import type {MemberTrip} from '../accountApi';
 import type {NewTrip} from '../../../../shared/tripValidation';
 import type {DestinationWrite} from '../../../../shared/destinationValidation';
-type Props={trips:MemberTrip[];selected:string;destinations:DestinationRecord[];onSelect:(id:string)=>void;onCreate:(v:NewTrip)=>Promise<void>;onDestination:(id:string,v:DestinationWrite)=>Promise<void>};
-export function LiveTripsPage({trips,selected,destinations,onSelect,onCreate,onDestination}:Props){
+type Props={trips:MemberTrip[];selected:string;destinations:DestinationRecord[];onSelect:(id:string)=>void;onCreate:(v:NewTrip)=>Promise<void>;onEdit:(id:string,v:NewTrip,version:number)=>Promise<void>;onDestination:(id:string,v:DestinationWrite)=>Promise<void>};
+export function LiveTripsPage({trips,selected,destinations,onSelect,onCreate,onEdit,onDestination}:Props){
  const [editing,setEditing]=useState<string|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const [details,setDetails]=useState(false),[menu,setMenu]=useState(false);
  const trip=trips.find(t=>t.id===selected);
  async function save(action:()=>Promise<void>){if(busy)return;setBusy(true);setError('');try{await action();setEditing(null);}catch{setError('Save could not be confirmed. Reload your trips before trying again.');}finally{setBusy(false);}}
  const destination=destinations.find(d=>d.id===editing);
@@ -22,11 +25,13 @@ export function LiveTripsPage({trips,selected,destinations,onSelect,onCreate,onD
   if(!value){setError('Check all fields, including arrival and departure dates, time zone and currency.');return;}
   void save(()=>onDestination(destination?.id??crypto.randomUUID(),value));
  }
- return <><h1>My trips ♡</h1>{error&&<p role="alert">{error}</p>}<fieldset disabled={busy} className="editor-form">
- {trips.length>0&&<FormField label="Current trip"><select value={selected} onChange={e=>{setEditing(null);onSelect(e.target.value);}}>{trips.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></FormField>}
- <button onClick={()=>setEditing('new')}>New trip</button>
+ return <><div className="adventure-heading"><h1>My adventures ♡</h1><button onClick={()=>setEditing('new')}><Plus size={16}/> New trip</button></div>{error&&<p role="alert">{error}</p>}<fieldset disabled={busy} className="editor-form">
+ {trip&&<section className="adventure-current"><small>Current adventure</small><div className="adventure-heading"><h2>{trip.name}</h2><button aria-label="Trip options" aria-expanded={menu} onClick={()=>setMenu(!menu)}><MoreHorizontal size={20}/></button></div><p>{formatDate(trip.startDate)} – {formatDate(trip.endDate)}</p><p>{destinations.map(d=>d.city).join(' · ')}</p><Link to="/">Open trip →</Link>{menu&&<div className="editor-actions">{trip.role==='admin'&&<button onClick={()=>{setEditing('trip');setMenu(false);}}>Edit trip</button>}<button onClick={()=>{setDetails(true);setMenu(false);}}>Manage destinations</button>{trip.role==='admin'&&<Link to="/members">Family access</Link>}</div>}</section>}
+ {editing==='trip'&&trip&&<Card><TripForm key={trip.id} trip={toTrip(trip,destinations)} onSave={v=>void save(()=>onEdit(trip.id,v,trip.version))}/></Card>}
+ {trips.some(t=>t.id!==selected)&&<><h2>Other adventures</h2>{trips.filter(t=>t.id!==selected).map(t=><Card key={t.id}><div className="adventure-heading"><div><strong>{t.name}</strong><p>{formatDate(t.startDate)} – {formatDate(t.endDate)}</p></div><button onClick={()=>onSelect(t.id)}>Switch trip</button></div></Card>)}</>}
+ <button className="adventure-new" onClick={()=>setEditing('new')}>+ Plan another adventure</button>
  {editing==='new'&&<Card><TripForm onSave={v=>void save(()=>onCreate(v))}/></Card>}
- {trip&&<><h2>Destinations</h2>{destinations.map(d=><Card key={d.id}><div className="trip-destination-row"><MapPin size={22} aria-hidden="true"/><div className="trip-destination-copy"><strong>{d.city}</strong><small>{d.country}</small><small>{formatDate(d.arrivalDate)} – {formatDate(d.departureDate)}</small></div>{trip.role!=='viewer'&&<button type="button" className="icon-action" aria-label={'Edit '+d.city} onClick={()=>setEditing(d.id)}><Pencil size={18}/></button>}</div></Card>)}
+ {trip&&<button aria-expanded={details} onClick={()=>setDetails(!details)}>{details?'Hide destinations':'Manage destinations'}</button>}{trip&&details&&<><h2>Destinations</h2>{destinations.map(d=><Card key={d.id}><div className="trip-destination-row"><MapPin size={22} aria-hidden="true"/><div className="trip-destination-copy"><strong>{d.city}</strong><small>{d.country}</small><small>{formatDate(d.arrivalDate)} – {formatDate(d.departureDate)}</small></div>{trip.role!=='viewer'&&<button type="button" className="icon-action" aria-label={'Edit '+d.city} onClick={()=>setEditing(d.id)}><Pencil size={18}/></button>}</div></Card>)}
  {trip.role!=='viewer'&&<button onClick={()=>setEditing('destination')}>Add destination</button>}
  {(editing==='destination'||destination)&&<Card><form key={editing} className="editor-form" onSubmit={submit}>
  {(['city','country'] as const).map(key=><FormField key={key} label={key==='city'?'City':'Country'}><input name={key} required maxLength={100} defaultValue={destination?.[key]}/></FormField>)}
