@@ -488,3 +488,8 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .booking-type-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:540px;width:100%}
 .booking-type-filters button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;min-width:0;font-size:clamp(10px,2.5vw,13px);line-height:1.2;white-space:nowrap}
 .booking-type-filters button[aria-pressed="true"]{background:#9e4067;color:white}
+
+/* Shared form action hierarchy, independent of layout. */
+button[data-action="save"], .editor-form button[data-action="save"], .editor-actions button[data-action="save"] {background:#a3446c;color:#fff;border:1px solid #a3446c;}
+button[data-action="cancel"], .editor-form button[data-action="cancel"], .editor-actions button[data-action="cancel"] {background:#fff;color:#68525e;border:1px solid #d8c4ce;}
+button[data-action="delete"], .editor-form button[data-action="delete"], .editor-actions button[data-action="delete"], .compact-itinerary button.quiet-action[data-action="delete"] {background:#fff0f0;color:#b42332;border:1px solid #e8b7bb;}
