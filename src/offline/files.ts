@@ -1,6 +1,6 @@
 import {offlineDb} from './database';
 import {accountApi} from '../features/trips/accountApi';
-import {MAX_DOCUMENT_BYTES,validDocument,type TravelDocument} from '../../shared/documents';
+import {MAX_DOCUMENT_BYTES,type TravelDocument} from '../../shared/documents';
 export type OfflineFile={subject:string;tripId:string;id:string;name:string;blob:Blob};
 export async function saveFile(subject:string,tripId:string,doc:TravelDocument){
  if((await accountApi().initialize()).subject!==subject)throw Error('Account changed');
