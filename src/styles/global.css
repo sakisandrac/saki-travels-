@@ -255,3 +255,22 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .map-scope button{font-size:.85rem;min-height:44px;padding:6px 8px}.map-pin-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0;font-size:.78rem;color:#795b69}.map-pin-legend span{display:inline-flex;align-items:center;gap:5px}.map-pin-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#81919f}.map-pin-legend .map-pin-planned{background:#a3446c}
 
 .linked-activity{outline:2px solid #c56b91;outline-offset:4px;border-radius:12px;scroll-margin-block:20px}
+
+.packing-controls{display:grid;gap:8px;margin:12px 0 16px;padding:12px;border:1px solid #ead4df;border-radius:16px;background:#fff}
+.packing-filter-label{font-size:.8rem;color:#795b69;font-weight:600;margin-top:4px}
+.packing-pills{display:flex;flex-wrap:wrap;gap:6px}
+.packing-pills button{border-radius:999px;padding:6px 12px;font-size:.82rem;min-height:36px}
+.packing-segments{display:flex;gap:4px;padding:4px;background:#f4e5ec;border-radius:12px}
+.packing-segments button{flex:1;min-width:0;font-size:.85rem;padding:8px 4px;border-radius:9px;min-height:40px}
+.packing-pills button[aria-pressed=true],.packing-segments button[aria-pressed=true]{background:#a3446c;color:white}
+.packing-bag-filter{display:flex;align-items:center;gap:10px;font-size:.82rem;color:#795b69}
+.packing-bag-filter select{flex:1;min-width:0;width:auto;padding:6px 10px;min-height:40px}
+.packing-move-panel{display:grid;gap:8px;padding:12px;background:#f8e1e9;border:1px solid #e8cbd8;border-radius:14px;margin:12px 0}
+.packing-move-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.packing-move-panel p{font-size:.85rem;margin:0}
+.packing-selected{background:#f8e1e9;border-radius:8px}
+.packing-sync{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.78rem;color:#795b69}
+.packing-sync .editor-actions{margin:0;gap:4px}
+.packing-sync button{background:transparent;border:0;font-size:.78rem;padding:6px 8px;min-height:36px}
+.packing-item-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-left:28px}
+.packing-item-meta select{width:auto;max-width:100%;font-size:.78rem;padding:4px 8px;min-height:36px}
