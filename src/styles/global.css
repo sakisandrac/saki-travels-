@@ -418,7 +418,7 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
  }
  .shell>.trip-navigation{
   position:fixed;
-  inset:auto var(--trip-rail-gutter) max(12px,env(safe-area-inset-bottom,0px)) auto;
+  inset:auto max(var(--trip-rail-gutter),calc((env(safe-area-inset-right,0px) - var(--trip-rail-width)) / 2)) max(12px,env(safe-area-inset-bottom,0px)) auto;
   width:var(--trip-rail-width);
   max-height:calc(100dvh - max(72px,env(safe-area-inset-top,0px)) - max(12px,env(safe-area-inset-bottom,0px)));
   display:flex;
