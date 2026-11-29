@@ -299,10 +299,10 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
  .dashboard>.dash-hero,.dashboard>.dash-signoff,.dashboard>.preview-note{grid-column:1/-1}
  .dashboard>.dash-notes{display:contents}
  .dashboard>.dash-notes>.dash-booking{grid-column:1/-1}
- .calendar-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
+ .calendar-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:start}
  .calendar-agenda-column{display:grid;gap:12px;min-width:0}
  .calendar-agenda-column>.calendar-agenda{margin-top:0}
- .calendar-layout-day{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+
  .calendar-cell{min-height:54px}
  .itinerary-layout{display:grid;gap:16px;min-width:0}
  .itinerary-layout.with-map{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
@@ -322,7 +322,7 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 @media (min-width:900px) and (orientation:landscape){
  .calendar-layout{grid-template-columns:minmax(280px,2fr) minmax(0,3fr)}
  .calendar-layout>.calendar-paper{position:sticky;top:12px;align-self:start}
- .calendar-layout-day{grid-template-columns:minmax(220px,1fr) minmax(0,3fr)}
+
  .calendar-agenda-column .agenda-row{grid-template-columns:58px 18px minmax(0,1fr) 16px}
  .travel-calendar .calendar-tabs{max-width:460px}
  .travel-calendar .calendar-controls{max-width:560px}
@@ -392,3 +392,13 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 
 .checklist-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block:12px}
 .checklist-toolbar>button{flex:0 0 auto;width:auto;max-width:100%;font-size:inherit;padding:8px 12px}
+
+.booking-page-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-block:8px 12px}.booking-page-actions .booking-refresh{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:44px;padding:6px 8px;background:transparent;border:0;box-shadow:none;font-size:.875rem;margin-left:auto}.booking-page-actions .booking-refresh svg{flex-shrink:0}
+
+/* Compact checklist rows with consistent breathing room around dividers. */
+.checklist-item{padding-block:6px 10px}
+.checklist-row{min-height:44px;gap:8px}
+.checklist-row label{gap:10px}
+.packing-item-meta{margin-left:30px;margin-top:-3px;gap:4px 8px}
+.checklist-item>p{margin:4px 0 0 30px;font-size:.85rem;line-height:1.4;overflow-wrap:anywhere}
+.checklist-item:last-child{padding-bottom:6px}
