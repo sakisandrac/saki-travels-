@@ -1,7 +1,7 @@
 import {useState,type FormEvent} from 'react';
 import {FormField} from '../../../components/ui/FormField';
-import {ownerLabel,owners,locations,type Item,type Kind,type Owner} from '../types';
-export function ItemForm({item,kind,owner,onSave,onCancel,categories=[],initialCategory='Other',initialLocation=locations[0]}:{initialCategory?:string;initialLocation?:string;categories?:string[];item?:Item;kind:Kind;owner:Owner;onSave:(item:Item)=>void;onCancel:()=>void}){
+import {ownerLabel,owners,locations as defaultLocations,type Item,type Kind,type Owner} from '../types';
+export function ItemForm({item,kind,owner,onSave,onCancel,categories=[],initialCategory='Other',locations=defaultLocations,initialLocation=locations[0]}:{locations?:string[];initialCategory?:string;initialLocation?:string;categories?:string[];item?:Item;kind:Kind;owner:Owner;onSave:(item:Item)=>void;onCancel:()=>void}){
   const [error,setError]=useState(''),[custom,setCustom]=useState(false);
   function submit(e:FormEvent<HTMLFormElement>){
     e.preventDefault();const data=new FormData(e.currentTarget);const get=(k:string)=>String(data.get(k)??'').trim();
