@@ -184,3 +184,37 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .dash-booking .dash-row>span:nth-child(2) {flex-basis:80px;}
 .dash-signoff {text-align:center;font-family:Georgia,serif;font-style:italic;color:#a3446c;margin:0;font-size:.9rem;}
 @media(max-width:360px){.dash-notes {grid-template-columns:1fr;}.dashboard .dash-shortcuts .dash-icon {width:44px;height:44px;}}
+
+/* Compact planner */
+.dashboard {gap:16px;}
+.destination-heading {padding:8px 0 12px;}
+.destination-heading h1,.destination-heading p {margin:0 0 6px;}
+.destination-tabs {display:flex;gap:4px;background:#f1e2e9;padding:4px;border-radius:12px;}
+.destination-tabs button {flex:1;border:0;background:transparent;color:#795b69;}
+.destination-tabs button[aria-pressed=true] {background:white;color:#a3446c;box-shadow:0 1px 3px #563b4915;}
+.itinerary-toolbar {display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;}
+.itinerary-toolbar p {margin:0;flex:1;}
+.compact-itinerary {gap:12px;}
+.compact-itinerary .date-strip {display:flex;overflow-x:auto;gap:8px;padding:4px 0;}
+.compact-itinerary .date-strip button {display:grid;justify-items:center;gap:2px;min-width:64px;flex-shrink:0;padding:8px;}
+.compact-itinerary .date-strip strong {font-size:1.35rem;}
+.day-heading,.activity-heading {display:flex;align-items:center;gap:8px;}
+.day-heading>div,.activity-heading>strong {flex:1;min-width:0;}
+.day-heading h3 {margin:0 0 4px;}
+.quiet-action,.compact-itinerary button.quiet-action {background:transparent;border:0;color:#a3446c;min-height:44px;min-width:44px;padding:8px;display:inline-flex;align-items:center;justify-content:center;}
+.compact-itinerary .activity-timeline {border:0;padding:0;display:grid;gap:8px;}
+.compact-activity {display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:start;}
+.activity-time {text-align:center;padding-top:14px;color:#795b69;}
+.compact-activity .card {padding:12px;margin:0;}
+.compact-activity p {margin:6px 0;overflow-wrap:anywhere;}
+.compact-itinerary .add-day-action {border:1px dashed #c78da7;background:transparent;color:#a3446c;}
+.add-day-menu {display:grid;gap:6px;background:#fff;border:1px solid #ebcedb;border-radius:14px;padding:12px;}
+.add-day-menu h3 {margin:0 0 4px;}
+.add-day-menu button {display:flex;align-items:center;gap:12px;text-align:left;background:#fff8fa;color:#a3446c;border:0;padding:12px;}
+.add-day-menu button span {flex:1;display:grid;gap:4px;}
+.add-day-menu button small {color:#795b69;font-weight:400;}
+.add-day-menu button svg {flex-shrink:0;}
+.day-notes {background:#fff1db;border-radius:12px;padding:12px;color:#795b69;}
+.day-notes p {margin:6px 0;white-space:pre-wrap;}
+
+.adventure-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.adventure-heading h1,.adventure-heading h2{margin:0}.adventure-heading button{display:inline-flex;align-items:center;gap:6px}.adventure-current{background:#fce7ef;border:1px solid #e9c7d5;border-radius:20px;padding:20px;display:grid;gap:10px}.adventure-current h2{font-family:Georgia,serif;font-style:italic;font-size:1.7rem}.adventure-current p{margin:0}.adventure-current small{text-transform:uppercase;letter-spacing:.12em;color:#a3446c}.adventure-new{border-style:dashed!important;background:transparent!important}.adventure-current .editor-actions{align-items:center;flex-wrap:wrap}
