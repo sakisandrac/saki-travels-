@@ -18,7 +18,7 @@ export function shiftDate(date:string,days:number){const d=new Date(date+'T00:00
 export function useCalendarSnapshots(trips:MemberTrip[]){
  const [loading,setLoading]=useState(true);
  const [snapshots,setSnapshots]=useState<Snapshot[]>([]),[failed,setFailed]=useState(false),[revision,retry]=useState(0);
- useEffect(()=>{let active=true;setSnapshots([]);setFailed(false);setLoading(true);const api=accountApi();void Promise.allSettled(trips.map(async trip=>{
+ useEffect(()=>{let active=true;setFailed(false);setLoading(true);const api=accountApi();void Promise.allSettled(trips.map(async trip=>{
  const [bookings,destinations]=await Promise.allSettled([fetch('/api/trips/'+encodeURIComponent(trip.id)+'/bookings',{credentials:'same-origin',cache:'no-store',redirect:'error'}).then(async r=>{if(!r.ok)throw Error();const v=await r.json();if(!Array.isArray(v.bookings))throw Error();return v.bookings as Booking[];}),api.destinations(trip.id)]);
  const plans=await Promise.allSettled((destinations.status==='fulfilled'?destinations.value:[]).map(async destination=>({destination,itinerary:await itineraryApi(destination.id).load()})));
  return {snapshot:{trip,bookings:bookings.status==='fulfilled'?bookings.value:[],destinations:destinations.status==='fulfilled'?destinations.value:[],plans:plans.flatMap(p=>p.status==='fulfilled'?[p.value]:[])},failed:bookings.status==='rejected'||destinations.status==='rejected'||plans.some(p=>p.status==='rejected')};
