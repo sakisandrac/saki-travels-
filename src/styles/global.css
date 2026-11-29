@@ -535,3 +535,10 @@ button[data-action="delete"], .editor-form button[data-action="delete"], .editor
 .saved-places-filters{display:flex;flex-wrap:wrap;gap:6px;}
 .saved-places-filters button{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;min-height:40px;padding:6px 10px;border-radius:999px;font-size:.85rem;background:#fffafb;color:var(--rose);border:1px solid var(--border);}
 .saved-places-filters button[aria-pressed=true]{background:var(--rose);color:white;border-color:var(--rose);}
+
+.saved-place-card-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.saved-place-card-heading h3{margin:0;min-width:0;overflow-wrap:anywhere;}
+.saved-place-card-heading button{flex-shrink:0;min-width:44px;min-height:44px;}
+.saved-place-inline-editor{border-top:1px solid var(--border);padding-top:12px;margin-top:12px;min-width:0;}
+.saved-place-inline-editor .editor-form{min-width:0;}
+.saved-places-grid{align-items:start;}
