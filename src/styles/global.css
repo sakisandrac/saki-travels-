@@ -249,3 +249,5 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
 .travel-calendar .calendar-heading button{padding:6px;min-height:40px;min-width:40px}
 .travel-calendar .calendar-today{margin:2px auto 6px;padding:5px 12px;min-height:36px}
 .travel-calendar .calendar-paper{padding:8px}
+
+.journal-back-link{display:flex;align-items:center;gap:4px;margin:max(8px,env(safe-area-inset-top)) var(--space) 6px;min-height:44px;width:fit-content;color:#a3446c;font-size:.85rem;font-weight:600;text-decoration:none}
