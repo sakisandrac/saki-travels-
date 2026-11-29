@@ -25,7 +25,7 @@ export function ItineraryPanel({ideas=false,tripId,destination,demo=true,readOnl
  const date=ideas?'unscheduled':selectedDate;
  const [draft,setDraft]=useState<(Omit<ReturnType<typeof activityDraft>,'placeId'>&{placeId:string|null})|null>(null);
  useEffect(()=>{if(placeDraft&&!readOnly&&ready&&!busy){setDraft(activityDraft(placeDraft));setShowPlaces(false);setEditing('new');onDraftConsumed?.();}},[placeDraft,readOnly,ready,busy,onDraftConsumed]);
- const [showPlaces,setShowPlaces]=useState(false),[showMap,setShowMap]=useState(false);
+ const [showPlaces,setShowPlaces]=useState(false),[showMap,setShowMap]=useState(true);
  const [scheduleIdea,setScheduleIdea]=useState(false);
  useEffect(()=>{setEditing(null);setDraft(null);setScheduleIdea(false);setAddMenu(false);setShowPlaces(false);setSearch(false);},[ideas]);
  const [addMenu,setAddMenu]=useState(false),[search,setSearch]=useState(false),[notice,setNotice]=useState('');
