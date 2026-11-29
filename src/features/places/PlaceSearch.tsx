@@ -9,7 +9,7 @@ export function PlaceSearch({destinationId,demo,onSelect}:{destinationId:string;
  async function search(e:FormEvent){e.preventDefault();if((!demo&&!online)||busy||query.trim().length<3)return;setBusy(true);setResults([]);setMessage('');const c=new AbortController();controller.current=c;
  try{if(demo){setResults([{name:query.trim(),address:'Fictional demo address',latitude:35.01,longitude:135.77,attribution:'Demo data'}]);return;}
  const response=await fetch('/api/destinations/'+encodeURIComponent(destinationId)+'/place-search?q='+encodeURIComponent(query.trim()),{signal:c.signal,credentials:'same-origin',cache:'no-store',redirect:'error'});
- if(!response.ok)throw new Error(response.status===503?'Search is not configured. You can still enter a place manually.':'Search unavailable (HTTP '+response.status+'). Try again or enter manually.');
+ if(!response.ok){const detail=await response.json().catch(()=>null) as {error?:unknown}|null;throw new Error((typeof detail?.error==='string'?detail.error:'Search unavailable (HTTP '+response.status+').')+' You can enter a place manually.');}
  const data=await response.json() as {places:PlaceResult[]};if(!Array.isArray(data.places))throw new Error('Invalid response');setResults(data.places);if(!data.places.length)setMessage('No matches. Try another name or enter manually.');
  }catch(err){if(!c.signal.aborted)setMessage(err instanceof Error?err.message:'Search unavailable');}finally{if(!c.signal.aborted)setBusy(false);}
  }
