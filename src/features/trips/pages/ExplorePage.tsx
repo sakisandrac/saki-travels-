@@ -1,3 +1,7 @@
+import {itineraryApi} from '../../itinerary/api';
+import {activityDraft} from '../../places/location';
+import {parseActivity} from '../../../../shared/itineraryValidation';
+import {FormField} from '../../../components/ui/FormField';
 import {itineraryDates} from '../../itinerary/dates';
 import {DayBookings} from '../../itinerary/DayBookings';
 import {placesApi} from '../../places/api';
@@ -5,7 +9,7 @@ import {BackControl} from '../../../components/ui/BackControl';
 import {PageHeading} from '../../../components/ui/PageHeading';
 import {Map,MapPin,CalendarDays} from 'lucide-react';
 import type {Itinerary} from '../../../../shared/types/itinerary';
-import {useEffect,useState} from 'react';
+import {useEffect,useState,useRef,type FormEvent} from 'react';
 import {PlacesPanel} from '../../places/PlacesPanel';
 import type {SavedPlace} from '../../../../shared/types/places';
 import {ItineraryPanel} from '../../itinerary/ItineraryPanel';
@@ -31,7 +35,31 @@ export function DestinationPage({ trip,demo=true,readOnly=false,currencies={} }:
 function DestinationTabs({tripId,destination,demo,readOnly,currency,initialDate,focusActivity}:{initialDate:string|null;focusActivity:string|null;tripId:string;destination:Trip['destinations'][number];demo:boolean;readOnly:boolean;currency?:string}){
  const [itinerary,setItinerary]=useState<Itinerary>({days:[],activities:[]});
  const [tab,setTab]=useState<'itinerary'|'places'|'ideas'>('itinerary'),[places,setPlaces]=useState<SavedPlace[]>([]),[draft,setDraft]=useState<SavedPlace|null>(null);
- return <><div className="destination-tabs"><button aria-pressed={tab==='itinerary'} onClick={()=>setTab('itinerary')}>Itinerary</button><button aria-pressed={tab==='places'} onClick={()=>setTab('places')}>Saved places</button><button aria-pressed={tab==='ideas'} onClick={()=>setTab('ideas')}>Ideas</button></div><div hidden={tab==='places'}><ItineraryPanel ideas={tab==='ideas'} initialDate={initialDate} focusActivity={focusActivity} tripId={tripId} destination={destination} demo={demo} readOnly={readOnly} currency={currency} places={places} onPlaces={setPlaces} onItinerary={setItinerary} placeDraft={draft} onDraftConsumed={()=>setDraft(null)}/></div><div hidden={tab!=='places'}><PlacesPanel destinationId={destination.id} demo={demo} readOnly={readOnly} places={places} onPlaces={setPlaces} itinerary={itinerary} onAdd={p=>{setDraft(p);setTab('itinerary');}}/></div></>;
+ const [revision,setRevision]=useState(0),[saving,setSaving]=useState(false),[scheduleError,setScheduleError]=useState(''),[notice,setNotice]=useState('');
+ const dialog=useRef<HTMLDialogElement>(null),lock=useRef(false);
+ const dates=itineraryDates(destination.arrivalDate,destination.departureDate);
+ useEffect(()=>{if(draft&&!dialog.current?.open)dialog.current?.showModal();else if(!draft&&dialog.current?.open)dialog.current.close();},[draft]);
+ function closeSchedule(){if(!lock.current){setDraft(null);setScheduleError('');}}
+ async function schedule(e:FormEvent<HTMLFormElement>){
+  e.preventDefault();if(!draft||readOnly||lock.current)return;
+  const f=new FormData(e.currentTarget),date=String(f.get('date')),startTime=String(f.get('time')||'')||null;
+  if(!dates.includes(date)){setScheduleError('Choose a date within this destination.');return;}
+  lock.current=true;setSaving(true);setScheduleError('');
+  try{
+   const api=itineraryApi(destination.id),data=demo?itinerary:await api.load();
+   let day=data.days.find(d=>d.date===date);
+   const dayId=day?.id??crypto.randomUUID();
+   const v=parseActivity({...activityDraft(draft),dayId,startTime,endTime:null,estimatedCostMinor:null,currency:currency??'JPY',status:'planned',sortOrder:data.activities.length,baseVersion:0,deleted:false});
+   if(!v)throw new Error('Invalid activity');
+   if(!day){day={id:dayId,destinationId:destination.id,date,title:'',notes:'',version:1};if(!demo)await api.save('days',dayId,{date,title:'',notes:'',baseVersion:0});}
+   const id=crypto.randomUUID();
+   if(!demo){await api.save('activities',id,v);setItinerary(await api.load());setRevision(n=>n+1);}
+   else {const {baseVersion,deleted,...fields}=v;setItinerary({...data,days:data.days.some(d=>d.id===dayId)?data.days:[...data.days,day],activities:[...data.activities,{...fields,id,destinationId:destination.id,version:1}]});}
+   setNotice(draft.name+' scheduled for '+formatDate(date)+'.');setDraft(null);
+  }catch{setScheduleError('Could not confirm scheduling. Check the itinerary before retrying.');}finally{lock.current=false;setSaving(false);}
+ }
+
+ return <><div className="destination-tabs"><button aria-pressed={tab==='itinerary'} onClick={()=>setTab('itinerary')}>Itinerary</button><button aria-pressed={tab==='places'} onClick={()=>setTab('places')}>Saved places</button><button aria-pressed={tab==='ideas'} onClick={()=>setTab('ideas')}>Ideas</button></div><div hidden={tab==='places'}><ItineraryPanel key={revision} ideas={tab==='ideas'} initialDate={initialDate} focusActivity={focusActivity} tripId={tripId} destination={destination} demo={demo} readOnly={readOnly} currency={currency} places={places} onPlaces={setPlaces} onItinerary={setItinerary}/></div><div hidden={tab!=='places'}>{notice&&<p role="status">{notice}</p>}<PlacesPanel destinationId={destination.id} demo={demo} readOnly={readOnly} places={places} onPlaces={setPlaces} itinerary={itinerary} onAdd={p=>{setNotice('');setScheduleError('');setDraft(p);}}/></div><dialog ref={dialog} className="delete-confirmation" aria-label="Schedule a visit" onCancel={e=>{e.preventDefault();closeSchedule();}}>{draft&&<form className="editor-form delete-confirmation-content" onSubmit={schedule}><h2>Schedule a visit ♡</h2><p>{draft.name} · {destination.city}</p><FormField label="Date"><select name="date" required defaultValue=""><option value="" disabled>Choose a date</option>{dates.map(d=><option key={d} value={d}>{formatDate(d)}</option>)}</select></FormField><FormField label="Time (optional)"><input type="time" name="time"/></FormField>{scheduleError&&<p role="alert">{scheduleError}</p>}<button data-action="save" disabled={saving||!dates.length}>{saving?'Saving…':'Schedule visit'}</button><button type="button" data-action="cancel" disabled={saving} onClick={closeSchedule}>Cancel</button></form>}</dialog></>;
 }
 
 function FullTripItinerary({trip,demo,readOnly,currencies,back}:{trip:Trip;demo:boolean;readOnly:boolean;currencies:Record<string,string>;back:string}){
