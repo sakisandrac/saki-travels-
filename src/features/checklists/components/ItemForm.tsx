@@ -15,6 +15,6 @@ export function ItemForm({item,kind,owner,onSave,onCancel,categories=[],initialC
     {custom&&<FormField label="New category"><input name="customCategory" required maxLength={80}/></FormField>}<FormField label="Assigned to"><select name="owner" defaultValue={item?.owner??owner}>{owners.map(o=><option key={o} value={o}>{ownerLabel(o)}</option>)}</select></FormField>
     {kind==='packing'&&<><FormField label="Quantity"><input name="quantity" type="number" min="1" max="999" required defaultValue={item?.quantity??1}/></FormField><FormField label="Pack in"><select name="location" defaultValue={item?.location??initialLocation}>{locations.map(l=><option key={l}>{l}</option>)}</select></FormField></>}
     <FormField label="Notes"><textarea name="notes" maxLength={2000} defaultValue={item?.notes}/></FormField>
-    {error&&<p role="alert">{error}</p>}<button type="submit">Save item</button><button type="button" onClick={onCancel}>Cancel</button>
+    {error&&<p role="alert">{error}</p>}<button data-action="save" type="submit">Save item</button><button data-action="cancel" type="button" onClick={onCancel}>Cancel</button>
   </form>;
 }
