@@ -1,0 +1,5 @@
+import {describe,it,expect} from 'vitest';
+import {zonedDateTime,currentDestination,todaysActivities,upcomingBookings} from './dashboard';
+import type {DestinationRecord} from '../../../shared/types/core';
+import type {Booking} from '../../../shared/bookings';
+describe('dashboard',()=>{const now=new Date('2026-12-28T16:00:00Z');it('uses destination local date',()=>expect(zonedDateTime(now,'Asia/Tokyo')).toEqual({date:'2026-12-29',time:'01:00'}));it('selects current destination in its zone',()=>{const d={id:'tokyo',timezone:'Asia/Tokyo',arrivalDate:'2026-12-29',departureDate:'2027-01-03',sortOrder:1} as DestinationRecord;expect(currentDestination([d],now)?.id).toBe('tokyo');});it('handles empty itinerary',()=>expect(todaysActivities({days:[],activities:[]},'2026-12-29')).toEqual([]));it('excludes past local departures',()=>{const b={id:'a',startDate:'2026-12-29',startTime:'00:30',startZone:'Asia/Tokyo'} as Booking;expect(upcomingBookings([b,{...b,id:'b',startTime:'02:00'}],now).map(x=>x.id)).toEqual(['b']);});});

@@ -1,3 +1,5 @@
+import {DashboardPage} from '../features/trips/pages/DashboardPage';
+import {CurrencyConverter} from '../features/expenses/CurrencyConverter';
 import {ExpensesPage} from '../features/expenses/ExpensesPage';
 import {DocumentsPage} from '../features/documents/DocumentsPage';
 import {BookingsPage} from '../features/bookings/BookingsPage';
@@ -11,7 +13,6 @@ import { ManageTripsPage } from '../features/trips/pages/ManageTripsPage';
 import { Route, Routes } from 'react-router-dom';
 import { AppLayout } from './layouts/AppLayout';
 import { EmptyState } from '../components/ui/EmptyState';
-import { HomePage } from '../features/trips/pages/HomePage';
 import { ExplorePage, DestinationPage } from '../features/trips/pages/ExplorePage';
 import { demoTrip } from '../features/trips/demoTrip';
 export function App(){return import.meta.env.VITE_LIVE_TRIPS==='true'?<LiveApp/>:<DemoApp/>;}
@@ -22,10 +23,11 @@ function DemoApp() {
   const trip=trips.find(t=>t.id===selected)??trips[0];
   function save(value:Trip){if(!lists[value.id])setLists(old=>({...old,[value.id]:defaultItems()}));setTrips(old=>old.some(t=>t.id===value.id)?old.map(t=>t.id===value.id?value:t):[...old,value]);setSelected(value.id);}
   return <Routes><Route element={<AppLayout/>}>
-    <Route index element={<HomePage trip={trip} items={lists[trip.id]??[]}/>}/>
+    <Route index element={<DashboardPage key={trip.id} trip={trip} demoItems={lists[trip.id]??[]}/>}/>
     <Route path="explore" element={<ExplorePage trip={trip}/>}/>
     <Route path="explore/:destinationId" element={<DestinationPage trip={trip}/>}/>
     <Route path="trips" element={<ManageTripsPage trips={trips} trip={trip} onSelect={setSelected} onSave={save}/>}/>
+    <Route path="currency" element={<CurrencyConverter/>}/>
     <Route path="expenses" element={<ExpensesPage key={trip.id} trip={trip} demo/>}/>
     <Route path="bookings" element={<BookingsPage key={trip.id} tripId={trip.id} demo/>}/>
     <Route path="lists" element={<ListsPage key={trip.id} items={lists[trip.id]??[]} onChange={items=>setLists(old=>({...old,[trip.id]:items}))}/>}/>
