@@ -1,3 +1,4 @@
+import {ExpensesPage} from '../features/expenses/ExpensesPage';
 import {DocumentsPage} from '../features/documents/DocumentsPage';
 import {BookingsPage} from '../features/bookings/BookingsPage';
 import {LiveApp} from './LiveApp';
@@ -25,6 +26,7 @@ function DemoApp() {
     <Route path="explore" element={<ExplorePage trip={trip}/>}/>
     <Route path="explore/:destinationId" element={<DestinationPage trip={trip}/>}/>
     <Route path="trips" element={<ManageTripsPage trips={trips} trip={trip} onSelect={setSelected} onSave={save}/>}/>
+    <Route path="expenses" element={<ExpensesPage key={trip.id} trip={trip} demo/>}/>
     <Route path="bookings" element={<BookingsPage key={trip.id} tripId={trip.id} demo/>}/>
     <Route path="lists" element={<ListsPage key={trip.id} items={lists[trip.id]??[]} onChange={items=>setLists(old=>({...old,[trip.id]:items}))}/>}/>
     <Route path="documents" element={<DocumentsPage key={trip.id} tripId={trip.id} demo/>}/>
