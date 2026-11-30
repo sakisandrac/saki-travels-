@@ -14,15 +14,21 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  if(!key)return json({error:'Place search not configured'},503);
  const endpoint=new URL('https://api.geoapify.com/v1/geocode/search');
  endpoint.search=new URLSearchParams({text:[query,results[0].city,results[0].country].join(', '),limit:'5',format:'json',lang:'en',apiKey:key}).toString();
+ let stage='network';
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),15000);
  try{
- const response=await fetcher(endpoint,{signal:AbortSignal.timeout(8000),redirect:'error'});
+ const response=await fetcher(endpoint.toString(),{signal:controller.signal,redirect:'error',headers:{Accept:'application/json'}});
+ stage='response';
  if(!response.ok){
  console.warn('Place search provider HTTP status',response.status);
  if(response.status===401||response.status===403)return json({error:'Location provider rejected the server API key. Check its permissions and restrictions.'},502);
  if(response.status===429)return json({error:'Location provider rate limit reached. Try again later.'},502);
  return json({error:'Location provider unavailable'},502);
  }
+ stage='parse';
  const data=await response.json() as {results?:unknown[]};
+ if(!Array.isArray(data?.results))return json({error:'Location provider returned an unexpected response.'},502);
  const places:PlaceResult[]=[];
  for(const raw of Array.isArray(data.results)?data.results.slice(0,5):[]){
  if(!raw||typeof raw!=='object')continue;
@@ -31,5 +37,5 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  places.push({name:(typeof p.name==='string'&&p.name.trim()?p.name:query).slice(0,150),address:p.formatted,latitude:p.lat,longitude:p.lon,attribution:typeof p.datasource?.attribution==='string'?p.datasource.attribution.slice(0,500):'OpenStreetMap contributors'});
  }
  return json({places});
- }catch(e){console.warn('Place search provider request failed',e instanceof Error?e.name:'UnknownError');return json({error:'Location provider request failed. Try again later.'},502);}
+ }catch(e){console.warn('Place search provider request failed',stage,e instanceof Error?e.name:'UnknownError');return json({error:controller.signal.aborted?'Location provider timed out after 15 seconds.':stage==='parse'?'Location provider returned invalid JSON.':'Location provider connection failed. Check Worker logs for the request stage.'},502);}finally{clearTimeout(timer);}
 }
