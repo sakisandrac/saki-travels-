@@ -40,25 +40,56 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  stage='parse';
  if(id){
  const data=await response.json() as {features?:{properties?:Record<string,unknown>}[]};
- const p=data.features?.find(f=>f.properties?.feature_type==='details')?.properties;
- if(!p)return json({details:{}});
+ const p=data.features?.find(f=>f.properties?.feature_type==='details')?.properties??data.features?.[0]?.properties;
+ if(!p){console.warn('Place details: no feature');return json({details:{}});}
  const str=(v:unknown,max:number)=>typeof v==='string'?v.trim().slice(0,max):'';
- const international=p.description_international as Record<string,unknown>|undefined;
- let description=str(international?.en??p.description,1200);
- const wiki=p.wiki_and_media as Record<string,unknown>|undefined;
- const article=typeof wiki?.wikipedia==='string'?/^en:(.+)$/.exec(wiki.wikipedia)?.[1]:undefined;
- if(!description&&article){
+ const obj=(v:unknown):Record<string,unknown>=>v&&typeof v==='object'?v as Record<string,unknown>:{};
+ const first=(...v:unknown[])=>v.map(x=>str(x,1200)).find(Boolean)??'';
+ const raw=obj(obj(p.datasource).raw),international=obj(p.description_international),wiki=obj(p.wiki_and_media);
+ let description=first(international.en,p['description:en'],raw['description:en'],p.description,raw.description,p.description_international,raw['short_description:en'],raw.short_description);
+ if(description)description+='\n\nSource: Geoapify / OpenStreetMap contributors';
+ let imageUrl='',imageAttribution='';
+ const api=async(host:string,params:Record<string,string>)=>{
+ const u=new URL('https://'+host+'/w/api.php');u.search=new URLSearchParams({...params,format:'json',formatversion:'2'}).toString();
+ const res=await fetcher(u.toString(),{signal:controller.signal,redirect:'error',headers:{Accept:'application/json','User-Agent':'SakiTravels/1.0 (private travel planner)'}});
+ if(!res.ok)throw Error('Media lookup failed');return obj(await res.json());
+ };
+ const article=first(wiki.wikipedia,raw.wikipedia,p.wikipedia);
+ let title=/^en:(.+)$/.exec(article)?.[1]??'';
+ try{const u=new URL(article);if(u.hostname==='en.wikipedia.org'&&u.pathname.startsWith('/wiki/'))title=decodeURIComponent(u.pathname.slice(6));}catch{}
+ const qid=first(wiki.wikidata,raw.wikidata,p.wikidata);
+ let file=first(wiki.image,raw.image,p.image);
  try{
- const endpoint=new URL('https://en.wikipedia.org/w/api.php');
- endpoint.search=new URLSearchParams({action:'query',prop:'extracts',exintro:'1',explaintext:'1',exchars:'650',titles:article,redirects:'1',format:'json',formatversion:'2'}).toString();
- const res=await fetcher(endpoint.toString(),{signal:controller.signal,redirect:'error',headers:{Accept:'application/json','User-Agent':'SakiTravels/1.0 (private travel planner)'}});
- if(res.ok){const data=await res.json() as {query?:{pages?:{extract?:string;title?:string}[]}};const page=data.query?.pages?.[0];const extract=str(page?.extract,650);if(extract&&page?.title)description=extract+'\n\nSource: https://en.wikipedia.org/wiki/'+encodeURIComponent(page.title.replace(/ /g,'_'))+' (CC BY-SA)';}
- }catch{console.warn('Place description fallback unavailable');}
- }else if(description){description+='\n\nSource: Geoapify / OpenStreetMap contributors';}
+ if(/^Q[0-9]+$/.test(qid)&&(!title||!description||!file)){
+ const d=await api('www.wikidata.org',{action:'wbgetentities',ids:qid,props:'sitelinks|descriptions|claims',languages:'en',sitefilter:'enwiki'});
+ const entity=obj(obj(d.entities)[qid]);
+ title=title||first(obj(obj(entity.sitelinks).enwiki).title);
+ if(!description){const value=first(obj(obj(entity.descriptions).en).value);if(value)description=value+'\n\nSource: Wikidata '+qid+' (CC0)';}
+ const claims=obj(entity.claims).P18;
+ if(!file&&Array.isArray(claims))file=first(obj(obj(obj(claims[0]).mainsnak).datavalue).value);
+ }
+ if(title&&(!description||!file)){
+ const d=await api('en.wikipedia.org',{action:'query',prop:'extracts|pageimages',exintro:'1',explaintext:'1',exchars:'650',piprop:'name',pilicense:'free',titles:title,redirects:'1'});
+ const pages=obj(d.query).pages,page=obj(Array.isArray(pages)?pages[0]:undefined);
+ if(!description&&first(page.extract))description=str(page.extract,650)+'\n\nSource: https://en.wikipedia.org/wiki/'+encodeURIComponent(first(page.title,title).replace(/ /g,'_'))+' (CC BY-SA)';
+ file=file||first(page.pageimage);
+ }
+ if(!file){const commons=first(wiki.wikimedia_commons,raw.wikimedia_commons);if(/^File:/i.test(commons))file=commons;}
+ if(file){
+ try{const u=new URL(file);file=u.hostname==='commons.wikimedia.org'&&u.pathname.includes('/wiki/File:')?decodeURIComponent(u.pathname.split('/wiki/')[1]):u.hostname==='upload.wikimedia.org'?decodeURIComponent(u.pathname.split('/').pop()??''):'';}catch{}
+ if(file){const d=await api('commons.wikimedia.org',{action:'query',titles:'File:'+file.replace(/^File:/i,''),prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'160'});
+ const pages=obj(d.query).pages,page=obj(Array.isArray(pages)?pages[0]:undefined),infos=page.imageinfo,info=obj(Array.isArray(infos)?infos[0]:undefined),meta=obj(info.extmetadata);
+ const clean=(v:unknown)=>first(obj(v).value).replace(/<[^>]*>/g,'').slice(0,500);
+ const license=clean(meta.LicenseShortName),artist=clean(meta.Artist),url=first(info.thumburl,info.url);
+ if(url.startsWith('https://upload.wikimedia.org/')&&license&&artist){imageUrl=url;imageAttribution=[artist,license,first(info.descriptionurl)].filter(Boolean).join(' · ');}
+ }
+ }
+ }catch{console.warn('Place media fallback unavailable');}
+ console.info('Place details enrichment', {description:!!description,image:!!imageUrl,wikipedia:!!title,wikidata:!!qid});
  const tags=Array.isArray(p.categories)?p.categories.join(' ').toLowerCase():'';
  const category=/cafe|coffee/.test(tags)?'cafe':/restaurant|fast_food|food_court/.test(tags)?'restaurant':/entertainment|cinema|arcade|amusement/.test(tags)?'entertainment':/commercial|shopping/.test(tags)?'shopping':/tourism|attraction|museum|viewpoint/.test(tags)?'sightseeing':undefined;
  const website=str(p.website,2000);
- return json({details:{description:description||undefined,category,neighborhood:str(p.neighbourhood??p.suburb??p.district??p.city,150)||undefined,websiteUrl:/^https?:\/\//i.test(website)?website:undefined,openingHours:str(p.opening_hours,1000)||undefined}});
+ return json({details:{imageUrl:imageUrl||undefined,imageAttribution:imageAttribution||undefined,description:description||undefined,category,neighborhood:str(p.neighbourhood??p.suburb??p.district??p.city,150)||undefined,websiteUrl:/^https?:\/\//i.test(website)?website:undefined,openingHours:str(p.opening_hours,1000)||undefined}});
  }
  const data=await response.json() as {results?:unknown[]};
  if(!Array.isArray(data?.results))return json({error:'Location provider returned an unexpected response.'},502);
