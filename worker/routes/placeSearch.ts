@@ -53,9 +53,28 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  let imageUrl='',imageAttribution='';
  const api=async(host:string,params:Record<string,string>)=>{
  const u=new URL('https://'+host+'/w/api.php');u.search=new URLSearchParams({...params,format:'json',formatversion:'2'}).toString();
- try{const res=await fetcher(u.toString(),{signal:AbortSignal.timeout(6000),redirect:'error',headers:{Accept:'application/json','User-Agent':'SakiTravels/1.0 (private travel planner)'}});
+ const timeout=new AbortController();
+ const timer=setTimeout(()=>timeout.abort(),12000);
+ try{
+ let current=u;
+ for(let hop=0;hop<=3;hop++){
+ const res=await fetcher(current.toString(),{signal:timeout.signal,redirect:'manual',headers:{Accept:'application/json','User-Agent':'SakiTravels/1.0 (https://github.com/sakisandrac/saki-travels-)'}});
  console.info('Place enrichment provider',host,params.action,res.status);
- return res.ok?obj(await res.json()):{};}catch{console.warn('Place enrichment request failed',host,params.action);return {};}
+ if(![301,302,303,307,308].includes(res.status))return res.ok?obj(await res.json()):{};
+ const location=res.headers.get('Location');
+ if(!location||hop===3)throw new Error('Redirect missing or limit reached');
+ const next=new URL(location,current);
+ if(next.protocol!=='https:'||next.username||next.password||next.port||!['www.wikidata.org','wikidata.org','en.wikipedia.org','commons.wikimedia.org'].includes(next.hostname))throw new Error('Redirect host blocked');
+ current=next;
+ }
+ return {};
+ }catch(e){
+ const message=e instanceof Error?e.message:'Unknown error';
+ const reason=timeout.signal.aborted?'Timeout':/redirect/i.test(message)?'Redirect error':/illegal invocation/i.test(message)?'Illegal invocation':/network|connection|dns|tls|ssl|fetch/i.test(message)?'Network error':'Other error';
+ console.warn('Place enrichment request failed',host,params.action,{reason,type:e instanceof Error?e.name:'Unknown',message:message.replace(/https?:\/\/[^\s]+/gi,'[URL]').slice(0,200)});
+ return {};
+ }finally{clearTimeout(timer);}
+
  };
  const article=first(wiki.wikipedia,raw.wikipedia,p.wikipedia);
  let title=/^en:(.+)$/.exec(article)?.[1]??'';
