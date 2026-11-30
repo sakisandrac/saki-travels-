@@ -18,7 +18,17 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),15000);
  try{
- const response=await fetcher(endpoint.toString(),{signal:controller.signal,redirect:'error',headers:{Accept:'application/json'}});
+ let current=endpoint;
+ let response:Response;
+ for(let hop=0;;hop++){
+  response=await fetcher(current.toString(),{signal:controller.signal,redirect:'manual',headers:{Accept:'application/json'}});
+  if(![301,302,303,307,308].includes(response.status))break;
+  const location=response.headers.get('Location');
+  if(!location||hop>=3){console.warn('Place search provider redirect missing or limit reached');return json({error:'Location provider redirect could not be completed.'},502);}
+  const next=new URL(location,current);
+  if(next.origin!==endpoint.origin||next.username||next.password){console.warn('Place search provider redirect blocked: unexpected origin');return json({error:'Location provider redirected to an unexpected host.'},502);}
+  current=next;
+ }
  stage='response';
  if(!response.ok){
  console.warn('Place search provider HTTP status',response.status);
