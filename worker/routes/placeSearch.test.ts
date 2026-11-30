@@ -12,3 +12,33 @@ describe('place search',()=>{
  it('trims configured key',async()=>{const fetcher=vi.fn<typeof fetch>().mockResolvedValue(Response.json({results:[]}));await placeSearch(req(),db(),'s',' key ',fetcher);expect(new URL(String(fetcher.mock.calls[0][0])).searchParams.get('apiKey')).toBe('key');});
  it('handles provider errors',async()=>expect((await placeSearch(req(),db(),'s','key',vi.fn<typeof fetch>().mockResolvedValue(new Response(null,{status:429}))))?.status).toBe(502));
 });
+
+describe('Wikimedia enrichment',()=>{
+ const details=()=>new Request('https://example.test/api/destinations/d/place-search?id=abcdef1234&name=Tokyo+Tower&lat=35.6584491&lon=139.745536');
+ const geo=()=>Response.json({features:[{properties:{feature_type:'details',wiki_and_media:{wikipedia:'en:Tokyo Tower'}}}]});
+ const article=()=>Response.json({query:{pages:[{title:'Tokyo Tower',extract:'A tower in Tokyo.',pageimage:'Tower.jpg'}]}});
+ const photo=()=>Response.json({query:{pages:[{imageinfo:[{thumburl:'https://upload.wikimedia.org/tower.jpg',descriptionurl:'https://commons.wikimedia.org/wiki/File:Tower.jpg',extmetadata:{Artist:{value:'Photographer'},LicenseShortName:{value:'CC BY-SA 4.0'}}}]}]}});
+ it('follows approved redirects and returns sourced description and image',async()=>{
+ const fetcher=vi.fn<typeof fetch>().mockResolvedValueOnce(geo()).mockResolvedValueOnce(new Response(null,{status:302,headers:{Location:'/w/api.php?redirected=1'}})).mockResolvedValueOnce(article()).mockResolvedValueOnce(photo());
+ const r=await placeSearch(details(),db(),'s','key',fetcher);
+ const data=await r?.json() as {details:{description:string;imageUrl:string;imageAttribution:string}};
+ expect(data.details.description).toContain('A tower in Tokyo.');
+ expect(data.details.imageUrl).toBe('https://upload.wikimedia.org/tower.jpg');
+ expect(data.details.imageAttribution).toContain('CC BY-SA');
+ expect(fetcher.mock.calls[1][1]?.redirect).toBe('manual');
+ });
+ it('blocks redirects outside approved hosts',async()=>{
+ const fetcher=vi.fn<typeof fetch>().mockResolvedValueOnce(geo()).mockResolvedValueOnce(new Response(null,{status:302,headers:{Location:'https://example.org/api'}}));
+ const r=await placeSearch(details(),db(),'s','key',fetcher);
+ expect(r?.status).toBe(200);expect(fetcher).toHaveBeenCalledTimes(2);
+ });
+ it('preserves place details when Wikimedia times out',async()=>{
+ vi.useFakeTimers();
+ try{
+ const fetcher=vi.fn<typeof fetch>().mockResolvedValueOnce(geo()).mockImplementationOnce((_input,init)=>new Promise((_resolve,reject)=>init?.signal?.addEventListener('abort',()=>reject(new Error('aborted')),{once:true})));
+ const pending=placeSearch(details(),db(),'s','key',fetcher);
+ await vi.advanceTimersByTimeAsync(12001);
+ expect((await pending)?.status).toBe(200);
+ }finally{vi.useRealTimers();}
+ });
+});
