@@ -4,9 +4,16 @@ import {can,type Role} from '../auth/permissions';
 const membership=' FROM destinations d JOIN trips t ON t.id=d.trip_id JOIN trip_members m ON m.trip_id=t.id JOIN users u ON u.id=m.user_id WHERE d.id=? AND u.access_subject=? AND d.deleted_at IS NULL AND t.deleted_at IS NULL';
 const guard="SELECT 1"+membership+" AND m.role IN ('admin','editor')";
 type Status=200|201|400|403|404|409;
-export async function writeItinerary(db:Database,subject:string,destinationId:string,id:string,v:DayWrite|ActivityWrite):Promise<Status>{
+export async function writeItinerary(db:Database,subject:string,destinationId:string,id:string,v:DayWrite|ActivityWrite,targetId?:string):Promise<Status>{
  const {results}=await db.prepare('SELECT u.id,m.role,d.arrival_date AS arrival,d.departure_date AS departure'+membership).bind(destinationId,subject).all<{id:string;role:Role;arrival:string;departure:string}>();
  const member=results[0];if(!member)return 404;if(!can(member.role,'edit'))return 403;
+ if(targetId&&targetId!==destinationId){
+  if('date' in v||v.deleted||!v.baseVersion)return 400;
+  const fields=[targetId,v.placeId??'',v.dayId??'',v.title,v.startTime??'',v.endTime??'',v.address,v.estimatedCostMinor===null?'':String(v.estimatedCostMinor),v.currency,v.status,String(v.sortOrder),v.notes,member.id,new Date().toISOString(),id,destinationId,String(v.baseVersion)];
+  const sql="UPDATE activities SET destination_id=?,place_id=NULLIF(?,''),itinerary_day_id=NULLIF(?,''),title=?,start_time=NULLIF(?,''),end_time=NULLIF(?,''),address=?,estimated_cost_minor=CAST(NULLIF(?,'') AS INTEGER),currency=?,status=?,sort_order=CAST(? AS INTEGER),notes=?,updated_by=?,updated_at=?,version=version+1 WHERE id=? AND destination_id=? AND version=CAST(? AS INTEGER) AND deleted_at IS NULL AND EXISTS ("+guard+") AND EXISTS ("+guard+" AND d.trip_id=(SELECT trip_id FROM destinations WHERE id=?)) AND (?='' OR EXISTS (SELECT 1 FROM itinerary_days y JOIN destinations z ON z.id=y.destination_id WHERE y.id=? AND y.destination_id=? AND y.date BETWEEN z.arrival_date AND z.departure_date)) AND (?='' OR EXISTS (SELECT 1 FROM saved_places p WHERE p.id=? AND p.destination_id=? AND p.deleted_at IS NULL)) RETURNING version";
+  const saved=await db.prepare(sql).bind(...fields,destinationId,subject,targetId,subject,destinationId,v.dayId??'',v.dayId??'',targetId,v.placeId??'',v.placeId??'',targetId).all<{version:number}>();
+  return saved.results.length?200:409;
+ }
  const scope=[destinationId,subject];
  let stmt;
  if('date' in v){
