@@ -8,7 +8,9 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  if(!db)return json({error:'Database unavailable'},503);
  const id=url.searchParams.get('id');
  const query=(url.searchParams.get('q')??'').trim();
- if(id!==null?!/^[a-f0-9]{10,500}$/i.test(id):query.length<3||query.length>150)return json({error:'Enter 3–150 characters'},400);
+ const selectedName=(url.searchParams.get('name')??'').trim().slice(0,150),lat=Number(url.searchParams.get('lat')),lon=Number(url.searchParams.get('lon'));
+ const hasCoordinates=url.searchParams.has('lat')&&url.searchParams.has('lon')&&Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
+ if(id!==null?!/^[a-zA-Z0-9_-]{1,500}$/.test(id):query.length<3||query.length>150)return json({error:'Enter 3–150 characters'},400);
  const {results}=await db.prepare("SELECT d.city,d.country FROM destinations d JOIN trips t ON t.id=d.trip_id JOIN trip_members m ON m.trip_id=t.id JOIN users u ON u.id=m.user_id WHERE d.id=? AND u.access_subject=? AND d.deleted_at IS NULL AND t.deleted_at IS NULL AND m.role IN ('admin','editor')").bind(match[1],subject).all<{city:string;country:string}>();
  if(!results.length)return json({error:'Not found'},404);
  key=key?.trim();
@@ -31,7 +33,7 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
   current=next;
  }
  stage='response';
- if(!response.ok){
+ if(!response.ok&&!id){
  console.warn('Place search provider HTTP status',response.status);
  if(response.status===401||response.status===403)return json({error:'Location provider rejected the server API key. Check its permissions and restrictions.'},502);
  if(response.status===429)return json({error:'Location provider rate limit reached. Try again later.'},502);
@@ -39,9 +41,9 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  }
  stage='parse';
  if(id){
- const data=await response.json() as {features?:{properties?:Record<string,unknown>}[]};
- const p=data.features?.find(f=>f.properties?.feature_type==='details')?.properties??data.features?.[0]?.properties;
- if(!p){console.warn('Place details: no feature');return json({details:{}});}
+ const data=(response.ok?await response.json().catch(()=>({})): {}) as {features?:{properties?:Record<string,unknown>}[]};
+ const p=data.features?.find(f=>f.properties?.feature_type==='details')?.properties??data.features?.[0]?.properties??{};
+ console.info('Place details provider',{status:response.status,featureCount:data.features?.length??0});
  const str=(v:unknown,max:number)=>typeof v==='string'?v.trim().slice(0,max):'';
  const obj=(v:unknown):Record<string,unknown>=>v&&typeof v==='object'?v as Record<string,unknown>:{};
  const first=(...v:unknown[])=>v.map(x=>str(x,1200)).find(Boolean)??'';
@@ -51,8 +53,9 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  let imageUrl='',imageAttribution='';
  const api=async(host:string,params:Record<string,string>)=>{
  const u=new URL('https://'+host+'/w/api.php');u.search=new URLSearchParams({...params,format:'json',formatversion:'2'}).toString();
- const res=await fetcher(u.toString(),{signal:controller.signal,redirect:'error',headers:{Accept:'application/json','User-Agent':'SakiTravels/1.0 (private travel planner)'}});
- if(!res.ok)throw Error('Media lookup failed');return obj(await res.json());
+ try{const res=await fetcher(u.toString(),{signal:AbortSignal.timeout(6000),redirect:'error',headers:{Accept:'application/json','User-Agent':'SakiTravels/1.0 (private travel planner)'}});
+ console.info('Place enrichment provider',host,params.action,res.status);
+ return res.ok?obj(await res.json()):{};}catch{console.warn('Place enrichment request failed',host,params.action);return {};}
  };
  const article=first(wiki.wikipedia,raw.wikipedia,p.wikipedia);
  let title=/^en:(.+)$/.exec(article)?.[1]??'';
@@ -67,6 +70,14 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  if(!description){const value=first(obj(obj(entity.descriptions).en).value);if(value)description=value+'\n\nSource: Wikidata '+qid+' (CC0)';}
  const claims=obj(entity.claims).P18;
  if(!file&&Array.isArray(claims))file=first(obj(obj(obj(claims[0]).mainsnak).datavalue).value);
+ }
+ if(!title&&selectedName&&hasCoordinates&&(!description||!file)){
+ const d=await api('en.wikipedia.org',{action:'query',generator:'geosearch',ggscoord:lat+'|'+lon,ggsradius:'1000',ggslimit:'50',prop:'coordinates|pageprops'});
+ const pages=obj(d.query).pages;
+ const normalize=(v:unknown)=>first(v).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+ const candidates=Array.isArray(pages)?pages.map(obj).filter(page=>normalize(page.title)===normalize(selectedName)&&!('disambiguation' in obj(page.pageprops))):[];
+ if(candidates.length===1)title=first(candidates[0].title);
+ console.info('Place geographic Wikipedia match',{matched:!!title,candidates:candidates.length});
  }
  if(title&&(!description||!file)){
  const d=await api('en.wikipedia.org',{action:'query',prop:'extracts|pageimages',exintro:'1',explaintext:'1',exchars:'650',piprop:'name',pilicense:'free',titles:title,redirects:'1'});
