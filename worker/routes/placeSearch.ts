@@ -1,7 +1,7 @@
 import type {Database} from '../db/types';
 import {json} from '../http';
 import type {PlaceResult} from '../../shared/types/placeSearch';
-export async function placeSearch(request:Request,db:Database|undefined,subject:string,key:string|undefined,fetcher:typeof fetch=fetch):Promise<Response|null>{
+export async function placeSearch(request:Request,db:Database|undefined,subject:string,key:string|undefined,fetcher:typeof fetch=(input,init)=>globalThis.fetch(input,init)):Promise<Response|null>{
  const url=new URL(request.url),match=/^\/api\/destinations\/([a-zA-Z0-9_-]{1,128})\/place-search$/.exec(url.pathname);
  if(!match)return null;
  if(request.method!=='GET')return json({error:'Method not allowed'},405);
@@ -37,5 +37,7 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  places.push({name:(typeof p.name==='string'&&p.name.trim()?p.name:query).slice(0,150),address:p.formatted,latitude:p.lat,longitude:p.lon,attribution:typeof p.datasource?.attribution==='string'?p.datasource.attribution.slice(0,500):'OpenStreetMap contributors'});
  }
  return json({places});
- }catch(e){console.warn('Place search provider request failed',stage,e instanceof Error?e.name:'UnknownError');return json({error:controller.signal.aborted?'Location provider timed out after 15 seconds.':stage==='parse'?'Location provider returned invalid JSON.':'Location provider connection failed. Check Worker logs for the request stage.'},502);}finally{clearTimeout(timer);}
+ }catch(e){const message=e instanceof Error?e.message:'Unknown error';
+ const diagnostic=/illegal invocation/i.test(message)?'Illegal invocation':/redirect/i.test(message)?'Redirect rejected':/network|connection|dns|tls|ssl/i.test(message)?'Network connection error':/abort/i.test(message)?'Request aborted':'Unclassified exception';
+ console.warn('Place search provider request failed',stage,e instanceof Error?e.name:'UnknownError',diagnostic);return json({error:controller.signal.aborted?'Location provider timed out after 15 seconds.':stage==='parse'?'Location provider returned invalid JSON.':'Location provider connection failed. Check Worker logs for the request stage.'},502);}finally{clearTimeout(timer);}
 }
