@@ -49,7 +49,7 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  const first=(...v:unknown[])=>v.map(x=>str(x,1200)).find(Boolean)??'';
  const raw=obj(obj(p.datasource).raw),international=obj(p.description_international),wiki=obj(p.wiki_and_media);
  let description=first(international.en,p['description:en'],raw['description:en'],p.description,raw.description,p.description_international,raw['short_description:en'],raw.short_description);
- let descriptionAttribution=description?'Geoapify / OpenStreetMap contributors — https://www.openstreetmap.org/copyright':'';
+ if(description)description+='\n\nSource: Geoapify / OpenStreetMap contributors';
  let imageUrl='',imageAttribution='';
  const api=async(host:string,params:Record<string,string>)=>{
  const u=new URL('https://'+host+'/w/api.php');u.search=new URLSearchParams({...params,format:'json',formatversion:'2'}).toString();
@@ -80,16 +80,15 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  let title=/^en:(.+)$/.exec(article)?.[1]??'';
  try{const u=new URL(article);if(u.hostname==='en.wikipedia.org'&&u.pathname.startsWith('/wiki/'))title=decodeURIComponent(u.pathname.slice(6));}catch{}
  const qid=first(wiki.wikidata,raw.wikidata,p.wikidata);
- let file=first(wiki.image,raw.image,p.image),wikiFile='';
- const candidatesFromClaims:string[]=[];
+ let file=first(wiki.image,raw.image,p.image);
  try{
  if(/^Q[0-9]+$/.test(qid)&&(!title||!description||!file)){
  const d=await api('www.wikidata.org',{action:'wbgetentities',ids:qid,props:'sitelinks|descriptions|claims',languages:'en',sitefilter:'enwiki'});
  const entity=obj(obj(d.entities)[qid]);
  title=title||first(obj(obj(entity.sitelinks).enwiki).title);
- if(!description){const value=first(obj(obj(entity.descriptions).en).value);if(value)description=value;}
+ if(!description){const value=first(obj(obj(entity.descriptions).en).value);if(value)description=value+'\n\nSource: Wikidata '+qid+' (CC0)';}
  const claims=obj(entity.claims).P18;
- if(Array.isArray(claims))for(const claim of claims.slice(0,3)){const value=first(obj(obj(obj(claim).mainsnak).datavalue).value);if(value)candidatesFromClaims.push(value);}
+ if(!file&&Array.isArray(claims))file=first(obj(obj(obj(claims[0]).mainsnak).datavalue).value);
  }
  if(!title&&selectedName&&hasCoordinates&&(!description||!file)){
  const d=await api('en.wikipedia.org',{action:'query',generator:'geosearch',ggscoord:lat+'|'+lon,ggsradius:'1000',ggslimit:'50',prop:'coordinates|pageprops'});
@@ -99,43 +98,28 @@ export async function placeSearch(request:Request,db:Database|undefined,subject:
  if(candidates.length===1)title=first(candidates[0].title);
  console.info('Place geographic Wikipedia match',{matched:!!title,candidates:candidates.length});
  }
- if(title){
+ if(title&&(!description||!file)){
  const d=await api('en.wikipedia.org',{action:'query',prop:'extracts|pageimages',exintro:'1',explaintext:'1',exchars:'650',piprop:'name',pilicense:'free',titles:title,redirects:'1'});
  const pages=obj(d.query).pages,page=obj(Array.isArray(pages)?pages[0]:undefined);
- if(first(page.extract)){description=str(page.extract,650);descriptionAttribution='Wikipedia contributors — https://en.wikipedia.org/wiki/'+encodeURIComponent(first(page.title,title).replace(/ /g,'_'))+' (CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/; excerpt)';}
- wikiFile=first(page.pageimage);
+ if(!description&&first(page.extract))description=str(page.extract,650)+'\n\nSource: https://en.wikipedia.org/wiki/'+encodeURIComponent(first(page.title,title).replace(/ /g,'_'))+' (CC BY-SA)';
+ file=file||first(page.pageimage);
  }
- const commons=first(wiki.wikimedia_commons,raw.wikimedia_commons);
- const files=[file,...candidatesFromClaims,wikiFile,/^File:/i.test(commons)?commons:''];
- const normalized=new Set<string>();
- for(let candidate of files){
- if(!candidate)continue;
- try{const u=new URL(candidate);candidate=u.hostname==='commons.wikimedia.org'&&u.pathname.includes('/wiki/File:')?decodeURIComponent(u.pathname.split('/wiki/')[1]):u.hostname==='upload.wikimedia.org'?decodeURIComponent(u.pathname.split('/').pop()??''):'';}catch{}
- candidate=candidate.replace(/^File:/i,'').replace(/_/g,' ').trim();
- if(candidate)normalized.add('File:'+candidate);
- }
- if(normalized.size){
- const d=await api('commons.wikimedia.org',{action:'query',titles:[...normalized].slice(0,5).join('|'),redirects:'1',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'160'});
- const pages=obj(d.query).pages;
- for(const entry of Array.isArray(pages)?pages:[]){
- const page=obj(entry),infos=page.imageinfo,info=obj(Array.isArray(infos)?infos[0]:undefined),meta=obj(info.extmetadata);
+ if(!file){const commons=first(wiki.wikimedia_commons,raw.wikimedia_commons);if(/^File:/i.test(commons))file=commons;}
+ if(file){
+ try{const u=new URL(file);file=u.hostname==='commons.wikimedia.org'&&u.pathname.includes('/wiki/File:')?decodeURIComponent(u.pathname.split('/wiki/')[1]):u.hostname==='upload.wikimedia.org'?decodeURIComponent(u.pathname.split('/').pop()??''):'';}catch{}
+ if(file){const d=await api('commons.wikimedia.org',{action:'query',titles:'File:'+file.replace(/^File:/i,''),prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:'160'});
+ const pages=obj(d.query).pages,page=obj(Array.isArray(pages)?pages[0]:undefined),infos=page.imageinfo,info=obj(Array.isArray(infos)?infos[0]:undefined),meta=obj(info.extmetadata);
  const clean=(v:unknown)=>first(obj(v).value).replace(/<[^>]*>/g,'').slice(0,500);
- const license=clean(meta.LicenseShortName),artist=clean(meta.Artist)||clean(meta.Credit),url=first(info.thumburl,info.url),source=first(info.descriptionurl),licenseUrl=clean(meta.LicenseUrl);
- const publicDomain=/^(CC0|Public domain)$/i.test(license);
- const allowed=publicDomain||/^CC BY(?:-SA)? [0-9.]+$/i.test(license);
- console.info('Place image candidate',{hasImageInfo:!!infos,hasUrl:!!url,hasArtist:!!artist,license,allowed,missing:!!page.missing});
- if(url.startsWith('https://upload.wikimedia.org/')&&allowed&&(artist||publicDomain)&&source&&(publicDomain||licenseUrl)){
- imageUrl=url;imageAttribution=[artist,license,licenseUrl,source].filter(Boolean).join(' · ');break;
+ const license=clean(meta.LicenseShortName),artist=clean(meta.Artist),url=first(info.thumburl,info.url);
+ if(url.startsWith('https://upload.wikimedia.org/')&&license&&artist){imageUrl=url;imageAttribution=[artist,license,first(info.descriptionurl)].filter(Boolean).join(' · ');}
  }
  }
- }
-
  }catch{console.warn('Place media fallback unavailable');}
  console.info('Place details enrichment', {description:!!description,image:!!imageUrl,wikipedia:!!title,wikidata:!!qid});
  const tags=Array.isArray(p.categories)?p.categories.join(' ').toLowerCase():'';
  const category=/cafe|coffee/.test(tags)?'cafe':/restaurant|fast_food|food_court/.test(tags)?'restaurant':/entertainment|cinema|arcade|amusement/.test(tags)?'entertainment':/commercial|shopping/.test(tags)?'shopping':/tourism|attraction|museum|viewpoint/.test(tags)?'sightseeing':undefined;
  const website=str(p.website,2000);
- return json({details:{descriptionAttribution,imageUrl:imageUrl||undefined,imageAttribution:imageAttribution||undefined,description:description||undefined,category,neighborhood:str(p.neighbourhood??p.suburb??p.district??p.city,150)||undefined,websiteUrl:/^https?:\/\//i.test(website)?website:undefined,openingHours:str(p.opening_hours,1000)||undefined}});
+ return json({details:{imageUrl:imageUrl||undefined,imageAttribution:imageAttribution||undefined,description:description||undefined,category,neighborhood:str(p.neighbourhood??p.suburb??p.district??p.city,150)||undefined,websiteUrl:/^https?:\/\//i.test(website)?website:undefined,openingHours:str(p.opening_hours,1000)||undefined}});
  }
  const data=await response.json() as {results?:unknown[]};
  if(!Array.isArray(data?.results))return json({error:'Location provider returned an unexpected response.'},502);
