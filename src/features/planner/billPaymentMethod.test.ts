@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';
+import {filterBills} from './billFilters';
+describe('payment method filters',()=>{const rows=[{person:'Saki',paid:0,cleared:0,autopay:0},{person:'Saki',paid:1,cleared:0,autopay:0},{person:'Saki',paid:0,cleared:0,autopay:1},{person:'Mom',paid:0,cleared:0,autopay:0}];it('combines person, status and method',()=>expect(filterBills(rows,'person:Saki','unpaid','manual')).toEqual([rows[0]]));it('filters autopay independently',()=>expect(filterBills(rows,'all','all','auto')).toEqual([rows[2]]));it('preserves default behavior',()=>expect(filterBills(rows,'all','all')).toEqual(rows));});
