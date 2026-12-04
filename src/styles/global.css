@@ -542,3 +542,8 @@ button[data-action="delete"], .editor-form button[data-action="delete"], .editor
 .saved-place-inline-editor{border-top:1px solid var(--border);padding-top:12px;margin-top:12px;min-width:0;}
 .saved-place-inline-editor .editor-form{min-width:0;}
 .saved-places-grid{align-items:start;}
+
+/* Standalone planner pages: apply safe-area spacing once, not on the back link. */
+main.shell.planner-shell { padding: max(8px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.planner-shell > .journal-back-link { margin: 0 0 6px; }
+.planner-shell > .planner-intro { margin-block: 8px 12px; }
