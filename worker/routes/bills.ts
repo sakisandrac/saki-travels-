@@ -20,6 +20,7 @@ export async function billRoutes(request:Request,db:Database,owner:string):Promi
   for(const t of templates){
    const schedule=JSON.parse(t.schedule_json);
    for(const occurrence of scheduledOccurrences(schedule,month,t.installment_total)){
+   if(schedule.resumeMonth && month<schedule.resumeMonth)continue;
    const amount=occurrence.key.endsWith(':2')?schedule.secondAmountCents??t.amount_cents:t.amount_cents;
    await q("INSERT INTO bills(id,owner_subject,template_id,occurrence_key,due_date,name,amount_cents,person,autopay,notes,installment_number,installment_total) VALUES(?,?,?,?,?,?,CAST(NULLIF(?,'') AS INTEGER),?,?,?,CAST(NULLIF(?,'') AS REAL),CAST(NULLIF(?,'') AS INTEGER)) ON CONFLICT(owner_subject,template_id,occurrence_key) DO NOTHING",crypto.randomUUID(),owner,t.id,occurrence.key,occurrence.date,t.name,(t.variable_amount&&!schedule.useEstimate)||amount===null?'':String(amount),t.person,String(t.autopay),t.notes,occurrence.number===null?'':String(occurrence.number),t.installment_total===null?'':String(t.installment_total)).all();
    }
@@ -30,8 +31,16 @@ export async function billRoutes(request:Request,db:Database,owner:string):Promi
  if(templateId&&request.method==='PUT'){
   const t=await request.json() as Record<string,unknown>;
   if(typeof t.name!=='string'||!t.name.trim()||t.name.length>200||typeof t.person!=='string'||t.person.length>100||typeof t.notes!=='string'||t.notes.length>10000||![t.autopay,t.variable_amount,t.archived].every(v=>v===0||v===1)||!(t.amount_cents===null||typeof t.amount_cents==='number'&&Number.isSafeInteger(t.amount_cents)&&t.amount_cents>=0&&t.amount_cents<=100000000000))return json({error:'Invalid template'},400);
-  const r=await q("UPDATE bill_templates SET name=?,amount_cents=CAST(NULLIF(?,'') AS INTEGER),person=?,autopay=?,notes=?,variable_amount=?,archived=? WHERE owner_subject=? AND id=? RETURNING id",t.name.trim(),t.amount_cents===null?'':String(t.amount_cents),t.person,String(t.autopay),t.notes,String(t.variable_amount),String(t.archived),owner,templateId).all();
-  return r.results.length?json({ok:true}):json({error:'Not found'},404);
+  const current=(await q('SELECT schedule_json,archived FROM bill_templates WHERE owner_subject=? AND id=?',owner,templateId).all<{schedule_json:string;archived:number}>()).results[0];
+  if(!current)return json({error:'Not found'},404);
+  const schedule=JSON.parse(current.schedule_json);
+  if(t.day!==undefined){if(typeof t.day!=='number'||!Number.isInteger(t.day)||t.day<1||t.day>31||(schedule.secondDay!=null&&t.day>=schedule.secondDay))return json({error:'Invalid due day'},400);schedule.day=t.day;}
+  const month=t.effective_month;
+  if(month!==undefined&&(typeof month!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)))return json({error:'Invalid month'},400);
+  if(current.archived===1&&t.archived===0&&typeof month==='string')schedule.resumeMonth=month;
+  const update=q("UPDATE bill_templates SET name=?,amount_cents=CAST(NULLIF(?,'') AS INTEGER),person=?,autopay=?,notes=?,variable_amount=?,archived=?,schedule_json=? WHERE owner_subject=? AND id=? RETURNING id",t.name.trim(),t.amount_cents===null?'':String(t.amount_cents),t.person,String(t.autopay),t.notes,String(t.variable_amount),String(t.archived),JSON.stringify(schedule),owner,templateId);
+  if(t.archived===1&&t.remove_pending===true&&typeof month==='string'){if(!db.batch)return json({error:'Database batch unavailable'},503);await db.batch([update,q('DELETE FROM bills WHERE owner_subject=? AND template_id=? AND due_date>=? AND paid=0 AND cleared=0',owner,templateId,month+'-01')]);}else await update.all();
+  return json({ok:true});
  }
  const id=/^\/api\/finance\/bills\/([a-zA-Z0-9-]+)$/.exec(path)?.[1];
  if(id&&request.method==='DELETE'){

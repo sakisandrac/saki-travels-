@@ -603,3 +603,22 @@ main.shell.planner-shell .bills-table-wrap { max-width:100%; }
 @media (min-width:900px) and (orientation:landscape) {
  main.shell.planner-shell { max-width:1280px; }
 }
+
+/* Keep month navigation clear of the device's floating system controls. */
+main.shell.planner-shell .bills-month {
+ justify-content:center;
+ gap:12px;
+}
+main.shell.planner-shell .bills-month h2 {
+ flex:0 1 auto;
+ min-width:0;
+ text-align:center;
+}
+main.shell.planner-shell .bills-month button { flex-shrink:0; }
+
+/* Shared finance header: identical back control, title and action alignment. */
+main.shell.planner-shell .bills-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:8px; padding:0; margin:0 0 12px; min-height:36px; }
+main.shell.planner-shell .bills-heading h1 { flex:1 1 auto; font-size:1.2rem; margin:0; min-width:0; }
+main.shell.planner-shell .bills-heading :is(button,.finance-back) { display:grid; place-items:center; width:36px; min-width:36px; height:36px; min-height:36px; padding:6px; margin:0; border:1px solid var(--border); border-radius:12px; background:var(--sakura); color:var(--rose); text-decoration:none; flex-shrink:0; }
+main.shell.planner-shell .finance-header-actions { display:flex; flex-wrap:wrap; gap:6px; flex:0 0 100%; justify-content:flex-start; padding-left:44px; }
+main.shell.planner-shell.finance-dashboard .bills-heading { margin-bottom:0; }
