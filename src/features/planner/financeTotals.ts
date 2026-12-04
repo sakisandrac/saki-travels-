@@ -1,5 +1,5 @@
-export type DashboardBill={id:string;name:string;person:string;due_date:string;amount_cents:number|null;paid:number;cleared:number};
-export type DashboardIncome={id:string;name:string;person:string;due_date:string;expected_cents:number|null;actual_cents:number|null;received:number};
+export type DashboardBill={id:string;template_id?:string|null;name:string;person:string;due_date:string;amount_cents:number|null;paid:number;cleared:number};
+export type DashboardIncome={id:string;template_id?:string|null;name:string;person:string;due_date:string;expected_cents:number|null;actual_cents:number|null;received:number};
 export function financeTotals(bills:DashboardBill[],income:DashboardIncome[]){
  const sum=(values:(number|null)[])=>values.reduce<number>((s,v)=>s+(v??0),0);
  const billsTotal=sum(bills.map(b=>b.amount_cents)),sent=sum(bills.filter(b=>b.paid).map(b=>b.amount_cents)),cleared=sum(bills.filter(b=>b.cleared).map(b=>b.amount_cents));
