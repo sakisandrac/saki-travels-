@@ -576,3 +576,5 @@ main.shell.bills-shell{padding-inline:max(8px,env(safe-area-inset-left,0px)) max
 .bills-table .bill-wide-label{display:none}.bills-table .bill-narrow-label{display:block;margin:auto}
 .bills-table input[type=checkbox]{width:19px!important;height:19px!important;vertical-align:middle}
 }
+
+.installment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px}.installment-card{min-width:0;display:grid;gap:6px;padding:10px;border:1px solid #e7ccd9;border-radius:12px;background:#fffafb;color:#543c49}.installment-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.installment-line strong{overflow-wrap:anywhere}.installment-line strong:last-child{text-align:right;flex-shrink:0}.installment-card small{font-size:.75rem}.installment-card .bill-person-tag{justify-self:start}.installment-card progress{width:100%;height:8px;accent-color:#b47798;border:0;border-radius:8px;overflow:hidden}.installment-card progress::-webkit-progress-bar{background:#f1e7ec}.installment-card progress::-webkit-progress-value{background:#b47798}

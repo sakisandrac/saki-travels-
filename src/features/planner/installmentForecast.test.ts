@@ -1,0 +1,4 @@
+import {describe,it,expect} from 'vitest';
+import {installmentForecast} from './installmentForecast';
+const t={id:'test',name:'Example',person:'',amount_cents:10000,variable_amount:0,archived:0,installment_total:12,schedule_json:JSON.stringify({startMonth:'2026-12',startNumber:5,day:31})};
+describe('installment forecast',()=>{it('advances monthly',()=>expect(installmentForecast(t,'2027-01')).toMatchObject({progress:6,remaining:6,endDate:'2027-07-31',remainingAmount:60000}));it('counts half payments separately',()=>expect(installmentForecast({...t,schedule_json:JSON.stringify({startMonth:'2026-12',startNumber:9.5,day:2,secondDay:15,step:.5})},'2026-12')).toMatchObject({progress:10,remaining:4,endDate:'2027-02-15',monthly:20000}));it('stops at end',()=>expect(installmentForecast(t,'2028-01')).toMatchObject({progress:12,remaining:0}));});
