@@ -9,6 +9,9 @@ export async function billRoutes(request:Request,db:Database,owner:string):Promi
   if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return json({error:'Invalid month'},400);
   return json((await q('SELECT id,template_id,name,due_date,amount_cents,person,autopay,paid,cleared,notes,installment_number,installment_total FROM bills WHERE owner_subject=? AND substr(due_date,1,7)=? ORDER BY due_date,name',owner,month).all()).results);
  }
+ if(path==='/api/finance/bills/templates'&&request.method==='GET'){
+  return json((await q('SELECT id,name,amount_cents,variable_amount,person,autopay,notes,schedule_json,installment_total,archived FROM bill_templates WHERE owner_subject=? ORDER BY archived,name',owner).all()).results);
+ }
  if(request.headers.get('Origin')!==url.origin)return json({error:'Forbidden'},403);
  if(path==='/api/finance/bills/generate'&&request.method==='POST'){
   const {month}=await request.json() as {month?:string};
@@ -20,6 +23,13 @@ export async function billRoutes(request:Request,db:Database,owner:string):Promi
    await q("INSERT INTO bills(id,owner_subject,template_id,occurrence_key,due_date,name,amount_cents,person,autopay,notes,installment_number,installment_total) VALUES(?,?,?,?,?,?,CAST(NULLIF(?,'') AS INTEGER),?,?,?,CAST(NULLIF(?,'') AS REAL),CAST(NULLIF(?,'') AS INTEGER)) ON CONFLICT(owner_subject,template_id,occurrence_key) DO NOTHING",crypto.randomUUID(),owner,t.id,month,occurrence.date,t.name,t.variable_amount||t.amount_cents===null?'':String(t.amount_cents),t.person,String(t.autopay),t.notes,occurrence.number===null?'':String(occurrence.number),t.installment_total===null?'':String(t.installment_total)).all();
   }
   return json({ok:true});
+ }
+ const templateId=/^\/api\/finance\/bills\/templates\/([a-zA-Z0-9-]+)$/.exec(path)?.[1];
+ if(templateId&&request.method==='PUT'){
+  const t=await request.json() as Record<string,unknown>;
+  if(typeof t.name!=='string'||!t.name.trim()||t.name.length>200||typeof t.person!=='string'||t.person.length>100||typeof t.notes!=='string'||t.notes.length>10000||![t.autopay,t.variable_amount,t.archived].every(v=>v===0||v===1)||!(t.amount_cents===null||typeof t.amount_cents==='number'&&Number.isSafeInteger(t.amount_cents)&&t.amount_cents>=0&&t.amount_cents<=100000000000))return json({error:'Invalid template'},400);
+  const r=await q("UPDATE bill_templates SET name=?,amount_cents=CAST(NULLIF(?,'') AS INTEGER),person=?,autopay=?,notes=?,variable_amount=?,archived=? WHERE owner_subject=? AND id=? RETURNING id",t.name.trim(),t.amount_cents===null?'':String(t.amount_cents),t.person,String(t.autopay),t.notes,String(t.variable_amount),String(t.archived),owner,templateId).all();
+  return r.results.length?json({ok:true}):json({error:'Not found'},404);
  }
  const id=/^\/api\/finance\/bills\/([a-zA-Z0-9-]+)$/.exec(path)?.[1];
  if(id&&request.method==='DELETE'){
