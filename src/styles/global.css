@@ -657,3 +657,23 @@ main.shell.planner-shell .finance-page-actions{justify-content:flex-start;flex-w
 .packing-search-field .quiet-action{display:grid;place-items:center;min-width:32px;min-height:32px;padding:0;flex-shrink:0}
 .packing-search-toolbar .packing-template-menu{margin:0;flex-shrink:0}
 .packing-search-toolbar .packing-actions-trigger{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:12px}
+
+/* Bills: readable date gutter and responsive, themed editor. */
+.bills-shell .bills-table th:first-child,.bills-shell .bills-table td:first-child{text-align:center!important;font-variant-numeric:tabular-nums;padding-inline:4px!important}
+.bills-shell .bills-table th:nth-child(2),.bills-shell .bills-table .bill-name-cell{padding-left:10px!important}
+@media(max-width:700px){.bills-shell .bills-table th:first-child{width:43px}.bills-shell .bills-table td:first-child small{white-space:nowrap;font-size:9px!important}}
+.bills-shell .bill-editor{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px;margin:12px 0;min-width:0;scroll-margin-block:16px 100px}
+.bills-shell .bill-editor h2{margin:0;font-size:1.1rem}
+.bills-shell .bill-editor>label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:.85rem;font-weight:600}
+.bills-shell .bill-editor>label:has(input[type=checkbox]){flex-direction:row;align-items:center;gap:10px;min-height:32px;font-weight:400;font-size:.95rem}
+.bills-shell .bill-editor input:not([type=checkbox]),.bills-shell .bill-editor select,.bills-shell .bill-editor textarea{box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:inherit;font:inherit;font-size:16px;font-weight:400;appearance:none;-webkit-appearance:none}
+.bills-shell .bill-editor select{appearance:auto;-webkit-appearance:auto}
+.bills-shell .bill-editor input[type=date]{text-align:left}
+.bills-shell .bill-editor input[type=date]::-webkit-date-and-time-value{text-align:left}
+.bills-shell .bill-editor textarea{min-height:80px;resize:vertical}
+.bills-shell .bill-editor input[type=checkbox]{width:20px;height:20px;margin:0;flex-shrink:0;accent-color:var(--rose)}
+.bills-shell .bill-editor .editor-actions{display:flex;gap:8px;margin:0;flex-wrap:wrap}
+.bills-shell .bill-editor .editor-actions button{flex:1;min-height:44px}
+.bills-shell .bill-editor .editor-actions [data-action=save]{background:var(--rose);color:white}
+.bills-shell .bill-editor .editor-actions [data-action=cancel]{background:var(--surface);color:inherit;border:1px solid var(--border)}
+@media(min-width:560px){.bills-shell .bill-editor{grid-template-columns:repeat(2,minmax(0,1fr))}.bills-shell .bill-editor h2,.bills-shell .bill-editor>small,.bills-shell .bill-editor>label:has(textarea),.bills-shell .bill-editor .editor-actions{grid-column:1/-1}}
