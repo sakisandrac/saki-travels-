@@ -8,7 +8,7 @@ export function PlannerHome(){
   </section>
   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(135px,1fr))',gap:12}}>
    <Link to="/trips" className="card" style={{background:'#f7e2ec',color:'#79415d',padding:20,textDecoration:'none'}}><Plane size={28}/><h2>Travel</h2><p>Trips &amp; adventures</p></Link>
-   <section className="card" style={{background:'#e4eee0',color:'#46654b',padding:20}}><Wallet size={28}/><h2>Finances</h2><p><LockKeyhole size={14}/> Coming soon</p></section>
+   <Link to="/planner/finances" className="card" style={{background:'#e4eee0',color:'#46654b',padding:20,textDecoration:'none'}}><Wallet size={28}/><h2>Finances</h2><p><LockKeyhole size={14}/> Private</p></Link>
   </div>
  </main>;
 }

@@ -1,3 +1,4 @@
+import {billRoutes} from './routes/bills';
 import {bagRoutes} from './routes/bags';
 import {lifecycleRoutes} from './routes/lifecycle';
 import {memberRoutes} from './routes/members';
@@ -26,6 +27,12 @@ export function createHandler(verify: Authenticate = authenticate) {
       if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
       const owner = env.PLANNER_OWNER_EMAIL?.trim().toLowerCase();
       return owner && identity.email === owner ? json({ allowed: true }) : json({ error: 'Not found' }, 404);
+    }
+    if (path.startsWith('/api/finance/')) {
+      if (!env.PLANNER_OWNER_EMAIL?.trim() || identity.email !== env.PLANNER_OWNER_EMAIL.trim().toLowerCase()) return json({error:'Not found'},404);
+      if (!env.FINANCE_DB) return json({error:'Finance database unavailable'},503);
+      try { return await billRoutes(request,env.FINANCE_DB,identity.subject); }
+      catch { return json({error:'Finance database unavailable'},503); }
     }
     if (path === '/api/me') {
       if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);

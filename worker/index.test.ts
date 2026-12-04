@@ -24,6 +24,11 @@ describe('API authentication', () => {
     expect(response.headers.get('Cache-Control')).toBe('no-store');
     expect(await response.json()).toEqual({allowed:true});
   });
+  it('denies finance routes to nonowners before database access',async()=>{
+    const handler=createHandler(async()=>({subject:'id',email:'other@example.test'}));
+    expect((await handler(request('/api/finance/bills?month=2026-12'),{...env,PLANNER_OWNER_EMAIL:'owner@example.test'})).status).toBe(404);
+    expect((await handler(request('/api/finance/bills?month=2026-12'),env)).status).toBe(404);
+  });
   it('rejects unknown authenticated API routes', async () => expect((await createHandler(async()=>({subject:'id',email:'family@example.test'}))(request('/api/unknown'),env)).status).toBe(404));
   it('serves only demo static assets without API authentication', async () => expect(await (await createHandler()(request('/'),env)).text()).toBe('demo'));
 });
