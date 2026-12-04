@@ -549,3 +549,30 @@ main.shell.planner-shell { padding: max(8px, env(safe-area-inset-top, 0px)) max(
 .planner-shell > .planner-intro { margin-block: 8px 12px; }
 
 .bill-filters{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin:12px 0 6px}.bill-filters label{display:grid;gap:3px;font-size:.75rem;flex:1;min-width:120px}.bill-filters select{width:100%;min-height:36px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;padding:5px}.bill-person-tag{display:inline-block;border-radius:6px;padding:2px 6px;font-size:.8em;font-weight:600}
+
+/* Finance-only responsive density. */
+main.shell.bills-shell{padding-inline:max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-right,0px));}
+.bills-heading,.bills-month{display:flex;align-items:center;gap:6px;margin:0 0 6px}
+.bills-heading h1{flex:1;font-size:1.2rem;margin:0;min-width:0}
+.bills-heading .journal-back-link{margin:0;padding:6px;display:inline-flex}
+.bills-shell .bills-heading button,.bills-shell .bills-month button{width:36px;min-width:36px;height:36px;min-height:36px;padding:6px;display:grid;place-items:center}
+.bills-month{justify-content:space-between}.bills-month h2{font-size:1rem;margin:0}
+.bills-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#f4e2eb;border-radius:10px;padding:8px;color:#543c49}
+.bills-summary-item{min-width:0;padding:0 3px}.bills-summary-item small{font-size:.7rem}.bills-summary-item strong{font-size:clamp(.75rem,3vw,1rem);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.bills-shell .bill-filters{margin:6px 0;gap:6px}.bills-shell .bill-filters label{min-width:100px}.bills-shell .bill-filters select{min-height:30px;padding:3px 5px}
+.bills-count{display:block;margin:4px 0 6px;font-size:.75rem}
+.bills-table-wrap{overflow-x:auto;border:1px solid #e7ccd9;border-radius:8px}
+.bills-table{border-collapse:collapse;width:100%;min-width:650px;font-size:13px}
+.bills-table .bill-name-cell{padding:6px;min-width:115px}
+.bills-table .bill-name-button{display:inline;padding:0;min-height:0;min-width:0;width:auto;border:0;background:transparent;color:inherit;font:inherit;text-align:left;overflow-wrap:anywhere}
+.bills-table .bill-inline-person,.bills-table .bill-narrow-label{display:none}
+@media(max-width:700px){
+.bills-table{min-width:0;table-layout:fixed;font-size:12px}
+.bills-table th:nth-child(4),.bills-table td:nth-child(4),.bills-table th:nth-child(8),.bills-table td:nth-child(8){display:none}
+.bills-table th:nth-child(1){width:28px}.bills-table th:nth-child(3){width:82px}.bills-table th:nth-child(5),.bills-table th:nth-child(6),.bills-table th:nth-child(7){width:30px}
+.bills-table th,.bills-table td{box-sizing:border-box;padding:5px 3px!important}
+.bills-table .bill-name-cell{min-width:0;overflow-wrap:anywhere}
+.bills-table .bill-inline-person{display:table;margin-top:2px}
+.bills-table .bill-wide-label{display:none}.bills-table .bill-narrow-label{display:block;margin:auto}
+.bills-table input[type=checkbox]{width:19px!important;height:19px!important;vertical-align:middle}
+}
