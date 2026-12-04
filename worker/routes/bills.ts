@@ -27,6 +27,16 @@ export async function billRoutes(request:Request,db:Database,owner:string):Promi
   }
   return json({ok:true});
  }
+ const personId=/^\/api\/finance\/bills\/templates\/([a-zA-Z0-9-]+)\/person$/.exec(path)?.[1];
+ if(personId&&request.method==='PUT'){
+  const t=await request.json() as Record<string,unknown>;
+  if(typeof t.person!=='string'||t.person.length>100||typeof t.apply_existing!=='boolean')return json({error:'Invalid person'},400);
+  const found=(await q('SELECT id FROM bill_templates WHERE owner_subject=? AND id=?',owner,personId).all()).results[0];
+  if(!found)return json({error:'Not found'},404);
+  const update=q('UPDATE bill_templates SET person=? WHERE owner_subject=? AND id=?',t.person.trim(),owner,personId);
+  if(t.apply_existing){if(!db.batch)return json({error:'Database batch unavailable'},503);await db.batch([update,q('UPDATE bills SET person=? WHERE owner_subject=? AND template_id=?',t.person.trim(),owner,personId)]);}else await update.all();
+  return json({ok:true});
+ }
  const templateId=/^\/api\/finance\/bills\/templates\/([a-zA-Z0-9-]+)$/.exec(path)?.[1];
  if(templateId&&request.method==='PUT'){
   const t=await request.json() as Record<string,unknown>;
