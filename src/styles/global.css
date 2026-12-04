@@ -647,3 +647,13 @@ main.shell.planner-shell .finance-bottom-nav{position:fixed;inset:auto 0 0;displ
 .finance-bottom-nav button[aria-current=page]{color:var(--rose);font-weight:700;background:transparent;}
 .finance-bottom-nav button:focus-visible{outline-offset:-3px;}
 main.shell.planner-shell .finance-page-actions{justify-content:flex-start;flex-wrap:wrap;gap:10px;}
+
+/* Packing search and actions: scoped, responsive controls. */
+.packing-search-toolbar{display:flex;align-items:center;gap:8px;margin:12px 0;min-width:0}
+.packing-search-field{display:flex;align-items:center;gap:8px;flex:1;min-width:0;min-height:44px;padding:0 12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--rose);box-sizing:border-box}
+.packing-search-field:focus-within{outline:2px solid var(--rose);outline-offset:1px}
+.packing-search-field>svg{flex-shrink:0}
+.packing-search-field input{appearance:none;-webkit-appearance:none;flex:1;width:0;min-width:0;min-height:42px;padding:0;border:0;background:transparent;box-shadow:none;border-radius:0;font:inherit;font-size:16px;outline:none}
+.packing-search-field .quiet-action{display:grid;place-items:center;min-width:32px;min-height:32px;padding:0;flex-shrink:0}
+.packing-search-toolbar .packing-template-menu{margin:0;flex-shrink:0}
+.packing-search-toolbar .packing-actions-trigger{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:12px}
