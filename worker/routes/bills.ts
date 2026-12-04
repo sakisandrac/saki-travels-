@@ -1,13 +1,14 @@
 import type {Database} from '../db/types';
 import {scheduledOccurrences} from './monthlyOccurrence';
 import {json} from '../http';
+const validBalance=(v:unknown)=>v===null||typeof v==='number'&&Number.isSafeInteger(v)&&v>=0&&v<=100000000000;
 export async function billRoutes(request:Request,db:Database,owner:string):Promise<Response>{
  const url=new URL(request.url),path=url.pathname;
  const q=(sql:string,...values:string[])=>db.prepare(sql).bind(...values);
  if(path==='/api/finance/bills'&&request.method==='GET'){
   const month=url.searchParams.get('month')??'';
   if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return json({error:'Invalid month'},400);
-  return json((await q('SELECT id,template_id,name,due_date,amount_cents,person,autopay,paid,cleared,notes,installment_number,installment_total FROM bills WHERE owner_subject=? AND substr(due_date,1,7)=? ORDER BY due_date,name',owner,month).all()).results);
+  return json((await q("SELECT id,template_id,name,due_date,amount_cents,person,autopay,paid,cleared,notes,installment_number,installment_total,(SELECT json_extract(schedule_json,'$.category') FROM bill_templates t WHERE t.id=bills.template_id AND t.owner_subject=bills.owner_subject) AS category,(SELECT json_extract(schedule_json,'$.balanceCents') FROM bill_templates t WHERE t.id=bills.template_id AND t.owner_subject=bills.owner_subject) AS balance_cents FROM bills WHERE owner_subject=? AND substr(due_date,1,7)=? ORDER BY due_date,name",owner,month).all()).results);
  }
  if(path==='/api/finance/bills/templates'&&request.method==='GET'){
   return json((await q('SELECT id,name,amount_cents,variable_amount,person,autopay,notes,schedule_json,installment_total,archived FROM bill_templates WHERE owner_subject=? ORDER BY archived,name',owner).all()).results);
@@ -44,6 +45,8 @@ export async function billRoutes(request:Request,db:Database,owner:string):Promi
   const current=(await q('SELECT schedule_json,archived FROM bill_templates WHERE owner_subject=? AND id=?',owner,templateId).all<{schedule_json:string;archived:number}>()).results[0];
   if(!current)return json({error:'Not found'},404);
   const schedule=JSON.parse(current.schedule_json);
+  if(t.category!==undefined){if(t.category!==null&&t.category!=='expense'&&t.category!=='debt')return json({error:'Invalid category'},400);schedule.category=t.category;}
+  if(t.balance_cents!==undefined){if(!validBalance(t.balance_cents))return json({error:'Invalid balance'},400);schedule.balanceCents=t.balance_cents;}
   if(t.day!==undefined){if(typeof t.day!=='number'||!Number.isInteger(t.day)||t.day<1||t.day>31||(schedule.secondDay!=null&&t.day>=schedule.secondDay))return json({error:'Invalid due day'},400);schedule.day=t.day;}
   const month=t.effective_month;
   if(month!==undefined&&(typeof month!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)))return json({error:'Invalid month'},400);
@@ -66,6 +69,7 @@ export async function billRoutes(request:Request,db:Database,owner:string):Promi
  const newId=crypto.randomUUID();
  if(b.recurring===true){
   const total=b.installment_total??null,start=b.installment_number??null;
+  if(b.category!=null&&b.category!=='expense'&&b.category!=='debt'||b.balance_cents!==undefined&&!validBalance(b.balance_cents))return json({error:'Invalid debt details'},400);
   const annual=b.annual===true,secondAmount=b.second_amount_cents??null;
   if(annual&&(b.second_day!=null||total!==null)||!(secondAmount===null||typeof secondAmount==='number'&&Number.isSafeInteger(secondAmount)&&secondAmount>=0&&secondAmount<=100000000000)||secondAmount!==null&&b.second_day==null)return json({error:'Invalid schedule'},400);
   const day=Number(String(b.due_date).slice(-2)),second=b.second_day??null,step=b.installment_step??1;
@@ -74,7 +78,7 @@ export async function billRoutes(request:Request,db:Database,owner:string):Promi
   if(!db.batch)return json({error:'Database batch unavailable'},503);
   const template=crypto.randomUUID(),date=String(b.due_date),month=date.slice(0,7);
   await db.batch([
-   q("INSERT INTO bill_templates(id,owner_subject,name,amount_cents,variable_amount,person,autopay,notes,schedule_json,installment_total) VALUES(?,?,?,CAST(NULLIF(?,'') AS INTEGER),?,?,?,?,?,CAST(NULLIF(?,'') AS INTEGER))",template,owner,values[0],values[2],b.variable_amount?'1':'0',values[3],values[4],values[7],JSON.stringify({startMonth:month,day,startNumber:start,secondDay:second,step,annual,secondAmountCents:secondAmount,useEstimate:b.use_estimate===true}),total===null?'':String(total)),
+   q("INSERT INTO bill_templates(id,owner_subject,name,amount_cents,variable_amount,person,autopay,notes,schedule_json,installment_total) VALUES(?,?,?,CAST(NULLIF(?,'') AS INTEGER),?,?,?,?,?,CAST(NULLIF(?,'') AS INTEGER))",template,owner,values[0],values[2],b.variable_amount?'1':'0',values[3],values[4],values[7],JSON.stringify({startMonth:month,day,startNumber:start,secondDay:second,step,annual,secondAmountCents:secondAmount,useEstimate:b.use_estimate===true,category:b.category??null,balanceCents:b.balance_cents??null}),total===null?'':String(total)),
    q("INSERT INTO bills(name,due_date,amount_cents,person,autopay,paid,cleared,notes,owner_subject,id,template_id,occurrence_key,installment_number,installment_total) VALUES(?,?,CAST(NULLIF(?,'') AS INTEGER),?,?,?,?,?,?,?,?,?,CAST(NULLIF(?,'') AS REAL),CAST(NULLIF(?,'') AS INTEGER))",...values,owner,newId,template,second===null?month:month+':1',start===null?'':String(start),total===null?'':String(total))
   ]);
   return json({id:newId},201);

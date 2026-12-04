@@ -11,3 +11,11 @@ export function personColor(person:string){
  const hue=hash%360;
  return {background:`hsl(${hue}, 48%, 89%)`,color:`hsl(${hue}, 45%, 30%)`};
 }
+
+export type BillKind='expense'|'debt'|'installment'|'once';
+export function billKind(b:{name:string;template_id?:string|null;installment_total?:number|null;category?:string|null}):BillKind {
+ if(b.installment_total!=null)return 'installment';
+ if(!b.template_id)return 'once';
+ if(b.category==='expense'||b.category==='debt')return b.category;
+ return /\b(credit|card|loc|heloc|loan|capital one|citi|chase|barclay|bcca|nordstrom|macys|paypal|boa|wf cred)\b/i.test(b.name)?'debt':'expense';
+}

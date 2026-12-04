@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';
+import {billKind} from './billFilters';
+describe('bill type',()=>{it('separates recurring, one-time, credit and installments',()=>{expect(billKind({name:'Water',template_id:'a'})).toBe('expense');expect(billKind({name:'Credit card',template_id:'a'})).toBe('debt');expect(billKind({name:'Credit card'})).toBe('once');expect(billKind({name:'Loan',template_id:'a',installment_total:60})).toBe('installment');expect(billKind({name:'Credit card',template_id:'a',category:'expense'})).toBe('expense');});});
