@@ -1,4 +1,5 @@
 import type {Database} from '../db/types';
+import {monthlyOccurrence} from './monthlyOccurrence';
 import {json} from '../http';
 export async function billRoutes(request:Request,db:Database,owner:string):Promise<Response>{
  const url=new URL(request.url),path=url.pathname;
@@ -6,12 +7,23 @@ export async function billRoutes(request:Request,db:Database,owner:string):Promi
  if(path==='/api/finance/bills'&&request.method==='GET'){
   const month=url.searchParams.get('month')??'';
   if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return json({error:'Invalid month'},400);
-  return json((await q('SELECT id,name,due_date,amount_cents,person,autopay,paid,cleared,notes,installment_number,installment_total FROM bills WHERE owner_subject=? AND substr(due_date,1,7)=? ORDER BY due_date,name',owner,month).all()).results);
+  return json((await q('SELECT id,template_id,name,due_date,amount_cents,person,autopay,paid,cleared,notes,installment_number,installment_total FROM bills WHERE owner_subject=? AND substr(due_date,1,7)=? ORDER BY due_date,name',owner,month).all()).results);
  }
  if(request.headers.get('Origin')!==url.origin)return json({error:'Forbidden'},403);
+ if(path==='/api/finance/bills/generate'&&request.method==='POST'){
+  const {month}=await request.json() as {month?:string};
+  if(typeof month!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return json({error:'Invalid month'},400);
+  const templates=(await q("SELECT id,name,amount_cents,variable_amount,person,autopay,notes,schedule_json,installment_total FROM bill_templates WHERE owner_subject=? AND archived=0 AND recurrence='monthly'",owner).all<{id:string;name:string;amount_cents:number|null;variable_amount:number;person:string;autopay:number;notes:string;schedule_json:string;installment_total:number|null}>()).results;
+  for(const t of templates){
+   const occurrence=monthlyOccurrence(JSON.parse(t.schedule_json),month,t.installment_total);
+   if(!occurrence)continue;
+   await q("INSERT INTO bills(id,owner_subject,template_id,occurrence_key,due_date,name,amount_cents,person,autopay,notes,installment_number,installment_total) VALUES(?,?,?,?,?,?,CAST(NULLIF(?,'') AS INTEGER),?,?,?,CAST(NULLIF(?,'') AS REAL),CAST(NULLIF(?,'') AS INTEGER)) ON CONFLICT(owner_subject,template_id,occurrence_key) DO NOTHING",crypto.randomUUID(),owner,t.id,month,occurrence.date,t.name,t.variable_amount||t.amount_cents===null?'':String(t.amount_cents),t.person,String(t.autopay),t.notes,occurrence.number===null?'':String(occurrence.number),t.installment_total===null?'':String(t.installment_total)).all();
+  }
+  return json({ok:true});
+ }
  const id=/^\/api\/finance\/bills\/([a-zA-Z0-9-]+)$/.exec(path)?.[1];
  if(id&&request.method==='DELETE'){
-  await q('DELETE FROM bills WHERE owner_subject=? AND id=? AND template_id IS NULL',owner,id).all();return json({ok:true});
+  const r=await q('DELETE FROM bills WHERE owner_subject=? AND id=? AND template_id IS NULL RETURNING id',owner,id).all();return r.results.length?json({ok:true}):json({error:'Recurring entries cannot be deleted yet'},409);
  }
  if(!(path==='/api/finance/bills'&&request.method==='POST')&&!(id&&request.method==='PUT'))return json({error:'Not found'},404);
  if(!request.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'Expected JSON'},415);
@@ -21,6 +33,17 @@ export async function billRoutes(request:Request,db:Database,owner:string):Promi
  const values=[b.name.trim(),String(b.due_date),b.amount_cents===null?'':String(b.amount_cents),b.person,String(b.autopay),String(b.paid),String(b.cleared),b.notes];
  if(id){const r=await q("UPDATE bills SET name=?,due_date=?,amount_cents=CAST(NULLIF(?,'') AS INTEGER),person=?,autopay=?,paid=?,cleared=?,notes=? WHERE owner_subject=? AND id=? RETURNING id",...values,owner,id).all();return r.results.length?json({id}):json({error:'Not found'},404);}
  const newId=crypto.randomUUID();
+ if(b.recurring===true){
+  const total=b.installment_total??null,start=b.installment_number??null;
+  if(typeof b.variable_amount!=='boolean'||!(total===null&&start===null||typeof total==='number'&&Number.isInteger(total)&&total>0&&total<=1200&&typeof start==='number'&&Number.isInteger(start)&&start>=1&&start<=total))return json({error:'Invalid installment schedule'},400);
+  if(!db.batch)return json({error:'Database batch unavailable'},503);
+  const template=crypto.randomUUID(),date=String(b.due_date),month=date.slice(0,7);
+  await db.batch([
+   q("INSERT INTO bill_templates(id,owner_subject,name,amount_cents,variable_amount,person,autopay,notes,schedule_json,installment_total) VALUES(?,?,?,CAST(NULLIF(?,'') AS INTEGER),?,?,?,?,?,CAST(NULLIF(?,'') AS INTEGER))",template,owner,values[0],values[2],b.variable_amount?'1':'0',values[3],values[4],values[7],JSON.stringify({startMonth:month,day:Number(date.slice(-2)),startNumber:start}),total===null?'':String(total)),
+   q("INSERT INTO bills(name,due_date,amount_cents,person,autopay,paid,cleared,notes,owner_subject,id,template_id,occurrence_key,installment_number,installment_total) VALUES(?,?,CAST(NULLIF(?,'') AS INTEGER),?,?,?,?,?,?,?,?,?,CAST(NULLIF(?,'') AS REAL),CAST(NULLIF(?,'') AS INTEGER))",...values,owner,newId,template,month,start===null?'':String(start),total===null?'':String(total))
+  ]);
+  return json({id:newId},201);
+ }
  await q("INSERT INTO bills(name,due_date,amount_cents,person,autopay,paid,cleared,notes,owner_subject,id) VALUES(?,?,CAST(NULLIF(?,'') AS INTEGER),?,?,?,?,?,?,?)",...values,owner,newId).all();
  return json({id:newId},201);
 }
