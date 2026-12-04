@@ -18,8 +18,10 @@ export async function billRoutes(request:Request,db:Database,owner:string):Promi
   if(typeof month!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return json({error:'Invalid month'},400);
   const templates=(await q("SELECT id,name,amount_cents,variable_amount,person,autopay,notes,schedule_json,installment_total FROM bill_templates WHERE owner_subject=? AND archived=0 AND recurrence='monthly'",owner).all<{id:string;name:string;amount_cents:number|null;variable_amount:number;person:string;autopay:number;notes:string;schedule_json:string;installment_total:number|null}>()).results;
   for(const t of templates){
-   for(const occurrence of scheduledOccurrences(JSON.parse(t.schedule_json),month,t.installment_total)){
-   await q("INSERT INTO bills(id,owner_subject,template_id,occurrence_key,due_date,name,amount_cents,person,autopay,notes,installment_number,installment_total) VALUES(?,?,?,?,?,?,CAST(NULLIF(?,'') AS INTEGER),?,?,?,CAST(NULLIF(?,'') AS REAL),CAST(NULLIF(?,'') AS INTEGER)) ON CONFLICT(owner_subject,template_id,occurrence_key) DO NOTHING",crypto.randomUUID(),owner,t.id,occurrence.key,occurrence.date,t.name,t.variable_amount||t.amount_cents===null?'':String(t.amount_cents),t.person,String(t.autopay),t.notes,occurrence.number===null?'':String(occurrence.number),t.installment_total===null?'':String(t.installment_total)).all();
+   const schedule=JSON.parse(t.schedule_json);
+   for(const occurrence of scheduledOccurrences(schedule,month,t.installment_total)){
+   const amount=occurrence.key.endsWith(':2')?schedule.secondAmountCents??t.amount_cents:t.amount_cents;
+   await q("INSERT INTO bills(id,owner_subject,template_id,occurrence_key,due_date,name,amount_cents,person,autopay,notes,installment_number,installment_total) VALUES(?,?,?,?,?,?,CAST(NULLIF(?,'') AS INTEGER),?,?,?,CAST(NULLIF(?,'') AS REAL),CAST(NULLIF(?,'') AS INTEGER)) ON CONFLICT(owner_subject,template_id,occurrence_key) DO NOTHING",crypto.randomUUID(),owner,t.id,occurrence.key,occurrence.date,t.name,(t.variable_amount&&!schedule.useEstimate)||amount===null?'':String(amount),t.person,String(t.autopay),t.notes,occurrence.number===null?'':String(occurrence.number),t.installment_total===null?'':String(t.installment_total)).all();
    }
   }
   return json({ok:true});
@@ -45,13 +47,15 @@ export async function billRoutes(request:Request,db:Database,owner:string):Promi
  const newId=crypto.randomUUID();
  if(b.recurring===true){
   const total=b.installment_total??null,start=b.installment_number??null;
+  const annual=b.annual===true,secondAmount=b.second_amount_cents??null;
+  if(annual&&(b.second_day!=null||total!==null)||!(secondAmount===null||typeof secondAmount==='number'&&Number.isSafeInteger(secondAmount)&&secondAmount>=0&&secondAmount<=100000000000)||secondAmount!==null&&b.second_day==null)return json({error:'Invalid schedule'},400);
   const day=Number(String(b.due_date).slice(-2)),second=b.second_day??null,step=b.installment_step??1;
   if(!(second===null||typeof second==='number'&&Number.isInteger(second)&&second>day&&second<=31)||!(step===1||step===0.5)||second===null&&step!==1)return json({error:'Invalid payment schedule'},400);
   if(typeof b.variable_amount!=='boolean'||!(total===null&&start===null||typeof total==='number'&&Number.isInteger(total)&&total>0&&total<=1200&&typeof start==='number'&&Number.isInteger(start*2)&&start>=0.5&&start<=total))return json({error:'Invalid installment schedule'},400);
   if(!db.batch)return json({error:'Database batch unavailable'},503);
   const template=crypto.randomUUID(),date=String(b.due_date),month=date.slice(0,7);
   await db.batch([
-   q("INSERT INTO bill_templates(id,owner_subject,name,amount_cents,variable_amount,person,autopay,notes,schedule_json,installment_total) VALUES(?,?,?,CAST(NULLIF(?,'') AS INTEGER),?,?,?,?,?,CAST(NULLIF(?,'') AS INTEGER))",template,owner,values[0],values[2],b.variable_amount?'1':'0',values[3],values[4],values[7],JSON.stringify({startMonth:month,day,startNumber:start,secondDay:second,step}),total===null?'':String(total)),
+   q("INSERT INTO bill_templates(id,owner_subject,name,amount_cents,variable_amount,person,autopay,notes,schedule_json,installment_total) VALUES(?,?,?,CAST(NULLIF(?,'') AS INTEGER),?,?,?,?,?,CAST(NULLIF(?,'') AS INTEGER))",template,owner,values[0],values[2],b.variable_amount?'1':'0',values[3],values[4],values[7],JSON.stringify({startMonth:month,day,startNumber:start,secondDay:second,step,annual,secondAmountCents:secondAmount,useEstimate:b.use_estimate===true}),total===null?'':String(total)),
    q("INSERT INTO bills(name,due_date,amount_cents,person,autopay,paid,cleared,notes,owner_subject,id,template_id,occurrence_key,installment_number,installment_total) VALUES(?,?,CAST(NULLIF(?,'') AS INTEGER),?,?,?,?,?,?,?,?,?,CAST(NULLIF(?,'') AS REAL),CAST(NULLIF(?,'') AS INTEGER))",...values,owner,newId,template,second===null?month:month+':1',start===null?'':String(start),total===null?'':String(total))
   ]);
   return json({id:newId},201);
