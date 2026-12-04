@@ -622,3 +622,5 @@ main.shell.planner-shell .bills-heading h1 { flex:1 1 auto; font-size:1.2rem; ma
 main.shell.planner-shell .bills-heading :is(button,.finance-back) { display:grid; place-items:center; width:36px; min-width:36px; height:36px; min-height:36px; padding:6px; margin:0; border:1px solid var(--border); border-radius:12px; background:var(--sakura); color:var(--rose); text-decoration:none; flex-shrink:0; }
 main.shell.planner-shell .finance-header-actions { display:flex; flex-wrap:wrap; gap:6px; flex:0 0 100%; justify-content:flex-start; padding-left:44px; }
 main.shell.planner-shell.finance-dashboard .bills-heading { margin-bottom:0; }
+
+.bill-method-filter{flex:0 0 100%;min-width:0;display:grid;gap:4px}.bill-method-filter>div{display:flex;gap:6px}.bill-method-filter button{flex:1;min-width:0;padding:5px 8px;min-height:32px;font-size:.8rem}.bill-method-filter button[aria-pressed=true]{background:#983c64;color:white;border-color:#983c64}.bill-manual-label{display:block;color:#88512e;font-weight:600;font-size:.72rem;margin-top:2px}
