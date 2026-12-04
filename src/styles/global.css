@@ -677,3 +677,9 @@ main.shell.planner-shell .finance-page-actions{justify-content:flex-start;flex-w
 .bills-shell .bill-editor .editor-actions [data-action=save]{background:var(--rose);color:white}
 .bills-shell .bill-editor .editor-actions [data-action=cancel]{background:var(--surface);color:inherit;border:1px solid var(--border)}
 @media(min-width:560px){.bills-shell .bill-editor{grid-template-columns:repeat(2,minmax(0,1fr))}.bills-shell .bill-editor h2,.bills-shell .bill-editor>small,.bills-shell .bill-editor>label:has(textarea),.bills-shell .bill-editor .editor-actions{grid-column:1/-1}}
+
+/* Compact add-bill control, aligned with the section heading. */
+.bills-shell .finance-page-actions{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-block:6px 8px;min-height:0}
+.bills-shell .finance-page-actions h2{margin:0}
+.bills-shell .finance-page-actions button[aria-label="Add bill"]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;flex:0 0 36px;border-radius:10px}
+.bills-shell .finance-page-actions button[aria-label="Add bill"] svg{width:18px;height:18px}
