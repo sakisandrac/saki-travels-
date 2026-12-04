@@ -17,5 +17,6 @@ export function billKind(b:{name:string;template_id?:string|null;installment_tot
  if(b.installment_total!=null)return 'installment';
  if(!b.template_id)return 'once';
  if(b.category==='expense'||b.category==='debt')return b.category;
- return /\b(credit|card|loc|heloc|loan|capital one|citi|chase|barclay|bcca|nordstrom|macys|paypal|boa|wf cred)\b/i.test(b.name)?'debt':'expense';
+ if(/\b(heloc|loc|loan)\b/i.test(b.name))return 'expense';
+ return /\b(credit|card|capital one|citi|chase|barclay|bcca|nordstrom|macys|paypal|boa|wf cred)\b/i.test(b.name)?'debt':'expense';
 }
