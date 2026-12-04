@@ -8,7 +8,7 @@ export async function billRoutes(request:Request,db:Database,owner:string):Promi
  if(path==='/api/finance/bills'&&request.method==='GET'){
   const month=url.searchParams.get('month')??'';
   if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return json({error:'Invalid month'},400);
-  return json((await q('SELECT id,template_id,name,due_date,amount_cents,person,autopay,paid,cleared,notes,installment_number,installment_total,(SELECT json_extract(schedule_json,'$.category') FROM bill_templates t WHERE t.id=bills.template_id AND t.owner_subject=bills.owner_subject) AS category,(SELECT json_extract(schedule_json,'$.balanceCents') FROM bill_templates t WHERE t.id=bills.template_id AND t.owner_subject=bills.owner_subject) AS balance_cents FROM bills WHERE owner_subject=? AND substr(due_date,1,7)=? ORDER BY due_date,name',owner,month).all()).results);
+  return json((await q("SELECT id,template_id,name,due_date,amount_cents,person,autopay,paid,cleared,notes,installment_number,installment_total,(SELECT json_extract(schedule_json,'$.category') FROM bill_templates t WHERE t.id=bills.template_id AND t.owner_subject=bills.owner_subject) AS category,(SELECT json_extract(schedule_json,'$.balanceCents') FROM bill_templates t WHERE t.id=bills.template_id AND t.owner_subject=bills.owner_subject) AS balance_cents FROM bills WHERE owner_subject=? AND substr(due_date,1,7)=? ORDER BY due_date,name",owner,month).all()).results);
  }
  if(path==='/api/finance/bills/templates'&&request.method==='GET'){
   return json((await q('SELECT id,name,amount_cents,variable_amount,person,autopay,notes,schedule_json,installment_total,archived FROM bill_templates WHERE owner_subject=? ORDER BY archived,name',owner).all()).results);
