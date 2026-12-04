@@ -15,6 +15,15 @@ describe('API authentication', () => {
     expect(response.headers.get('Cache-Control')).toBe('no-store');
     expect(await response.json()).toEqual({subject:'id',email:'family@example.test'});
   });
+  it('allows planner only for the configured verified owner', async () => {
+    const handler=createHandler(async()=>({subject:'id',email:'owner@example.test'}));
+    expect((await handler(request('/api/planner/access'),env)).status).toBe(404);
+    expect((await handler(request('/api/planner/access'),{...env,PLANNER_OWNER_EMAIL:'other@example.test'})).status).toBe(404);
+    const response=await handler(request('/api/planner/access'),{...env,PLANNER_OWNER_EMAIL:'owner@example.test'});
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
+    expect(await response.json()).toEqual({allowed:true});
+  });
   it('rejects unknown authenticated API routes', async () => expect((await createHandler(async()=>({subject:'id',email:'family@example.test'}))(request('/api/unknown'),env)).status).toBe(404));
   it('serves only demo static assets without API authentication', async () => expect(await (await createHandler()(request('/'),env)).text()).toBe('demo'));
 });

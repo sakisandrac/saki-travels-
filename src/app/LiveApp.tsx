@@ -18,6 +18,7 @@ import {toTrip} from '../features/trips/recordMapping';
 import {LiveTripsPage} from '../features/trips/pages/LiveTripsPage';
 import {ExplorePage,DestinationPage} from '../features/trips/pages/ExplorePage';
 import {AppLayout} from './layouts/AppLayout';
+import {PlannerHome} from '../features/planner/PlannerHome';
 const api=accountApi();
 export function LiveApp(){
  const location=useLocation(),navigate=useNavigate();
@@ -27,6 +28,9 @@ export function LiveApp(){
  const [trips,setTrips]=useState<MemberTrip[]>([]),[destinations,setDestinations]=useState<DestinationRecord[]>([]),[status,setStatus]=useState<'loading'|'ready'|'error'>('loading'),[revision,setRevision]=useState(0);
  useEffect(()=>{let active=true;setVerified(false);if(!online)return;setStatus('loading');void (async()=>{try{const account=await api.initialize();const list=await api.trips();if(active){if(readTrust()&&readTrust()!==account.subject){forgetTrust();setTrusted('');}setSubject(account.subject);setVerified(true);setTrips(list);setStatus('ready');}}catch{if(active){setSubject('');setTrips([]);setStatus('error');}}})();return()=>{active=false;};},[revision,online]);
  useEffect(()=>{const refresh=()=>setTrusted(readTrust());const timer=setInterval(refresh,60000);window.addEventListener('focus',refresh);window.addEventListener('storage',refresh);return()=>{clearInterval(timer);window.removeEventListener('focus',refresh);window.removeEventListener('storage',refresh);};},[]);
+ const [plannerOwner,setPlannerOwner]=useState('');
+ useEffect(()=>{let active=true;setPlannerOwner('');if(online&&verified&&subject)void fetch('/api/planner/access',{cache:'no-store',credentials:'same-origin'}).then(async response=>response.ok&&(await response.json()).allowed===true).then(allowed=>{if(active&&allowed)setPlannerOwner(subject);}).catch(()=>{});return()=>{active=false;};},[online,verified,subject,revision]);
+ const plannerAllowed=verified&&online&&!!subject&&plannerOwner===subject;
  const selected=routeId??'';
  const [loaded,setLoaded]=useState('');
  useEffect(()=>{let active=true;setLoaded('');setDestinations([]);if(online&&verified&&selected&&trips.some(t=>t.id===selected))void api.destinations(selected).then(list=>{if(active){setDestinations(list);setLoaded(selected);}},()=>{if(active)setLoaded('error');});return()=>{active=false;};},[selected,revision,online,verified,subject,trips]);
@@ -39,7 +43,7 @@ export function LiveApp(){
  const manage=<LiveTripsPage onReload={reload} key={selected} trips={trips} selected={selected} destinations={loaded===selected?destinations:[]} onSelect={id=>navigate('/trips/'+encodeURIComponent(id))} onCreate={async v=>{const id=await api.createTrip(v);setTrips(await api.trips());navigate('/trips/'+encodeURIComponent(id));}} onEdit={async(id,v,version)=>{await api.updateTrip(id,v,version);setTrips(await api.trips());}} onDestination={async(id,v)=>{await api.saveDestination(selected,id,v);setDestinations(await api.destinations(selected));}}/>;
  if(routeId&&!record)return <Navigate to="/trips" replace/>;
  const unavailable=<><p role="status">{record?(loaded==='error'?'Unable to load destinations.':'Loading destinations…'):'No trips yet.'}</p><Link to="/trips">My trips</Link><button onClick={reload}>Reload</button></>;
- return <Routes><Route element={<AppLayout demo={false} trip={record}/>}>
+ return <Routes><Route path="planner" element={plannerAllowed?<PlannerHome/>:<Navigate to="/trips" replace/>}/><Route element={<AppLayout demo={false} trip={record} plannerAllowed={plannerAllowed}/>}>
  <Route index element={<Navigate to="/trips" replace/>}/>
  <Route path="trips" element={manage}/>
  <Route path="calendar" element={<CalendarPage key={subject} trips={trips}/>}/>

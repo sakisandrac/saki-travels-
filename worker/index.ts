@@ -13,7 +13,7 @@ import { authenticate, type AccessConfig, type Authenticate } from './auth/acces
 import { json } from './http';
 import type { Database } from './db/types';
 import { tripRoutes } from './routes/trips';
-type Env = AccessConfig & { DB?: Database; DOCUMENTS?: DocumentBucket; GEOAPIFY_API_KEY?: string; ASSETS: { fetch(request: Request): Promise<Response> } };
+type Env = AccessConfig & { PLANNER_OWNER_EMAIL?: string; DB?: Database; DOCUMENTS?: DocumentBucket; GEOAPIFY_API_KEY?: string; ASSETS: { fetch(request: Request): Promise<Response> } };
 
 export function createHandler(verify: Authenticate = authenticate) {
   return async (request: Request, env: Env): Promise<Response> => {
@@ -22,6 +22,11 @@ export function createHandler(verify: Authenticate = authenticate) {
     if (!env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) return json({ error: 'Authentication not configured' }, 503);
     const identity = await verify(request, env);
     if (!identity) return json({ error: 'Unauthorized' }, 401);
+    if (path === '/api/planner/access') {
+      if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
+      const owner = env.PLANNER_OWNER_EMAIL?.trim().toLowerCase();
+      return owner && identity.email === owner ? json({ allowed: true }) : json({ error: 'Not found' }, 404);
+    }
     if (path === '/api/me') {
       if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
       return json({ email: identity.email, subject: identity.subject });
