@@ -13,7 +13,7 @@ import { authenticate, type AccessConfig, type Authenticate } from './auth/acces
 import { json } from './http';
 import type { Database } from './db/types';
 import { tripRoutes } from './routes/trips';
-type Env = AccessConfig & { PLANNER_OWNER_EMAIL?: string; DB?: Database; DOCUMENTS?: DocumentBucket; GEOAPIFY_API_KEY?: string; ASSETS: { fetch(request: Request): Promise<Response> } };
+type Env = AccessConfig & { PLANNER_OWNER_EMAIL?: string; DB?: Database; FINANCE_DB?: Database; DOCUMENTS?: DocumentBucket; GEOAPIFY_API_KEY?: string; ASSETS: { fetch(request: Request): Promise<Response> } };
 
 export function createHandler(verify: Authenticate = authenticate) {
   return async (request: Request, env: Env): Promise<Response> => {
