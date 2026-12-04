@@ -547,3 +547,5 @@ button[data-action="delete"], .editor-form button[data-action="delete"], .editor
 main.shell.planner-shell { padding: max(8px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .planner-shell > .journal-back-link { margin: 0 0 6px; }
 .planner-shell > .planner-intro { margin-block: 8px 12px; }
+
+.bill-filters{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin:12px 0 6px}.bill-filters label{display:grid;gap:3px;font-size:.75rem;flex:1;min-width:120px}.bill-filters select{width:100%;min-height:36px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;padding:5px}.bill-person-tag{display:inline-block;border-radius:6px;padding:2px 6px;font-size:.8em;font-weight:600}
