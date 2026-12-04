@@ -2,7 +2,7 @@ import {ArrowLeft,Plane,Wallet,LockKeyhole} from 'lucide-react';
 import {Link} from 'react-router-dom';
 export function PlannerHome(){
  return <main className="shell planner-shell">
-  <Link to="/trips" className="journal-back-link"><ArrowLeft size={18}/> Back to travel</Link>
+  <Link to="/trips" className="planner-text-back"><ArrowLeft size={18}/> Back to travel</Link>
   <section className="card planner-intro">
    <small>YOUR PERSONAL SPACE</small><h1>My little life ♡</h1><p>A little space for everything.</p>
   </section>
