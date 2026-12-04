@@ -17,6 +17,12 @@
       "database_name": "saki-travels-db",
       "database_id": "3187f009-4512-470b-b18e-ee895ac74c12",
       "migrations_dir": "migrations"
+    },
+    {
+      "binding": "FINANCE_DB",
+      "database_name": "planner-finances-db",
+      "database_id": "65352051-22ff-4784-b5a3-c6efb9fb1465",
+      "migrations_dir": "finance-migrations"
     }
   ],
   "preview_urls": false,
