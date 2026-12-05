@@ -1,3 +1,4 @@
+import {closetWear} from './closetWear';
 import {closetOutfits} from './closetOutfits';
 import type {Database} from '../db/types';
 import {json} from '../http';
@@ -5,6 +6,7 @@ export interface ClosetBucket {put(key:string,value:ArrayBuffer,httpMetadata?:{h
 const fields=['name','category','subcategory','brand','size','primary_color','notes','material','pattern','storage_location','colors','seasons','occasions','aesthetics'] as const;
 export async function closetRoutes(request:Request,db:Database,owner:string,bucket?:ClosetBucket):Promise<Response>{
  const url=new URL(request.url);
+ if(url.pathname.startsWith('/api/closet/wear'))return closetWear(request,db,owner);
  if(url.pathname.startsWith('/api/closet/outfits'))return closetOutfits(request,db,owner);
  const photo=/^\/api\/closet\/items\/([a-zA-Z0-9-]+)\/photo$/.exec(url.pathname);
  if(photo){
