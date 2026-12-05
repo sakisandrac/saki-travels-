@@ -1,15 +1,22 @@
-import {ArrowLeft,Plane,Wallet,LockKeyhole,BookOpen} from 'lucide-react';
+import {ArrowLeft,Plane,Wallet,LockKeyhole,BookOpen,ChevronRight,Sparkles} from 'lucide-react';
+import {useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
+const journals=[
+ {to:'/trips',title:'Travel',description:'Trips & adventures',Icon:Plane,tone:'travel',private:false},
+ {to:'/planner/finances',title:'Finances',description:'Money & monthly plans',Icon:Wallet,tone:'finance',private:true},
+ {to:'/planner/library',title:'My Library',description:'Stories & little obsessions',Icon:BookOpen,tone:'library',private:true}
+];
 export function PlannerHome(){
- return <main className="shell planner-shell">
+ const [now,setNow]=useState(()=>new Date());
+ useEffect(()=>{const timer=window.setInterval(()=>setNow(new Date()),1000);return()=>window.clearInterval(timer);},[]);
+ const hour=now.getHours(),greeting=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
+ return <main className="shell planner-shell journals-home">
   <Link to="/trips" className="planner-text-back"><ArrowLeft size={18}/> Back to travel</Link>
-  <section className="card planner-intro">
-   <small>YOUR PERSONAL SPACE</small><h1>My little life ♡</h1><p>A little space for everything.</p>
+  <section className="journals-hero">
+   <div className="journals-clock"><time dateTime={now.toISOString()}>{now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}</time><span>{now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</span></div>
+   <div className="journals-welcome"><small><Sparkles size={14}/> {greeting}</small><h1>My little life ♡</h1><p>A little space for everything.</p></div>
   </section>
-  <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(135px,1fr))',gap:12}}>
-   <Link to="/trips" className="card" style={{background:'#f7e2ec',color:'#79415d',padding:20,textDecoration:'none'}}><Plane size={28}/><h2>Travel</h2><p>Trips &amp; adventures</p></Link>
-   <Link to="/planner/finances" className="card" style={{background:'#e4eee0',color:'#46654b',padding:20,textDecoration:'none'}}><Wallet size={28}/><h2>Finances</h2><p><LockKeyhole size={14}/> Private</p></Link>
-   <Link to="/planner/library" className="card" style={{background:'#eee1f5',color:'#75548a',padding:20,textDecoration:'none'}}><BookOpen size={28}/><h2>My Library</h2><p><LockKeyhole size={14}/> Private</p></Link>
-  </div>
+  <h2 className="journals-label">My journals</h2>
+  <div className="journals-grid">{journals.map(({to,title,description,Icon,tone,private:isPrivate})=><Link key={to} to={to} className={'journals-tile journals-'+tone}><div className="journals-tile-top"><span className="journals-tile-icon"><Icon size={24}/></span><ChevronRight size={18}/></div><h2>{title}</h2><p>{description}</p>{isPrivate&&<small><LockKeyhole size={12}/> Private</small>}</Link>)}</div>
  </main>;
 }
