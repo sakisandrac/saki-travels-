@@ -3,7 +3,7 @@ import {closetOutfits} from './closetOutfits';
 import type {Database} from '../db/types';
 import {json} from '../http';
 export interface ClosetBucket {put(key:string,value:ArrayBuffer,httpMetadata?:{httpMetadata:{contentType:string}}):Promise<unknown>;get(key:string):Promise<{body:ReadableStream;httpMetadata?:{contentType?:string}}|null>;delete(key:string):Promise<void>}
-const fields=['name','category','subcategory','brand','size','primary_color','notes','material','pattern','storage_location','colors','seasons','occasions','aesthetics'] as const;
+const fields=['name','category','subcategory','brand','size','primary_color','notes','material','pattern','storage_location','colors','seasons','occasions','aesthetics','person'] as const;
 export async function closetRoutes(request:Request,db:Database,owner:string,bucket?:ClosetBucket):Promise<Response>{
  const url=new URL(request.url);
  if(url.pathname.startsWith('/api/closet/wear'))return closetWear(request,db,owner);
@@ -31,6 +31,7 @@ export async function closetRoutes(request:Request,db:Database,owner:string,buck
  const id=match[1],q=(sql:string,...v:string[])=>db.prepare(sql).bind(...v);
  if(!id&&request.method==='GET'){
  const p=url.searchParams,where=['owner_email=?'],args=[owner];
+ if(['Saki','Noah'].includes(p.get('person')||'')){where.push('person=?');args.push(p.get('person')!);}
  if(p.get('category')&&p.get('category')!=='all'){where.push('category=?');args.push(p.get('category')!);}
  if(p.get('favorites')==='1')where.push('favorite=1');
  for(const [key,cols] of [['query',['name','brand','primary_color','subcategory']],['filter',['primary_color','colors','seasons','occasions','aesthetics']]] as const){const value=p.get(key)?.trim();if(value){where.push("instr(lower("+cols.map(c=>"coalesce("+c+",'')").join("||' '||")+"),lower(?))>0");args.push(value);}}
@@ -53,7 +54,7 @@ export async function closetRoutes(request:Request,db:Database,owner:string,buck
  if(!(!id&&request.method==='POST')&&!(id&&request.method==='PUT'))return json({error:'Method not allowed'},405);
  let raw:unknown;try{raw=await request.json();}catch{return json({error:'Invalid JSON'},400);}
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return json({error:'Invalid item'},400);
- const obj=raw as Record<string,unknown>,lists=['colors','seasons','occasions','aesthetics'],values=fields.map(k=>lists.includes(k)?JSON.stringify(typeof obj[k]==='string'?(obj[k] as string).split(',').map(v=>v.trim()).filter(Boolean):[]):typeof obj[k]==='string'?(obj[k] as string).trim():'');const favorite=obj.favorite===1?'1':'0';
+ const obj=raw as Record<string,unknown>,lists=['colors','seasons','occasions','aesthetics'],values=fields.map(k=>k==='person'?(obj.person==='Noah'?'Noah':'Saki'):lists.includes(k)?JSON.stringify(typeof obj[k]==='string'?(obj[k] as string).split(',').map(v=>v.trim()).filter(Boolean):[]):typeof obj[k]==='string'?(obj[k] as string).trim():'');const favorite=obj.favorite===1?'1':'0';
  if(!values[0]||!values[1]||values.some((v,i)=>v.length>(i===6||i>=10?4000:200)))return json({error:'Invalid item details'},400);
  if(id){const r=await q('UPDATE closet_items SET '+fields.map(k=>k+'=?').join(',')+',favorite=?,updated_at=CURRENT_TIMESTAMP WHERE owner_email=? AND id=? RETURNING id',...values,favorite,owner,id).all();return r.results.length?json({ok:true}):json({error:'Not found'},404);}
  const newId=crypto.randomUUID();await q('INSERT INTO closet_items(id,owner_email,favorite,'+fields.join(',')+') VALUES(?,?,?,'+fields.map(()=>'?').join(',')+')',newId,owner,favorite,...values).all();return json({id:newId},201);
