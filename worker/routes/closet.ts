@@ -29,7 +29,19 @@ export async function closetRoutes(request:Request,db:Database,owner:string,buck
  const match=/^\/api\/closet\/items(?:\/([a-zA-Z0-9-]+))?$/.exec(url.pathname);
  if(!match)return json({error:'Not found'},404);
  const id=match[1],q=(sql:string,...v:string[])=>db.prepare(sql).bind(...v);
- if(!id&&request.method==='GET')return json({items:(await q('SELECT id,favorite,'+fields.join(',')+' FROM closet_items WHERE owner_email=? ORDER BY updated_at DESC',owner).all()).results});
+ if(!id&&request.method==='GET'){
+ const p=url.searchParams,where=['owner_email=?'],args=[owner];
+ if(p.get('category')&&p.get('category')!=='all'){where.push('category=?');args.push(p.get('category')!);}
+ if(p.get('favorites')==='1')where.push('favorite=1');
+ for(const [key,cols] of [['query',['name','brand','primary_color','subcategory']],['filter',['primary_color','colors','seasons','occasions','aesthetics']]] as const){const value=p.get(key)?.trim();if(value){where.push("instr(lower("+cols.map(c=>"coalesce("+c+",'')").join("||' '||")+"),lower(?))>0");args.push(value);}}
+ const clause=where.join(' AND '),order=p.get('sort')==='name'?'name COLLATE NOCASE,id':'updated_at DESC,id';
+ const sql='SELECT id,favorite,'+fields.join(',')+' FROM closet_items WHERE '+clause+' ORDER BY '+order;
+ if(!p.has('limit'))return json({items:(await q(sql,...args).all()).results});
+ const limit=Math.min(100,Math.max(1,Math.floor(Number(p.get('limit'))||30))),offset=Math.max(0,Math.floor(Number(p.get('offset'))||0));
+ const count=await q('SELECT COUNT(*) AS total FROM closet_items WHERE '+clause,...args).all<{total:number}>();
+ const rows=await q(sql+' LIMIT ? OFFSET ?',...args,String(limit),String(offset)).all();
+ return json({items:rows.results,total:count.results[0]?.total||0});
+ }
  if(request.headers.get('Origin')!==url.origin)return json({error:'Forbidden'},403);
  if(id&&request.method==='DELETE'){const existing=await q('SELECT id FROM closet_items WHERE owner_email=? AND id=?',owner,id).all();if(existing.results.length&&bucket)await bucket.delete('closet/'+id);const r=await q('DELETE FROM closet_items WHERE owner_email=? AND id=? RETURNING id',owner,id).all();return r.results.length?json({ok:true}):json({error:'Not found'},404);}
  if(!(!id&&request.method==='POST')&&!(id&&request.method==='PUT'))return json({error:'Method not allowed'},405);
