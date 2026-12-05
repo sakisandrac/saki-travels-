@@ -681,8 +681,8 @@ main.shell.planner-shell .finance-page-actions{justify-content:flex-start;flex-w
 /* Compact add-bill control, aligned with the section heading. */
 .bills-shell .finance-page-actions{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-block:6px 8px;min-height:0}
 .bills-shell .finance-page-actions h2{margin:0}
-.bills-shell .finance-page-actions button[aria-label="Add bill"]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;flex:0 0 36px;border-radius:10px}
-.bills-shell .finance-page-actions button[aria-label="Add bill"] svg{width:18px;height:18px}
+.bills-shell .finance-page-actions button:is([aria-label="Add bill"],[aria-label="Add installment"]){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;flex:0 0 36px;border-radius:10px}
+.bills-shell .finance-page-actions button:is([aria-label="Add bill"],[aria-label="Add installment"]) svg{width:18px;height:18px}
 
 /* Compact shared finance controls and recurring table */
 .bills-shell .finance-page-actions .finance-local-actions button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;flex:0 0 36px;border-radius:10px}.bills-shell .finance-page-actions .finance-local-actions button svg{width:18px;height:18px}
@@ -717,3 +717,7 @@ main.shell.planner-shell.bills-shell .bills-summary,main.shell.planner-shell.bil
 .bills-table .bill-method-tag{display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1.2;padding:3px 5px;min-height:26px;min-width:0;width:auto;border:0;border-radius:6px;background:#f3e5ec;color:#75475c;font-weight:600}
 .bills-table .bill-method-tag.is-manual{background:#f8ecd9;color:#80512c}
 @media(max-width:700px){.bills-table th:nth-child(5){width:49px}.bills-table th:nth-child(6){width:32px}.bills-table th:nth-child(7){width:42px}.bills-table th:nth-child(n+5){font-size:10px}.bills-table .bill-method-tag{font-size:10px;padding:3px 2px}.bills-shell .bills-table th:nth-child(2),.bills-shell .bills-table .bill-name-cell{padding-left:4px!important}}
+
+/* Match installment list spacing to the other finance tabs. */
+.bills-shell .finance-page-actions:has(button[aria-label="Add installment"]){gap:8px}
+.bills-shell .finance-page-actions:has(button[aria-label="Add installment"]) .finance-heading-info{margin:0}
