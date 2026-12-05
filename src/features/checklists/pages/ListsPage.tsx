@@ -13,7 +13,7 @@ type PackingSort='person'|'category'|'unpacked';
 const sortKey='packing-sort-order';
 function initialSort():PackingSort{try{const value=localStorage.getItem(sortKey);return value==='category'||value==='unpacked'?value:'person';}catch{return 'person';}}
 const ownerClass=(owner:Owner)=>'packing-owner-'+ownerLabel(owner).toLowerCase();
-export function ListsPage({items,onChange,demo=true,readOnly=false,bags=defaultLocations,manageBags}:{bags?:string[];manageBags?:()=>void;items:Item[];onChange:(items:Item[])=>void;demo?:boolean;readOnly?:boolean}){
+export function ListsPage({items,onChange,demo=true,readOnly=false,bags=defaultLocations,manageBags,travelCloset}:{travelCloset?:import('react').ReactNode;bags?:string[];manageBags?:()=>void;items:Item[];onChange:(items:Item[])=>void;demo?:boolean;readOnly?:boolean}){
  const {ask,modal}=useDeleteConfirmation();
   const [query,setQuery]=useState('');
  const [templatesOpen,setTemplatesOpen]=useState(false);
@@ -49,7 +49,7 @@ export function ListsPage({items,onChange,demo=true,readOnly=false,bags=defaultL
       <Card><Progress label="Getting ready" completed={packing.filter(i=>i.done).length} total={packing.length}/></Card>
       <div className="packing-group-heading"><h2>Our bags</h2>{manageBags&&!readOnly&&<button onClick={manageBags}>Manage</button>}</div>
       <div className="packing-bag-grid">{locations.filter(l=>l!=='Not assigned').map(l=>{const list=packing.filter(i=>i.location===l);return <button className="packing-tile" key={l} onClick={()=>open('bag','all',l)}><Luggage/><strong>{l}</strong><small>{list.filter(i=>i.done).length} / {list.length} packed</small></button>;})}{manageBags&&!readOnly&&<button type="button" className="packing-tile" onClick={manageBags} style={{border:'1px dashed #c77c9b',background:'transparent',alignItems:'center',justifyContent:'center',textAlign:'center',color:'#a3446c'}}><Plus aria-hidden="true"/><strong>Add a bag</strong></button>}</div>
-      <h2>Packing by person</h2><div className="packing-people">{owners.map(o=><button className={ownerClass(o)} key={o} onClick={()=>open('person',o)}><UserRound/><span>{ownerLabel(o)}</span></button>)}</div>
+      {travelCloset}<h2>Packing by person</h2><div className="packing-people">{owners.map(o=><button className={ownerClass(o)} key={o} onClick={()=>open('person',o)}><UserRound/><span>{ownerLabel(o)}</span></button>)}</div>
       <button className="packing-tile packing-wide" onClick={()=>open('sort')}><Package/><span><strong>Organize my packing</strong><small>{packing.filter(i=>i.location==='Not assigned').length} items need a bag</small></span><ChevronRight/></button>
       <button onClick={()=>open('all')}>View all items</button>
     </div>:<>
