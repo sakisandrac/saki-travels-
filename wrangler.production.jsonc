@@ -23,6 +23,12 @@
       "database_name": "planner-finances-db",
       "database_id": "65352051-22ff-4784-b5a3-c6efb9fb1465",
       "migrations_dir": "finance-migrations"
+    },
+    {
+      "binding": "LIBRARY_DB",
+      "database_name": "planner-library-db",
+      "database_id": "5032025b-403f-4906-a48e-b7f51968d094",
+      "migrations_dir": "library-migrations"
     }
   ],
   "preview_urls": false,

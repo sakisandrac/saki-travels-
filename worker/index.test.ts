@@ -29,6 +29,20 @@ describe('API authentication', () => {
     expect((await handler(request('/api/finance/bills?month=2026-12'),{...env,PLANNER_OWNER_EMAIL:'owner@example.test'})).status).toBe(404);
     expect((await handler(request('/api/finance/bills?month=2026-12'),env)).status).toBe(404);
   });
+  it('protects library routes and scopes counts to verified subject',async()=>{
+    const bind=vi.fn((..._values:string[])=>({all:async<T>()=>({results:[{status:'reading',count:1}] as unknown as T[]})}));
+    const db={prepare:vi.fn(()=>({bind}))};
+    const handler=createHandler(async()=>({subject:'owner-id',email:'owner@example.test'}));
+    const path='/api/library/overview';
+    expect((await handler(request(path),{...env,LIBRARY_DB:db})).status).toBe(404);
+    expect((await handler(request(path),{...env,PLANNER_OWNER_EMAIL:'other@example.test',LIBRARY_DB:db})).status).toBe(404);
+    expect(bind).not.toHaveBeenCalled();
+    expect((await handler(request(path),{...env,PLANNER_OWNER_EMAIL:'owner@example.test'})).status).toBe(503);
+    const response=await handler(request(path),{...env,PLANNER_OWNER_EMAIL:'owner@example.test',LIBRARY_DB:db});
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
+    expect(bind).toHaveBeenCalledWith('owner-id');
+  });
   it('rejects unknown authenticated API routes', async () => expect((await createHandler(async()=>({subject:'id',email:'family@example.test'}))(request('/api/unknown'),env)).status).toBe(404));
   it('serves only demo static assets without API authentication', async () => expect(await (await createHandler()(request('/'),env)).text()).toBe('demo'));
 });

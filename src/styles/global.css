@@ -721,3 +721,38 @@ main.shell.planner-shell.bills-shell .bills-summary,main.shell.planner-shell.bil
 /* Match installment list spacing to the other finance tabs. */
 .bills-shell .finance-page-actions:has(button[aria-label="Add installment"]){gap:8px}
 .bills-shell .finance-page-actions:has(button[aria-label="Add installment"]) .finance-heading-info{margin:0}
+
+/* Personal journal landing page */
+.journals-home .journals-hero{display:flex;flex-direction:column;gap:20px;padding:24px 20px;border:1px solid #ead3df;border-radius:24px;background:radial-gradient(ellipse at 90% 0%,#f6dce9,transparent 65%),linear-gradient(145deg,#fffafb,#f9edf4);color:#563b4b;margin:16px 0 22px;}
+.journals-clock{display:flex;flex-direction:column;gap:3px;}
+.journals-clock time{font-size:clamp(2rem,7vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;}
+.journals-clock span,.journals-welcome p{color:#795b6d;font-size:.9rem;}
+.journals-welcome small{display:flex;align-items:center;gap:5px;color:#a04b72;font-size:.8rem;}
+.journals-welcome h1{margin:5px 0;font-size:clamp(1.6rem,5vw,2.2rem);color:inherit;}
+.journals-welcome p{margin:0;}
+.journals-home .journals-label{font-size:1.05rem;margin:0 0 12px;}
+.journals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;}
+.journals-tile{display:flex;flex-direction:column;gap:7px;min-width:0;padding:16px;border:1px solid #ead3df;border-radius:20px;text-decoration:none;color:#79415d;background:#f7e2ec;}
+.journals-tile.journals-finance{background:#e4eee0;color:#46654b;border-color:#d4e2d0;}
+.journals-tile.journals-library{background:#eee1f5;color:#75548a;border-color:#e1d2ed;}
+.journals-tile-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.journals-tile-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#ffffff80;}
+.journals-tile h2{font-size:1.1rem;margin:0;color:inherit;}
+.journals-tile p{font-size:.8rem;line-height:1.35;margin:0;color:inherit;}
+.journals-tile small{display:flex;align-items:center;gap:4px;font-size:.7rem;margin-top:auto;padding-top:4px;}
+@media(min-width:650px){.journals-home .journals-hero{flex-direction:row;align-items:center;justify-content:space-between;}.journals-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+
+/* Coquette-inspired personal planner cover */
+.journals-home .journals-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px 22px;border:1px solid #e5bdcf;border-radius:26px;background:radial-gradient(ellipse at 50% 0%,#fff8fa,#f5dce8);color:#79415d;text-align:center;overflow:hidden;}
+.journals-home .journals-hero:before{content:"";position:absolute;inset:9px;border:1px dashed #c78ba8;border-radius:19px;pointer-events:none;z-index:-1;}
+.journals-home .journals-clock{align-items:center;gap:3px;padding:7px 18px 10px;border-bottom:1px solid #d9aec2;}
+.journals-home .journals-clock time{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.9rem,6vw,2.7rem);letter-spacing:-.035em;}
+.journals-home .journals-clock span{font-size:.78rem;color:#795b6d;}
+.journals-home .journals-welcome{position:relative;padding:12px 8px 22px;}
+.journals-home .journals-welcome small{justify-content:center;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;}
+.journals-home .journals-welcome h1{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:clamp(2rem,7vw,3.3rem);margin:8px 0;color:#79415d;}
+.journals-home .journals-welcome p{color:#945275;font-size:.85rem;}
+.journals-home .journals-welcome:after{content:"♡  ·  ♡  ·  ♡";display:block;margin-top:14px;letter-spacing:.22em;color:#ad6387;font-size:.8rem;}
+.journals-bow{position:absolute;width:40px;height:auto;top:-20px;right:-8px;transform:rotate(15deg);pointer-events:none;}
+@media(min-width:650px){.journals-home .journals-hero{flex-direction:row;justify-content:center;gap:30px;padding:28px 32px;}.journals-home .journals-clock{border-bottom:0;border-right:1px solid #d9aec2;padding:12px 25px 12px 0;flex-shrink:0;}.journals-home .journals-welcome{min-width:0;}}
