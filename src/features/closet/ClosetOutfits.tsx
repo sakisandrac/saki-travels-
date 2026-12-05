@@ -5,7 +5,7 @@ type Item={id:string;name:string;category:string;primary_color?:string;colors?:s
 type Piece={id:string;x:number;y:number;scale:number;rotation:number};
 type Outfit={id:string;name:string;pieces:Piece[];visual:boolean;favorite:boolean;kind:string;seasons:string;occasions:string;aesthetics:string;notes:string};
 const blank=():Outfit=>({id:'',name:'',pieces:[],visual:false,favorite:false,kind:'outfit',seasons:'',occasions:'',aesthetics:'',notes:''});
-function Photo({id}:{id:string}){return <span className="outfit-photo"><Shirt size={24}/><img src={'/api/closet/items/'+id+'/photo'} alt="" loading="lazy" onError={e=>e.currentTarget.style.display='none'}/></span>;}
+function Photo({id}:{id:string}){return <span className="outfit-photo"><Shirt className="outfit-photo-fallback" size={24}/><img src={'/api/closet/items/'+id+'/photo'} alt="" loading="lazy" onLoad={e=>e.currentTarget.parentElement?.classList.add('has-photo')} onError={e=>{e.currentTarget.style.display='none';e.currentTarget.parentElement?.classList.remove('has-photo');}}/></span>;}
 const defaults={seasons:['Spring','Summer','Fall','Winter','All seasons'],occasions:['Casual','Work','Brunch','Date night','Party','Formal','Vacation','Beach','Wedding'],aesthetics:['Girly','Chic','Preppy','Casual','Minimalist','Streetwear','Romantic','Coquette']};
 const swatches:Record<string,string>={Black:'#222',White:'#fff',Cream:'#f5ecd9',Beige:'#d8c1a4',Brown:'#795548',Gray:'#999',Pink:'#efaac5',Red:'#c84646',Orange:'#ef984b',Yellow:'#f2d65c',Green:'#79a77b',Blue:'#80b3e5',Navy:'#263d65',Purple:'#ad92d0',Gold:'#c5a04d',Silver:'#c4c7cc',Multicolor:'conic-gradient(red,yellow,green,blue,purple,red)'};
 const filterGroups={colors:Object.keys(swatches),...defaults};
