@@ -1,0 +1,13 @@
+.journals-tile.journals-closet{background:#dceafa;color:#345c87;border-color:#bfd5ee}
+.closet-shell.library-shell{--library-accent:#345c87}
+.closet-shell.library-shell .library-hero{background:#dceafa;border-color:#bfd5ee;color:#345c87}
+.closet-shell.library-shell .library-hero h1,.closet-shell.library-shell .library-inline-back,.closet-shell.library-shell .library-empty{color:#345c87}
+.closet-shell .library-hero-paper{border-color:#bfd5ee}
+.closet-shell .library-hero-paper:before{background:#9cbfe5aa}
+.closet-shell .library-cover{aspect-ratio:1;background:#edf5fd;color:#7096bd}
+.closet-shell.library-shell .library-search-field,.closet-shell.library-shell .library-form input,.closet-shell.library-shell .library-form select,.closet-shell.library-shell .library-form textarea{border-color:#bfd5ee;background:#f8fbff;color:#345c87}
+.closet-shell .closet-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.closet-shell .closet-item{padding:8px;min-width:0;overflow-wrap:anywhere}
+.closet-shell .closet-item small{color:#345c87}
+main.shell.planner-shell.closet-shell > nav.library-nav{grid-template-columns:1fr;border-color:#bfd5ee}
+main.shell.planner-shell.closet-shell > nav.library-nav button[aria-current=page]{color:#345c87}
