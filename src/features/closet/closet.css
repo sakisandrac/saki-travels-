@@ -79,3 +79,18 @@ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[ari
 
 .closet-shell .outfit-photo.has-photo .outfit-photo-fallback{display:none}
 .closet-shell .closet-month-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 12px}.closet-shell .closet-month-nav h2{margin:0;text-align:center;font-size:1.15rem}.closet-shell .closet-month-nav button{display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;color:#345c87;padding:4px;min-width:36px;min-height:36px;height:auto;flex:none}
+
+/* Compact inventory cards, independent of outfit and reading grids. */
+.closet-shell .closet-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+@media(max-width:340px){.closet-shell .closet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:600px){.closet-shell .closet-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:900px){.closet-shell .closet-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.closet-shell .closet-grid .closet-item{padding:6px;gap:4px}
+.closet-shell .closet-grid .library-book-open{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;padding:0;text-align:left;min-height:0}
+.closet-shell .closet-grid .library-cover{width:100%;aspect-ratio:5/4;height:auto;min-height:0;margin:0;background:#fff;overflow:hidden}
+.closet-shell .closet-grid .library-cover img{background:#fff;object-fit:contain}
+.closet-shell .closet-grid .closet-item strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:.78rem;line-height:1.25;min-height:2.5em}
+.closet-shell .closet-grid .library-book-open small{font-size:.67rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.closet-shell .closet-grid .closet-card-actions{gap:2px;flex-wrap:nowrap}
+.closet-shell .closet-grid .closet-card-actions small{font-size:.62rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.closet-shell .closet-grid .closet-card-actions button{padding:3px 4px;min-height:30px;font-size:.65rem;flex-shrink:0}
