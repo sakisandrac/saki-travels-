@@ -767,3 +767,15 @@ main.shell.planner-shell.bills-shell .bills-summary,main.shell.planner-shell.bil
 .library-shell .library-hero small{font-size:.75rem;letter-spacing:.22em;color:#89659d;}
 .library-shell .library-hero p{font-size:.85rem;color:#89659d;}
 .library-hero-book{position:absolute;right:12px;bottom:5px;width:58px;height:auto;transform:rotate(9deg);pointer-events:none;}
+
+/* Compact matching stationery cover for the personal dashboard. */
+.journals-home .journals-hero{gap:8px;padding:24px 18px 26px;border-radius:20px;background-color:#f8e5ee;background-image:radial-gradient(circle,#dba5bd80 1.5px,transparent 1.8px);background-size:16px 16px;}
+.journals-home .journals-hero:before{display:none;}
+.journals-home .journals-clock{padding:0 8px 5px;border:0;gap:2px;}
+.journals-home .journals-clock time{font-size:clamp(1.35rem,4vw,1.9rem);}
+.journals-home .journals-welcome{align-self:stretch;background:#fffdf5;border:1px solid #e1c3cf;box-shadow:0 3px 8px #79415d15;transform:rotate(-1.5deg);padding:20px 12px 24px;margin:5px 4px;}
+.journals-home .journals-welcome:before{content:"";position:absolute;top:-9px;left:50%;width:72px;height:18px;background:#ce91ad99;transform:translateX(-50%) rotate(4deg);}
+.journals-home .journals-welcome:after{display:none;}
+.journals-home .journals-welcome h1{font:italic 500 clamp(1.9rem,6vw,3rem) Georgia,serif;margin:10px 0;}
+.journals-home .journals-bow{top:auto;bottom:-13px;right:-7px;width:48px;}
+@media(min-width:650px){.journals-home .journals-hero{gap:18px;align-items:center;}.journals-home .journals-clock{padding:0 8px;border:0;}.journals-home .journals-welcome{flex:1;}}
