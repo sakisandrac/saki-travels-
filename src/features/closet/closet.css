@@ -130,3 +130,8 @@ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[ari
 .travel-suitcase-feet:before,.travel-suitcase-feet:after{content:"";width:22px;height:7px;background:#91b0d0;border-radius:0 0 4px 4px;}
 .travel-suitcase .travel-suitcase-caption{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;padding:8px;background:transparent;border:0;box-shadow:none;color:#54769b;text-transform:uppercase;letter-spacing:1.5px;font-size:.75rem;font-weight:700;}
 .travel-closet-panel .editor-actions{margin-top:12px;}
+
+.travel-outfit-destinations{display:flex;gap:8px;overflow-x:auto;max-width:100%;min-width:0;padding:4px 0 8px;scrollbar-width:thin;align-items:stretch;margin:8px 0}
+.travel-outfit-destinations button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 14px;border:1px solid #b9d1eb;border-radius:12px;background:#e7f0fb;color:#294c78;white-space:nowrap;font:inherit;min-height:44px}
+.travel-outfit-destinations button small{font-size:.78em;color:inherit}
+.travel-outfit-destinations button[aria-pressed=true]{background:#5489c7;color:#fff;border-color:#5489c7}
