@@ -94,3 +94,8 @@ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[ari
 .closet-shell .closet-grid .closet-card-actions{gap:2px;flex-wrap:nowrap}
 .closet-shell .closet-grid .closet-card-actions small{font-size:.62rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .closet-shell .closet-grid .closet-card-actions button{padding:3px 4px;min-height:30px;font-size:.65rem;flex-shrink:0}
+
+/* Keep import progress with the bottom actions, clear of the top status area. */
+.closet-import .closet-import-summary{position:static;z-index:auto}.closet-import .closet-import-footer{display:grid;gap:8px;z-index:3}.closet-import .closet-import-footer .library-form-actions{position:static;margin:0}.closet-import .closet-import-active{padding:8px 12px;gap:4px;font-size:.875rem}
+
+.closet-detail{display:grid;gap:14px;padding:14px}.closet-detail-photo{position:relative;display:grid;place-items:center;height:clamp(180px,42vh,340px);background:#fff;border-radius:12px;overflow:hidden;color:#5489c7}.closet-detail-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:white}.closet-detail-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.closet-detail-title h2{margin:0}.closet-detail-title button{flex:none;color:#345c87;background:#dceafa;border:1px solid #bfd5ee;border-radius:8px;padding:8px}.closet-detail-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}.closet-detail-fields dt{font-size:.8rem;color:#765f69}.closet-detail-fields dd{margin:3px 0 0;overflow-wrap:anywhere}.closet-detail-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.closet-detail-tags span{background:#eaf2fc;color:#345c87;border-radius:12px;padding:4px 8px;font-size:.85rem}
