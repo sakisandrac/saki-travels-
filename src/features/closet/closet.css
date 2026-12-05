@@ -109,3 +109,5 @@ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[ari
 .travel-closet-name input{flex-shrink:0;margin:2px 0 0;}
 .travel-closet-tile select{width:100%;min-width:0;font-size:.8rem;padding:6px;min-height:36px;}
 @media(max-width:520px){.travel-closet-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+.travel-wardrobe-summary{margin-bottom:12px;}.travel-wardrobe-stat{min-width:0;padding:8px 4px;text-align:center;background:#f0f6fd;border-radius:8px;overflow-wrap:anywhere;}.travel-wardrobe-stat strong{font-size:1.2rem;color:#315d86;}.travel-wardrobe-stat small{font-size:.72rem;line-height:1.2;}.travel-date-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}.travel-date-chips span{background:#f0f6fd;border-radius:6px;padding:5px 8px;font-size:.8rem;white-space:nowrap;}.travel-import-picker{display:grid;gap:8px;margin:12px 0;}.travel-import-picker>.closet-filter-toggle{justify-content:space-between;width:100%;}.travel-import-picker .outfit-look-grid{margin-top:10px;}.travel-import-picker .outfit-look-name{overflow-wrap:anywhere;}
