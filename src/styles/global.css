@@ -831,3 +831,6 @@ main.shell.planner-shell.library-shell > nav.library-nav button[aria-current=pag
 
 /* Match the travel journal home banner top inset across modules. */
 main.shell.planner-shell:has(.finance-shared-header),main.shell.planner-shell.library-shell{padding-top:max(16px,env(safe-area-inset-top,0px));}
+
+.library-shell select.library-quick-status{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;font-size:.8rem;padding:6px 8px;margin:6px 0 0;border:1px solid #d9c7e5;border-radius:8px;background:#f3eaf8;color:#735184;cursor:pointer}.library-detail select.library-quick-status{width:auto}.library-list .library-book{flex-wrap:wrap}.library-list select.library-quick-status{width:auto;max-width:100%}.library-shell select.library-quick-status:disabled{opacity:.65;cursor:wait}
+.library-detail-status select.library-quick-status{margin:0;min-width:0;max-width:100%}
