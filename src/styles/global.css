@@ -741,3 +741,16 @@ main.shell.planner-shell.bills-shell .bills-summary,main.shell.planner-shell.bil
 .journals-tile p{font-size:.8rem;line-height:1.35;margin:0;color:inherit;}
 .journals-tile small{display:flex;align-items:center;gap:4px;font-size:.7rem;margin-top:auto;padding-top:4px;}
 @media(min-width:650px){.journals-home .journals-hero{flex-direction:row;align-items:center;justify-content:space-between;}.journals-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+/* Scrapbook cover, matching the travel journal's stationery aesthetic. */
+.journals-home .journals-hero{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:18px 16px 24px;background-color:#fff5f8;background-image:linear-gradient(90deg,#eab3ca44 50%,transparent 50%),linear-gradient(#eab3ca44 50%,transparent 50%);background-size:28px 28px;border:1px solid #e5c5d3;overflow:hidden;}
+.journals-home .journals-clock{align-items:center;text-align:center;gap:2px;color:#79415d;}
+.journals-home .journals-clock time{font-size:clamp(1.65rem,5vw,2.4rem);font-weight:600;letter-spacing:-.035em;}
+.journals-home .journals-clock span{font-size:.78rem;color:#79415d;}
+.journals-home .journals-welcome{position:relative;transform:rotate(-1.5deg);background:#fffdf4;border:1px solid #e1c3cf;box-shadow:0 4px 9px #79415d12;text-align:center;padding:26px 22px 30px;margin:6px 6px 4px;}
+.journals-home .journals-welcome:before{content:"";position:absolute;width:76px;height:19px;top:-10px;left:50%;transform:translateX(-50%) rotate(4deg);background:#ce91ad99;}
+.journals-home .journals-welcome small{justify-content:center;text-transform:uppercase;letter-spacing:.15em;font-size:.72rem;}
+.journals-home .journals-welcome h1{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:clamp(1.8rem,6vw,3rem);color:#79415d;margin:8px 0;}
+.journals-home .journals-welcome p{color:#a04b72;font-size:.85rem;}
+.journals-bow{position:absolute;width:54px;height:auto;bottom:-17px;right:-10px;transform:rotate(12deg);pointer-events:none;}
+@media(min-width:650px){.journals-home .journals-hero{flex-direction:row;align-items:center;padding:22px 28px;gap:26px;}.journals-home .journals-clock{flex:0 0 auto;min-width:120px;}.journals-home .journals-welcome{flex:1;min-width:0;}}
