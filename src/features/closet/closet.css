@@ -48,3 +48,31 @@ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[ari
 .closet-shell .closet-item{display:flex;flex-direction:column;gap:5px;min-width:0}.closet-shell .closet-item .library-book-open{flex:1;min-width:0}.closet-card-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:auto}.closet-card-actions small{font-size:.72rem;flex:1;min-width:0}.closet-shell .closet-card-actions button{display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:4px 6px;min-height:30px;border-radius:7px;font-size:.72rem;color:#345c87;background:transparent;border:0}.closet-shell .closet-card-actions .closet-wear-small{background:#dceafa;border:1px solid #bfd5ee;white-space:nowrap}
 
 .closet-shell .closet-facet{grid-column:1/-1;border:0;border-top:1px solid #dce5ef;margin:0;padding:10px 0 0;min-width:0}.closet-facet legend{font-weight:600;font-size:.9rem;padding-right:8px}.closet-facet-options{display:flex;flex-wrap:wrap;gap:7px}.closet-shell .closet-facet-options button{min-height:30px;font-size:.75rem;padding:5px 9px;border:1px solid #bfd5ee;background:#fff;color:#345c87;border-radius:18px}.closet-shell .closet-facet-options button[aria-pressed=true]{background:#dceafa;border-color:#5489c7;box-shadow:inset 0 0 0 1px #5489c7}.closet-shell .closet-facet-options .closet-swatch{display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 5px;border-radius:8px;border-color:transparent;background:transparent}.closet-swatch span{width:27px;height:27px;border-radius:50%;border:1px solid #aab8c8;display:grid;place-items:center}.closet-swatch span svg{color:white;filter:drop-shadow(0 0 2px #222)}
+
+.closet-shell .outfit-look-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+@media(min-width:700px){.closet-shell .outfit-look-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1050px){.closet-shell .outfit-look-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.closet-shell .outfit-look-card{display:flex;flex-direction:column;gap:7px;padding:8px;min-width:0;overflow:visible}
+.closet-shell .outfit-look-cover{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;min-height:0;height:auto}
+.outfit-look-collage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:3px;padding:5px;aspect-ratio:4/5;background:#f6f8fb;border-radius:9px;overflow:hidden}
+.outfit-look-piece{position:relative;min-height:0;min-width:0;display:grid;place-items:center}
+.closet-shell .outfit-look-piece .outfit-photo{width:100%;height:100%;aspect-ratio:auto;min-height:0}
+.outfit-look-piece img{mix-blend-mode:multiply}
+.outfit-look-collage[data-count="1"] .outfit-look-main{grid-area:1/1/4/3}
+.outfit-look-collage[data-count="2"]{grid-template-rows:1fr}
+.outfit-look-collage[data-count="3"]{grid-template-rows:repeat(2,minmax(0,1fr))}
+.outfit-look-collage[data-count="3"] .outfit-look-main{grid-row:span 2}
+.outfit-look-collage[data-count="4"]{grid-template-rows:repeat(2,minmax(0,1fr))}
+.outfit-look-collage[data-count="5"] .outfit-look-main{grid-row:span 2}
+.outfit-look-extra,.outfit-look-heart{position:absolute;right:4px;bottom:4px;background:#fff;color:#345c87;border-radius:12px;padding:3px 6px;font-size:.7rem}
+.outfit-look-heart{top:5px;bottom:auto}
+.outfit-look-name{font-size:.85rem;overflow-wrap:anywhere}
+.outfit-look-tags{display:flex;flex-wrap:wrap;gap:3px}
+.outfit-look-tags small{background:#edf5fd;color:#345c87;border-radius:10px;padding:2px 6px;font-size:.65rem;line-height:1.4}
+.outfit-look-footer{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:auto}
+.outfit-look-footer>small{flex:1;font-size:.7rem;color:#345c87;white-space:nowrap}
+.closet-shell .outfit-look-footer button,.outfit-look-menu summary{display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:4px 6px;min-height:30px;height:auto;font-size:.72rem;border-radius:7px;border:0;background:transparent;color:#345c87;cursor:pointer}
+.closet-shell .outfit-look-footer .outfit-look-wear{background:#dceafa;border:1px solid #bfd5ee}
+.outfit-look-menu{position:relative;margin:0}.outfit-look-menu summary{list-style:none}.outfit-look-menu summary::-webkit-details-marker{display:none}
+.outfit-look-menu>div{position:absolute;right:0;bottom:100%;z-index:5;background:white;border:1px solid #bfd5ee;border-radius:9px;padding:4px;box-shadow:0 3px 12px #294c7822;min-width:110px}
+.closet-shell .outfit-look-menu>div button{display:flex;width:100%;justify-content:flex-start;white-space:nowrap}
