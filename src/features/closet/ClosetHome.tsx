@@ -2,7 +2,7 @@ import {ClosetOutfits} from './ClosetOutfits';
 import {ClosetImport} from './ClosetImport';
 import {useEffect,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
-import {ArrowLeft,Shirt,Plus,Search,Pencil,X,Heart,Upload,Layers} from 'lucide-react';
+import {ArrowLeft,Shirt,Plus,Search,Pencil,X,Heart,Upload,Layers,SlidersHorizontal,ChevronDown} from 'lucide-react';
 import './closet.css';
 const categories=['Tops','Bottoms','Dresses & One-pieces','Outerwear','Shoes','Bags','Accessories','Other'];
 type Item={id:string;name:string;category:string;subcategory:string;brand:string;size:string;primary_color:string;notes:string;material?:string;pattern?:string;storage_location?:string;colors?:string;seasons?:string;occasions?:string;aesthetics?:string;favorite?:number};
@@ -13,6 +13,9 @@ export function ClosetHome(){
  function open(item:Item){setPhoto(null);setRemovePhoto(false);setEdit(item);}
  const [importOpen,setImportOpen]=useState(false);
  const [tab,setTab]=useState<'closet'|'outfits'>('closet');
+ const [filtersOpen,setFiltersOpen]=useState(false);
+ const activeFilters=Number(category!=='all')+Number(!!filter)+Number(sort!=='recent')+Number(favorites);
+ function resetFilters(){setCategory('all');setFilter('');setSort('recent');setFavorites(false);}
  const dialog=useRef<HTMLDialogElement>(null);
  async function load(){setLoading(true);setError('');try{const r=await fetch('/api/closet/items',{cache:'no-store'});if(!r.ok)throw Error();setItems((await r.json()).items.map((i:Item)=>{for(const k of ['colors','seasons','occasions','aesthetics'] as const){try{i[k]=JSON.parse(i[k]||'[]').join(', ');}catch{i[k]='';}}return i;}));}catch{setError('Unable to load closet. Please retry.');}finally{setLoading(false);}}
  useEffect(()=>{void load();},[]);
@@ -34,11 +37,11 @@ export function ClosetHome(){
  <label>Notes<textarea maxLength={4000} value={edit.notes??''} onChange={e=>setEdit({...edit,notes:e.target.value})}/></label>
  <div className="library-actions library-form-actions"><button className="library-save" disabled={busy}>Save</button><button className="library-cancel" type="button" disabled={busy} onClick={()=>{setEdit(null);setError('');}}>Cancel</button>{edit.id&&<button className="library-delete" type="button" disabled={busy} onClick={()=>dialog.current?.showModal()}>Delete</button>}</div>
  <dialog ref={dialog} className="library-delete-dialog" onCancel={e=>{if(busy)e.preventDefault();}}><h3>Delete this item?</h3><p>Remove {edit.name} permanently?</p>{error&&<p role="alert">{error}</p>}<div className="library-actions library-form-actions"><button type="button" className="library-cancel" disabled={busy} onClick={()=>dialog.current?.close()}>Cancel</button><button type="button" className="library-delete" disabled={busy} onClick={()=>void save(true)}>Delete item</button></div></dialog>
- </form>:<><div className="library-search-field"><Search size={18}/><input type="search" aria-label="Search closet" placeholder="Search clothes…" value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button aria-label="Clear search" onClick={()=>setQuery('')}><X size={16}/></button>}</div>
- <div className="library-filters"><label>Category<select value={category} onChange={e=>setCategory(e.target.value)}><option value="all">All categories</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label></div>
- <div className="library-filters"><label>Color, season, occasion or aesthetic<input value={filter} onChange={e=>setFilter(e.target.value)}/></label><label>Sort<select value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">Recently updated</option><option value="name">Name</option></select></label><label>Favorites only<input type="checkbox" checked={favorites} onChange={e=>setFavorites(e.target.checked)}/></label></div>
+ </form>:<><div className="closet-search-row"><div className="library-search-field"><Search size={18}/><input type="search" aria-label="Search closet" placeholder="Search clothes…" value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button aria-label="Clear search" onClick={()=>setQuery('')}><X size={16}/></button>}</div><button type="button" className="closet-filter-toggle" aria-expanded={filtersOpen} aria-controls="closet-filters" onClick={()=>setFiltersOpen(v=>!v)}><SlidersHorizontal size={18}/> Filters{activeFilters>0&&<span> ({activeFilters})</span>}<ChevronDown size={16}/></button></div>
+ {filtersOpen&&<div id="closet-filters" className="closet-filter-panel card"><label>Category<select value={category} onChange={e=>setCategory(e.target.value)}><option value="all">All categories</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label><label>Color, season, occasion or aesthetic<input placeholder="e.g. Blue, summer" value={filter} onChange={e=>setFilter(e.target.value)}/></label><label>Sort<select value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">Recently updated</option><option value="name">Name</option></select></label><label className="closet-favorite-filter"><input type="checkbox" checked={favorites} onChange={e=>setFavorites(e.target.checked)}/>Favorites only</label><button type="button" className="closet-clear-filters" onClick={resetFilters}>Clear filters</button></div>}
+ {!loading&&!error&&<p className="closet-result-count">{visible.length} {visible.length===1?"item":"items"}{activeFilters>0&&<button type="button" onClick={resetFilters}>Clear filters</button>}</p>}
  {loading?<p role="status">Loading closet…</p>:error?null:!visible.length?<section className="card library-empty"><Shirt size={32}/><p>{items.length?'No matching clothes.':'Your closet is waiting for its first piece.'}</p><button onClick={()=>open(blank())}>Add clothing</button></section>:<div className="library-grid closet-grid">{visible.map(i=><article className="card closet-item" key={i.id}><button className="library-book-open" onClick={()=>open(i)}><div className="library-cover"><Shirt size={32}/><img key={revision} src={"/api/closet/items/"+i.id+"/photo?v="+revision} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display="none";}}/></div><strong>{i.name} {i.favorite===1&&<Heart size={14} fill="currentColor"/>}</strong><small>{i.category} · {i.primary_color||'Color not set'}</small><span><Pencil size={14}/> Edit</span></button></article>)}</div>}
- <nav className="library-nav" aria-label="Closet navigation"><button aria-current="page" onClick={()=>{setQuery('');setCategory('all');}}><Shirt size={20}/>Closet</button><button onClick={()=>setTab('outfits')}><Layers size={20}/>Outfits</button></nav></>}
+ <nav className="library-nav" aria-label="Closet navigation"><button aria-current="page" onClick={()=>{setQuery('');resetFilters();}}><Shirt size={20}/>Closet</button><button onClick={()=>setTab('outfits')}><Layers size={20}/>Outfits</button></nav></>}
  </>}
  </main>;
 }
