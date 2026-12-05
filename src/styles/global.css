@@ -788,3 +788,14 @@ main.shell.planner-shell.bills-shell .bills-summary,main.shell.planner-shell.bil
 .journals-home .journals-welcome:before{background:#d9b66c99;}
 .journals-home .journals-welcome h1{color:#80633e;}
 .journals-home .journals-welcome small,.journals-home .journals-welcome p{color:#947044;}
+
+/* Pale vanilla dots and matching finance stationery. */
+.journals-home .journals-hero{background-color:#fff8df;background-image:radial-gradient(circle,#e7d6a980 1.5px,transparent 1.8px);border-color:#eee1bc;}
+.journals-home .journals-welcome:before{background:#e7d6a9aa;}
+.finance-journal-hero{position:relative;overflow:hidden;text-align:center;padding:24px 18px 26px;margin:12px 0;border:1px solid #d1e0cb;border-radius:20px;background:repeating-linear-gradient(90deg,#edf5e8 0 12px,#e0edda 12px 24px);color:#55765a;}
+.finance-journal-paper{position:relative;background:#fffdf5;border:1px solid #cbdcc5;box-shadow:0 3px 8px #55765a15;transform:rotate(-1.5deg);padding:24px 12px 28px;margin:5px 4px;}
+.finance-journal-paper:before{content:"";position:absolute;top:-9px;left:50%;width:72px;height:18px;background:#a9c4a599;transform:translateX(-50%) rotate(4deg);}
+.finance-journal-paper h1{font:italic 500 clamp(1.9rem,6vw,3rem) Georgia,serif;color:#55765a;margin:10px 0;}
+.finance-journal-paper small{font-size:.75rem;letter-spacing:.22em;color:#65836a;}
+.finance-journal-paper p{font-size:.85rem;color:#65836a;margin:0;}
+.finance-journal-purse{position:absolute;right:12px;bottom:5px;width:58px;height:auto;transform:rotate(9deg);pointer-events:none;}
