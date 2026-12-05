@@ -808,3 +808,5 @@ main.shell.planner-shell.bills-shell .bills-summary,main.shell.planner-shell.bil
 .journal-compact .library-hero-book{width:36px;}
 .finance-export-trigger{display:flex;align-items:center;justify-content:flex-end;}
 .finance-export-trigger button{display:grid;place-items:center;padding:6px;background:transparent;border:0;color:inherit;}
+
+.finance-export-trigger{display:inline-flex;flex:0 0 auto;align-items:center;}.finance-export-trigger button{min-width:32px;min-height:32px;width:auto;}.finance-export-panel{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(90vw,480px);max-height:80dvh;overflow:auto;z-index:100;background:#fffdf9;box-shadow:0 0 0 100vmax #39233255,0 8px 30px #39233233;box-sizing:border-box;}
