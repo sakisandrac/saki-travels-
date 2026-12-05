@@ -9,6 +9,14 @@ const swatches:Record<string,string>={Black:'#222',White:'#fff',Cream:'#f5ecd9',
 const groups={colors:Object.keys(swatches),seasons:['Spring','Summer','Fall','Winter','All seasons'],occasions:['Casual','Work','Brunch','Date night','Party','Formal','Vacation','Beach','Wedding'],aesthetics:['Girly','Chic','Preppy','Minimalist','Streetwear','Romantic','Coquette']};
 type Facets=Record<keyof typeof groups,string[]>;
 const emptyFacets=():Facets=>({colors:[],seasons:[],occasions:[],aesthetics:[]});
+const typeSuggestions:Record<string,string[]>={Tops:['T-shirt','Tank top','Long sleeve top','Blouse','Sweater','Cardigan','Sweatshirt','Rugby shirt','Crop top'],Bottoms:['Jeans','Trousers','Shorts','Skirt','Pleated skirt','Leggings'], 'Dresses & One-pieces':['Mini dress','Midi dress','Maxi dress','Jumpsuit','Romper'],Outerwear:['Jacket','Coat','Blazer','Puffer'],Shoes:['Sneakers','Boots','Ankle boots','Knee-high boots','Heels','Flats','Sandals'],Bags:['Shoulder bag','Crossbody','Tote','Backpack'],Accessories:['Jewelry','Belt','Hat','Scarf','Sunglasses']};
+function ClothingOption({label,value,options,onChange,searchable=false}:{label:string;value:string;options:string[];onChange:(v:string)=>void;searchable?:boolean}){
+ const [open,setOpen]=useState(false),[query,setQuery]=useState('');
+ const choices=[...new Map([value,...options].map(v=>v.trim()).filter(Boolean).map(v=>[v.toLowerCase(),v])).values()].sort((a,b)=>a.localeCompare(b));
+ const filtered=choices.filter(v=>v.toLowerCase().includes(query.trim().toLowerCase()));
+ function choose(v:string){onChange(v);setOpen(false);setQuery('');}
+ return <div className="closet-option-field"><label>{label}<button type="button" className="closet-filter-toggle" style={{width:'100%',justifyContent:'space-between'}} aria-expanded={open} onClick={()=>{setOpen(v=>!v);setQuery('');}}>{value||'Select '+label.toLowerCase()}<ChevronDown size={16}/></button></label>{open&&<div className="card" style={{display:'grid',gap:8}}><input aria-label={searchable?'Search brands':'Find or add type'} placeholder={searchable?'Search or add brand…':'Find or add type…'} maxLength={200} value={query} onChange={e=>setQuery(e.target.value)}/><div style={{display:'grid',gap:4,maxHeight:200,overflowY:'auto'}}>{filtered.map(v=><button type="button" key={v} aria-pressed={value===v} onClick={()=>choose(v)}>{v}</button>)}</div>{query.trim()&&!choices.some(v=>v.toLowerCase()===query.trim().toLowerCase())&&<button type="button" onClick={()=>choose(query.trim())}>+ Add “{query.trim()}”</button>}<button type="button" onClick={()=>choose('')}>Clear selection</button><button type="button" onClick={()=>setOpen(false)}>Cancel</button></div>}</div>;
+}
 const categories=['Tops','Bottoms','Dresses & One-pieces','Outerwear','Shoes','Bags','Accessories','Other'];
 type Item={person?:string;id:string;name:string;category:string;subcategory:string;brand:string;size:string;primary_color:string;notes:string;material?:string;pattern?:string;storage_location?:string;colors?:string;seasons?:string;occasions?:string;aesthetics?:string;favorite?:number};
 const blank=():Item=>({id:'',name:'',category:'Tops',subcategory:'',brand:'',size:'',primary_color:'',notes:''});
@@ -22,7 +30,7 @@ export function ClosetHome(){
  const [photo,setPhoto]=useState<File|null>(null),[removePhoto,setRemovePhoto]=useState(false),[sort,setSort]=useState('recent'),[facets,setFacets]=useState<Facets>(emptyFacets),[options,setOptions]=useState<Partial<Facets>>({}),[favorites,setFavorites]=useState(false),[revision,setRevision]=useState(0);
  const [outfitSeed,setOutfitSeed]=useState<Item|null>(null);
  const [detail,setDetail]=useState<Item|null>(null);
- function open(item:Item){setPhoto(null);setRemovePhoto(false);setEdit(item);}
+ function open(item:Item){void load();setPhoto(null);setRemovePhoto(false);setEdit(item);}
  const [importOpen,setImportOpen]=useState(false);
  const [tab,setTab]=useState<'closet'|'outfits'|'calendar'>('closet');
  const [filtersOpen,setFiltersOpen]=useState(false);
@@ -57,7 +65,8 @@ export function ClosetHome(){
  {edit.id&&<button type="button" onClick={()=>{setPhoto(null);setRemovePhoto(true);}}> {removePhoto?'Photo will be removed on save':'Remove existing photo'}</button>}
  <label>Belongs to<select value={edit.person||'Saki'} onChange={e=>setEdit({...edit,person:e.target.value})}><option>Saki</option><option>Noah</option></select></label><label>Name<input required maxLength={200} value={edit.name} onChange={e=>setEdit({...edit,name:e.target.value})}/></label>
  <label>Category<select value={edit.category} onChange={e=>setEdit({...edit,category:e.target.value})}>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
- {(['subcategory','brand','size','primary_color'] as const).map(k=><label key={k}>{({subcategory:'Type',brand:'Brand',size:'Size',primary_color:'Color'})[k]}<input maxLength={200} value={edit[k]??''} onChange={e=>setEdit({...edit,[k]:e.target.value})}/></label>)}
+ <ClothingOption label="Type" value={edit.subcategory||''} options={[...(typeSuggestions[edit.category]||[]),...items.filter(i=>i.category===edit.category).map(i=>i.subcategory||'')]} onChange={v=>setEdit({...edit,subcategory:v})}/><ClothingOption label="Brand" searchable value={edit.brand||''} options={items.map(i=>i.brand||'')} onChange={v=>setEdit({...edit,brand:v})}/>
+ {(['size','primary_color'] as const).map(k=><label key={k}>{({size:'Size',primary_color:'Color'})[k]}<input maxLength={200} value={edit[k]??''} onChange={e=>setEdit({...edit,[k]:e.target.value})}/></label>)}
  <label><span>Favorite</span><input type="checkbox" checked={edit.favorite===1} onChange={e=>setEdit({...edit,favorite:e.target.checked?1:0})}/></label>
  <details><summary>More clothing details</summary>{(['material','pattern','storage_location','colors','seasons','occasions','aesthetics'] as const).map(k=><label key={k}>{k.replaceAll('_',' ')}<input value={edit[k]||''} placeholder={['colors','seasons','occasions','aesthetics'].includes(k)?'Separate with commas':undefined} onChange={e=>setEdit({...edit,[k]:e.target.value})}/></label>)}</details>
  <label>Notes<textarea maxLength={4000} value={edit.notes??''} onChange={e=>setEdit({...edit,notes:e.target.value})}/></label>
