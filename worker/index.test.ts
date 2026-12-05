@@ -15,14 +15,28 @@ describe('API authentication', () => {
     expect(response.headers.get('Cache-Control')).toBe('no-store');
     expect(await response.json()).toEqual({subject:'id',email:'family@example.test'});
   });
-  it('allows planner only for the configured verified owner', async () => {
+  it('allows planner and finance for the configured verified owner', async () => {
     const handler=createHandler(async()=>({subject:'id',email:'owner@example.test'}));
     expect((await handler(request('/api/planner/access'),env)).status).toBe(404);
     expect((await handler(request('/api/planner/access'),{...env,PLANNER_OWNER_EMAIL:'other@example.test'})).status).toBe(404);
     const response=await handler(request('/api/planner/access'),{...env,PLANNER_OWNER_EMAIL:'owner@example.test'});
     expect(response.status).toBe(200);
     expect(response.headers.get('Cache-Control')).toBe('no-store');
-    expect(await response.json()).toEqual({allowed:true});
+    expect(await response.json()).toEqual({allowed:true,financeAllowed:true});
+  });
+  it('allows explicitly authorized household accounts into the shared closet but not finance or library',async()=>{
+    const handler=createHandler(async()=>({subject:'household-id',email:'family@example.test'}));
+    const config={...env,PLANNER_OWNER_EMAIL:'owner@example.test',HOUSEHOLD_CLOSET_EMAILS:' other@example.test, FAMILY@example.test '};
+    const response=await handler(request('/api/planner/access'),config);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({allowed:true,financeAllowed:false});
+    expect((await handler(request('/api/closet/items'),config)).status).toBe(503);
+    expect((await handler(request('/api/finance/bills'),config)).status).toBe(404);
+    expect((await handler(request('/api/library/overview'),config)).status).toBe(404);
+    const guest=createHandler(async()=>({subject:'guest-id',email:'guest@example.test'}));
+    expect((await guest(request('/api/planner/access'),config)).status).toBe(404);
+    expect((await guest(request('/api/closet/items'),config)).status).toBe(404);
+    expect((await handler(request('/api/planner/access'),{...config,PLANNER_OWNER_EMAIL:''})).status).toBe(404);
   });
   it('denies finance routes to nonowners before database access',async()=>{
     const handler=createHandler(async()=>({subject:'id',email:'other@example.test'}));
