@@ -1,0 +1,2 @@
+import {SlidersHorizontal,ChevronDown} from 'lucide-react';
+export function FinanceFilterButton({open,count,controls,onToggle}:{open:boolean;count:number;controls:string;onToggle:()=>void}){return <button type="button" aria-expanded={open} aria-controls={controls} onClick={onToggle} style={{display:'inline-flex',alignItems:'center',gap:6,padding:'6px 10px',minHeight:36,width:'auto'}}><SlidersHorizontal size={16}/> Filters{count>0?' ('+count+')':''}<ChevronDown size={14} style={{transform:open?'rotate(180deg)':undefined}}/></button>}
