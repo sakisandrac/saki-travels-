@@ -702,3 +702,12 @@ main.shell.planner-shell.bills-shell .bills-summary-item small,main.shell.planne
 main.shell.planner-shell.bills-shell .bills-summary-item strong,main.shell.planner-shell.bills-shell .finance-metric strong{font-size:clamp(.72rem,2.8vw,1rem);line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 main.shell.planner-shell.bills-shell .finance-page-actions{margin:0}
 main.shell.planner-shell.bills-shell .finance-shared-header .bills-month{min-height:36px}
+
+/* Explicit spacing also works when the page shell is not flex/grid. */
+main.shell.planner-shell.bills-shell .bills-summary,main.shell.planner-shell.bills-shell .finance-metrics{margin-block-end:16px}
+.finance-installment-heading{display:flex;align-items:center;gap:6px;margin-bottom:8px;position:relative}
+.finance-heading-info{position:relative;color:inherit}
+.finance-heading-info summary{display:flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;cursor:pointer;list-style:none}
+.finance-heading-info summary::-webkit-details-marker{display:none}
+.finance-heading-info summary:focus-visible{outline:2px solid currentColor;border-radius:6px}
+.finance-heading-info p{position:absolute;z-index:5;top:100%;left:0;width:min(220px,45vw);padding:10px;margin:0;background:var(--surface,#fff);border:1px solid var(--border,#ead0dc);border-radius:10px;box-shadow:0 4px 12px #543c4920;font-size:.8rem;line-height:1.4}
