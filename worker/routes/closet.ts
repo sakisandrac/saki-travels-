@@ -1,9 +1,11 @@
+import {closetOutfits} from './closetOutfits';
 import type {Database} from '../db/types';
 import {json} from '../http';
 export interface ClosetBucket {put(key:string,value:ArrayBuffer,httpMetadata?:{httpMetadata:{contentType:string}}):Promise<unknown>;get(key:string):Promise<{body:ReadableStream;httpMetadata?:{contentType?:string}}|null>;delete(key:string):Promise<void>}
 const fields=['name','category','subcategory','brand','size','primary_color','notes','material','pattern','storage_location','colors','seasons','occasions','aesthetics'] as const;
 export async function closetRoutes(request:Request,db:Database,owner:string,bucket?:ClosetBucket):Promise<Response>{
  const url=new URL(request.url);
+ if(url.pathname.startsWith('/api/closet/outfits'))return closetOutfits(request,db,owner);
  const photo=/^\/api\/closet\/items\/([a-zA-Z0-9-]+)\/photo$/.exec(url.pathname);
  if(photo){
  if(!bucket)return json({error:'Image storage unavailable'},503);
