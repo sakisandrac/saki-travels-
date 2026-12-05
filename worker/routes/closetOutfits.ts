@@ -9,10 +9,10 @@ export async function closetOutfits(request:Request,db:Database,owner:string){
  if(id&&request.method==='DELETE'){await q('DELETE FROM closet_outfits WHERE owner_email=? AND id=?',owner,id).all();return json({ok:true});}
  if(!(id&&request.method==='PUT')&&!(!id&&request.method==='POST'))return json({error:'Method not allowed'},405);
  let raw:Record<string,unknown>;try{raw=await request.json();}catch{return json({error:'Invalid JSON'},400);}
- if(!raw||typeof raw.name!=='string'||!raw.name.trim()||raw.name.length>200||!Array.isArray(raw.pieces)||!raw.pieces.length||raw.pieces.length>40)return json({error:'Invalid outfit'},400);
+ if(!raw||(raw.name!=null&&(typeof raw.name!=='string'||raw.name.length>200))||!Array.isArray(raw.pieces)||!raw.pieces.length||raw.pieces.length>40)return json({error:'Invalid outfit'},400);
  const owned=await q('SELECT id FROM closet_items WHERE owner_email=?',owner).all<{id:string}>(),ids=new Set(owned.results.map(r=>r.id)),seen=new Set<string>();
  const pieces=[];for(const p of raw.pieces){if(!p||typeof p.id!=='string'||!ids.has(p.id)||seen.has(p.id))return json({error:'Invalid clothing piece'},400);seen.add(p.id);const clamp=(v:unknown,min:number,max:number,fallback:number)=>typeof v==='number'&&Number.isFinite(v)?Math.max(min,Math.min(max,v)):fallback;pieces.push({id:p.id,x:clamp(p.x,0,100,50),y:clamp(p.y,0,100,50),scale:clamp(p.scale,0.3,2,1),rotation:clamp(p.rotation,-180,180,0)});}
  const details=JSON.stringify({pieces,visual:raw.visual===true,favorite:raw.favorite===true,kind:raw.kind==='set'?'set':'outfit',...Object.fromEntries(['seasons','occasions','aesthetics','notes'].map(k=>[k,typeof raw[k]==='string'?(raw[k] as string).slice(0,4000):'']))});
- if(id){const result=await q('UPDATE closet_outfits SET name=?,details=?,updated_at=CURRENT_TIMESTAMP WHERE owner_email=? AND id=? RETURNING id',raw.name.trim(),details,owner,id).all();return result.results.length?json({ok:true}):json({error:'Not found'},404);}
- const newId=crypto.randomUUID();await q('INSERT INTO closet_outfits(id,owner_email,name,details) VALUES(?,?,?,?)',newId,owner,raw.name.trim(),details).all();return json({id:newId},201);
+ if(id){const result=await q('UPDATE closet_outfits SET name=?,details=?,updated_at=CURRENT_TIMESTAMP WHERE owner_email=? AND id=? RETURNING id',(typeof raw.name==='string'?raw.name.trim():''),details,owner,id).all();return result.results.length?json({ok:true}):json({error:'Not found'},404);}
+ const newId=crypto.randomUUID();await q('INSERT INTO closet_outfits(id,owner_email,name,details) VALUES(?,?,?,?)',newId,owner,(typeof raw.name==='string'?raw.name.trim():''),details).all();return json({id:newId},201);
 }
