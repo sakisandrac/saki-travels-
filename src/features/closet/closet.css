@@ -94,3 +94,6 @@ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[ari
 .closet-shell .closet-grid .closet-card-actions{gap:2px;flex-wrap:nowrap}
 .closet-shell .closet-grid .closet-card-actions small{font-size:.62rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .closet-shell .closet-grid .closet-card-actions button{padding:3px 4px;min-height:30px;font-size:.65rem;flex-shrink:0}
+
+/* Keep import progress with the bottom actions, clear of the top status area. */
+.closet-import .closet-import-summary{position:static;z-index:auto}.closet-import .closet-import-footer{display:grid;gap:8px;z-index:3}.closet-import .closet-import-footer .library-form-actions{position:static;margin:0}.closet-import .closet-import-active{padding:8px 12px;gap:4px;font-size:.875rem}
