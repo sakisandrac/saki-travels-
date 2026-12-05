@@ -1,3 +1,4 @@
+import {financeExport} from './routes/financeExport';
 import {financeAccountRoutes} from './routes/financeAccounts';
 import {incomeRoutes} from './routes/income';
 import {billRoutes} from './routes/bills';
@@ -33,7 +34,7 @@ export function createHandler(verify: Authenticate = authenticate) {
     if (path.startsWith('/api/finance/')) {
       if (!env.PLANNER_OWNER_EMAIL?.trim() || identity.email !== env.PLANNER_OWNER_EMAIL.trim().toLowerCase()) return json({error:'Not found'},404);
       if (!env.FINANCE_DB) return json({error:'Finance database unavailable'},503);
-      try { return await (path==='/api/finance/income'||path.startsWith('/api/finance/income/')?incomeRoutes:path==='/api/finance/accounts'||path.startsWith('/api/finance/accounts/')?financeAccountRoutes:billRoutes)(request,env.FINANCE_DB,identity.subject); }
+      try { return await (path==='/api/finance/export'?financeExport:path==='/api/finance/income'||path.startsWith('/api/finance/income/')?incomeRoutes:path==='/api/finance/accounts'||path.startsWith('/api/finance/accounts/')?financeAccountRoutes:billRoutes)(request,env.FINANCE_DB,identity.subject); }
       catch { return json({error:'Finance database unavailable'},503); }
     }
     if (path === '/api/me') {
