@@ -1,7 +1,8 @@
+import {ClosetOutfits} from './ClosetOutfits';
 import {ClosetImport} from './ClosetImport';
 import {useEffect,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
-import {ArrowLeft,Shirt,Plus,Search,Pencil,X,Heart,Upload} from 'lucide-react';
+import {ArrowLeft,Shirt,Plus,Search,Pencil,X,Heart,Upload,Layers} from 'lucide-react';
 import './closet.css';
 const categories=['Tops','Bottoms','Dresses & One-pieces','Outerwear','Shoes','Bags','Accessories','Other'];
 type Item={id:string;name:string;category:string;subcategory:string;brand:string;size:string;primary_color:string;notes:string;material?:string;pattern?:string;storage_location?:string;colors?:string;seasons?:string;occasions?:string;aesthetics?:string;favorite?:number};
@@ -11,6 +12,7 @@ export function ClosetHome(){
  const [photo,setPhoto]=useState<File|null>(null),[removePhoto,setRemovePhoto]=useState(false),[sort,setSort]=useState('recent'),[filter,setFilter]=useState(''),[favorites,setFavorites]=useState(false),[revision,setRevision]=useState(0);
  function open(item:Item){setPhoto(null);setRemovePhoto(false);setEdit(item);}
  const [importOpen,setImportOpen]=useState(false);
+ const [tab,setTab]=useState<'closet'|'outfits'>('closet');
  const dialog=useRef<HTMLDialogElement>(null);
  async function load(){setLoading(true);setError('');try{const r=await fetch('/api/closet/items',{cache:'no-store'});if(!r.ok)throw Error();setItems((await r.json()).items.map((i:Item)=>{for(const k of ['colors','seasons','occasions','aesthetics'] as const){try{i[k]=JSON.parse(i[k]||'[]').join(', ');}catch{i[k]='';}}return i;}));}catch{setError('Unable to load closet. Please retry.');}finally{setLoading(false);}}
  useEffect(()=>{void load();},[]);
@@ -18,7 +20,7 @@ export function ClosetHome(){
  const visible=items.filter(i=>(category==='all'||i.category===category)&&[i.name,i.brand,i.primary_color,i.subcategory].join(' ').toLowerCase().includes(query.toLowerCase())&&(!favorites||i.favorite===1)&&[i.primary_color,i.colors,i.seasons,i.occasions,i.aesthetics].join(' ').toLowerCase().includes(filter.toLowerCase())).sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):0);
  return <main className="shell planner-shell library-shell closet-shell">
  <section className={edit||importOpen?"library-hero journal-compact":"library-hero"}><div className="library-hero-paper">{!edit&&!importOpen&&<small>MY LITTLE</small>}<h1>{importOpen?'Import clothing':edit?(edit.id?'Edit item':'Add item'):'closet diaries'}</h1>{!edit&&!importOpen&&<p>little looks, lovely days ♡</p>}</div><Shirt className="library-hero-book" size={36}/></section>
- {importOpen?<ClosetImport existing={items} onClose={()=>setImportOpen(false)} onImported={async()=>{setRevision(v=>v+1);await load();}}/>:<><div className="library-toolbar">{edit?<button className="library-inline-back" aria-label="Back to closet" disabled={busy} onClick={()=>{setEdit(null);setError('');}}><ArrowLeft size={20}/></button>:<Link className="library-inline-back" to="/planner" aria-label="My little life"><ArrowLeft size={20}/></Link>}<h2>{edit?'Item details':'My closet'}</h2>{!edit&&<button aria-label="Import clothing" disabled={loading||!!error} onClick={()=>setImportOpen(true)}><Upload size={20}/></button>}{!edit&&<button aria-label="Add clothing" onClick={()=>open(blank())}><Plus size={20}/></button>}</div>
+ {tab==='outfits'?<><Link className="library-inline-back" to="/planner" aria-label="My little life"><ArrowLeft size={20}/></Link><ClosetOutfits items={items}/><nav className="library-nav" aria-label="Closet navigation"><button onClick={()=>setTab('closet')}><Shirt size={20}/>Closet</button><button aria-current="page"><Layers size={20}/>Outfits</button></nav></>:importOpen?<ClosetImport existing={items} onClose={()=>setImportOpen(false)} onImported={async()=>{setRevision(v=>v+1);await load();}}/>:<><div className="library-toolbar">{edit?<button className="library-inline-back" aria-label="Back to closet" disabled={busy} onClick={()=>{setEdit(null);setError('');}}><ArrowLeft size={20}/></button>:<Link className="library-inline-back" to="/planner" aria-label="My little life"><ArrowLeft size={20}/></Link>}<h2>{edit?'Item details':'My closet'}</h2>{!edit&&<button aria-label="Import clothing" disabled={loading||!!error} onClick={()=>setImportOpen(true)}><Upload size={20}/></button>}{!edit&&<button aria-label="Add clothing" onClick={()=>open(blank())}><Plus size={20}/></button>}</div>
  {error&&<section className="card" role="alert">{error}{!edit&&<button onClick={()=>void load()}>Retry</button>}</section>}
  {edit?<form className="card library-form" onSubmit={e=>{e.preventDefault();void save();}}>
  <label>Clothing photo<input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{const file=e.target.files?.[0];if(file&&file.size>8*1024*1024){setError('Choose an image under 8 MB.');return;}setPhoto(file||null);setRemovePhoto(false);}}/></label>
@@ -36,7 +38,7 @@ export function ClosetHome(){
  <div className="library-filters"><label>Category<select value={category} onChange={e=>setCategory(e.target.value)}><option value="all">All categories</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label></div>
  <div className="library-filters"><label>Color, season, occasion or aesthetic<input value={filter} onChange={e=>setFilter(e.target.value)}/></label><label>Sort<select value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">Recently updated</option><option value="name">Name</option></select></label><label>Favorites only<input type="checkbox" checked={favorites} onChange={e=>setFavorites(e.target.checked)}/></label></div>
  {loading?<p role="status">Loading closet…</p>:error?null:!visible.length?<section className="card library-empty"><Shirt size={32}/><p>{items.length?'No matching clothes.':'Your closet is waiting for its first piece.'}</p><button onClick={()=>open(blank())}>Add clothing</button></section>:<div className="library-grid closet-grid">{visible.map(i=><article className="card closet-item" key={i.id}><button className="library-book-open" onClick={()=>open(i)}><div className="library-cover"><Shirt size={32}/><img key={revision} src={"/api/closet/items/"+i.id+"/photo?v="+revision} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display="none";}}/></div><strong>{i.name} {i.favorite===1&&<Heart size={14} fill="currentColor"/>}</strong><small>{i.category} · {i.primary_color||'Color not set'}</small><span><Pencil size={14}/> Edit</span></button></article>)}</div>}
- <nav className="library-nav" aria-label="Closet navigation"><button aria-current="page" onClick={()=>{setQuery('');setCategory('all');}}><Shirt size={20}/>Closet</button></nav></>}
+ <nav className="library-nav" aria-label="Closet navigation"><button aria-current="page" onClick={()=>{setQuery('');setCategory('all');}}><Shirt size={20}/>Closet</button><button onClick={()=>setTab('outfits')}><Layers size={20}/>Outfits</button></nav></>}
  </>}
  </main>;
 }
