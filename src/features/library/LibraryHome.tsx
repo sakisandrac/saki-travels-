@@ -16,7 +16,7 @@ export function LibraryHome(){
  const counts=(status:string)=>books.filter(b=>b.status===status).length;
  const go=(t:string)=>{setTab(t);setFilter('all');setFormat('all');setQuery('');};
  return <main className="shell planner-shell library-shell"><Link to="/planner" className="planner-text-back"><ArrowLeft size={18}/> My little life</Link>
- <section className="library-hero"><small>✧ THE READING ROOM ✧</small><h1>My Library ♡</h1><p>Between the pages, I belong.</p></section>
+ <section className="library-hero"><div className="library-hero-paper"><small>MY LITTLE</small><h1>reading diaries</h1><p>one more chapter ♡</p></div><svg className="library-hero-book" viewBox="0 0 80 64" aria-hidden="true"><path d="M8 10Q25 4 40 15Q55 4 72 10V49Q55 43 40 54Q25 43 8 49Z" fill="#fffaf1" stroke="#9670a9" strokeWidth="2"/><path d="M40 15V54M15 20Q26 17 34 23M15 29Q26 26 34 32M46 23Q56 17 65 20M46 32Q56 26 65 29" fill="none" stroke="#b99ac9" strokeWidth="2" strokeLinecap="round"/><path d="M52 9V38L58 33L64 38V8" fill="#d9b9e5" stroke="#9670a9" strokeWidth="1.5"/></svg></section>
  {error&&<div role="alert" className="card">{error}{!edit&&<button onClick={()=>void load()}>Retry</button>}</div>}
  {edit?<form className="card library-form" onSubmit={e=>{e.preventDefault();void save();}}><h2>{edit.id?'Edit book':'Add book'}</h2>
  {(['title','author','series','volume','isbn','cover_url'] as const).map(k=><label key={k}>{({title:'Title',author:'Author',series:'Series',volume:'Volume',isbn:'ISBN',cover_url:'Cover image HTTPS URL'})[k]}<input required={k==='title'} value={edit[k]??''} onChange={e=>change(k,e.target.value)}/></label>)}
