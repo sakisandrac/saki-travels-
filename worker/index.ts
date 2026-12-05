@@ -20,7 +20,7 @@ import { authenticate, type AccessConfig, type Authenticate } from './auth/acces
 import { json } from './http';
 import type { Database } from './db/types';
 import { tripRoutes } from './routes/trips';
-type Env = AccessConfig & { PLANNER_OWNER_EMAIL?: string; DB?: Database; FINANCE_DB?: Database; LIBRARY_DB?: Database; CLOSET_DB?: Database; CLOSET_IMAGES?: ClosetBucket; DOCUMENTS?: DocumentBucket; GEOAPIFY_API_KEY?: string; ASSETS: { fetch(request: Request): Promise<Response> } };
+type Env = AccessConfig & { PLANNER_OWNER_EMAIL?: string; HOUSEHOLD_CLOSET_EMAILS?: string; DB?: Database; FINANCE_DB?: Database; LIBRARY_DB?: Database; CLOSET_DB?: Database; CLOSET_IMAGES?: ClosetBucket; DOCUMENTS?: DocumentBucket; GEOAPIFY_API_KEY?: string; ASSETS: { fetch(request: Request): Promise<Response> } };
 
 export function createHandler(verify: Authenticate = authenticate) {
   return async (request: Request, env: Env): Promise<Response> => {
@@ -29,15 +29,17 @@ export function createHandler(verify: Authenticate = authenticate) {
     if (!env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) return json({ error: 'Authentication not configured' }, 503);
     const identity = await verify(request, env);
     if (!identity) return json({ error: 'Unauthorized' }, 401);
+    const owner = env.PLANNER_OWNER_EMAIL?.trim().toLowerCase();
+    const isOwner = !!owner && identity.email === owner;
+    const closetAllowed = !!owner && (isOwner || (env.HOUSEHOLD_CLOSET_EMAILS ?? '').split(',').map(email=>email.trim().toLowerCase()).filter(Boolean).includes(identity.email));
     if (path === '/api/planner/access') {
       if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
-      const owner = env.PLANNER_OWNER_EMAIL?.trim().toLowerCase();
-      return owner && identity.email === owner ? json({ allowed: true }) : json({ error: 'Not found' }, 404);
+      return closetAllowed ? json({ allowed: true, financeAllowed: isOwner }) : json({ error: 'Not found' }, 404);
     }
     if (path.startsWith('/api/closet/')) {
-      if (!env.PLANNER_OWNER_EMAIL?.trim() || identity.email !== env.PLANNER_OWNER_EMAIL.trim().toLowerCase()) return json({error:'Not found'},404);
+      if (!closetAllowed || !owner) return json({error:'Not found'},404);
       if (!env.CLOSET_DB) return json({error:'Closet database unavailable'},503);
-      try { const trip=new URL(request.url).searchParams.get('trip'); if(trip&&path.startsWith('/api/closet/outfits')){if(!env.DB)return json({error:'Database unavailable'},503);const member=await env.DB.prepare("SELECT m.role FROM trip_members m JOIN users u ON u.id=m.user_id JOIN trips t ON t.id=m.trip_id WHERE m.trip_id=? AND u.access_subject=? AND t.deleted_at IS NULL").bind(trip,identity.subject).all<{role:string}>();if(!member.results.length)return json({error:'Not found'},404);if(request.method!=='GET'&&member.results[0].role==='viewer')return json({error:'Forbidden'},403);return await closetOutfits(request,env.CLOSET_DB,identity.email,trip);} return await closetRoutes(request,env.CLOSET_DB,identity.email,env.CLOSET_IMAGES); } catch { return json({error:'Closet database unavailable'},503); }
+      try { const trip=new URL(request.url).searchParams.get('trip'); if(trip&&path.startsWith('/api/closet/outfits')){if(!env.DB)return json({error:'Database unavailable'},503);const member=await env.DB.prepare("SELECT m.role FROM trip_members m JOIN users u ON u.id=m.user_id JOIN trips t ON t.id=m.trip_id WHERE m.trip_id=? AND u.access_subject=? AND t.deleted_at IS NULL").bind(trip,identity.subject).all<{role:string}>();if(!member.results.length)return json({error:'Not found'},404);if(request.method!=='GET'&&member.results[0].role==='viewer')return json({error:'Forbidden'},403);return await closetOutfits(request,env.CLOSET_DB,owner,trip);} return await closetRoutes(request,env.CLOSET_DB,owner,env.CLOSET_IMAGES); } catch { return json({error:'Closet database unavailable'},503); }
     }
     if (path.startsWith('/api/library/')) {
       if (!env.PLANNER_OWNER_EMAIL?.trim() || identity.email !== env.PLANNER_OWNER_EMAIL.trim().toLowerCase()) return json({error:'Not found'},404);
