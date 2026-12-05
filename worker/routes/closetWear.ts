@@ -17,6 +17,7 @@ export async function closetWear(request:Request,db:Database,owner:string){
  const owned=await q('SELECT id,name FROM closet_items WHERE owner_email=?',owner).all<Piece>();const byId=new Map(owned.results.map(p=>[p.id,p]));let name='',outfit='',pieces:Piece[]=[];
  if(typeof raw.outfitId==='string'&&raw.outfitId){const r=await q('SELECT id,name,details FROM closet_outfits WHERE owner_email=? AND id=?',owner,raw.outfitId).all<{id:string;name:string;details:string}>();const o=r.results[0];if(!o)return json({error:'Outfit not found'},404);name=o.name;outfit=o.id;pieces=(JSON.parse(o.details).pieces as Piece[]).map(p=>byId.get(p.id)).filter((p):p is Piece=>!!p);}
  else if(typeof raw.itemId==='string'){const p=byId.get(raw.itemId);if(p){name=p.name;pieces=[p];}}
+ if(outfit&&!name.trim())name=pieces.map(p=>p.name).join(' + ');
  if(!pieces.length)return json({error:'Choose clothing'},400);
  const newId=crypto.randomUUID();await q('INSERT INTO closet_wear(id,owner_email,day,status,name,pieces,outfit_id) VALUES(?,?,?,?,?,?,NULLIF(?,\'\'))',newId,owner,day,status,name,JSON.stringify(pieces),outfit).all();return json({id:newId},201);
 }
