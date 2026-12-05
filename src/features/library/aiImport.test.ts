@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';
+import {parseImport} from './aiImport';
+describe('AI import',()=>{const b={schema_version:1,title:'Example',status:'reading',tags:['romance'],progress:{unit:'chapter',value:3}};it('maps JSON to book',()=>{const v=parseImport(JSON.stringify(b));expect(v.title).toBe('Example');expect(v.personal_json).toBe('{"tags":["romance"]}');});it('rejects invalid inputs',()=>{for(const v of [{...b,rating:6},{...b,cover_url:'javascript:bad'},{...b,tags:[3]},{...b,schema_version:2},{...b,progress:{unit:'percent',value:101}}])expect(()=>parseImport(JSON.stringify(v))).toThrow();});});

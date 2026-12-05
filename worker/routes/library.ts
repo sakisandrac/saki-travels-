@@ -1,11 +1,9 @@
-import {searchMetadata} from './libraryMetadata';
 import type {Database} from '../db/types';
 import {json} from '../http';
 import {validateBook} from '../../src/features/library/bookModel';
 const fields=['title','author','format','status','description','cover_url','isbn','series','volume','favorite','rating','review','progress_json','personal_json'] as const;
 export async function libraryRoutes(request:Request,db:Database,owner:string):Promise<Response>{
  const url=new URL(request.url),path=url.pathname,q=(sql:string,...v:string[])=>db.prepare(sql).bind(...v);
- if(path==='/api/library/search')return searchMetadata(request);
  const collection=path==='/api/library/books',id=/^\/api\/library\/books\/([a-zA-Z0-9-]+)$/.exec(path)?.[1];
  if(!collection&&!id)return json({error:'Not found'},404);
  if(collection&&request.method==='GET')return json({books:(await q('SELECT id,'+fields.join(',')+' FROM library_books WHERE owner_subject=? ORDER BY updated_at DESC',owner).all()).results});
