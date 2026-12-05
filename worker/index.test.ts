@@ -30,7 +30,7 @@ describe('API authentication', () => {
     expect((await handler(request('/api/finance/bills?month=2026-12'),env)).status).toBe(404);
   });
   it('protects library routes and scopes counts to verified subject',async()=>{
-    const bind=vi.fn((..._values:string[])=>({all:async()=>({results:[{status:'reading',count:1}]})}));
+    const bind=vi.fn((..._values:string[])=>({all:async<T>()=>({results:[{status:'reading',count:1}] as unknown as T[]})}));
     const db={prepare:vi.fn(()=>({bind}))};
     const handler=createHandler(async()=>({subject:'owner-id',email:'owner@example.test'}));
     const path='/api/library/overview';
