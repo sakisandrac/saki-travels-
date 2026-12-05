@@ -100,15 +100,17 @@ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[ari
 
 .closet-detail{display:grid;gap:14px;padding:14px}.closet-detail-photo{position:relative;display:grid;place-items:center;height:clamp(180px,42vh,340px);background:#fff;border-radius:12px;overflow:hidden;color:#5489c7}.closet-detail-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:white}.closet-detail-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.closet-detail-title h2{margin:0}.closet-detail-title button{flex:none;color:#345c87;background:#dceafa;border:1px solid #bfd5ee;border-radius:8px;padding:8px}.closet-detail-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}.closet-detail-fields dt{font-size:.8rem;color:#765f69}.closet-detail-fields dd{margin:3px 0 0;overflow-wrap:anywhere}.closet-detail-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.closet-detail-tags span{background:#eaf2fc;color:#345c87;border-radius:12px;padding:4px 8px;font-size:.85rem}
 
-.travel-closet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:10px;margin:12px 0;}
-.travel-closet-tile{min-width:0;display:flex;flex-direction:column;gap:7px;padding:8px;border:1px solid #e8d5de;border-radius:12px;background:var(--surface,#fff);}
-.travel-closet-photo{position:relative;aspect-ratio:1.2;min-height:0;background:#f0f6fd;border-radius:8px;overflow:hidden;}
+.travel-closet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr));gap:7px;margin:8px 0;}
+.travel-closet-tile{min-width:0;display:flex;flex-direction:column;gap:4px;padding:5px;border:1px solid #e8d5de;border-radius:12px;background:var(--surface,#fff);}
+.travel-closet-photo{position:relative;aspect-ratio:1.35;max-height:120px;min-height:0;background:#f0f6fd;border-radius:8px;overflow:hidden;}
 .travel-closet-photo img{width:100%!important;height:100%!important;object-fit:contain!important;}
 .travel-closet-photo .travel-closet-remove{position:absolute;top:4px;right:4px;display:grid;place-items:center;min-width:36px;min-height:36px;padding:5px;border:0;border-radius:8px;background:#fff;color:#a3446c;box-shadow:none;}
-.travel-closet-tile .travel-closet-name{display:flex;align-items:flex-start;gap:6px;font-size:.875rem;line-height:1.3;overflow-wrap:anywhere;flex:1;}
+.travel-closet-tile .travel-closet-name{display:flex;align-items:flex-start;gap:4px;font-size:.75rem;line-height:1.25;overflow-wrap:anywhere;flex:1;}
 .travel-closet-name input{flex-shrink:0;margin:2px 0 0;}
-.travel-closet-tile select{width:100%;min-width:0;font-size:.8rem;padding:6px;min-height:36px;}
-@media(max-width:520px){.travel-closet-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.travel-closet-tile select{width:100%;min-width:0;font-size:.72rem;padding:4px;min-height:32px;}
+.travel-closet-tile>small{font-size:.7rem;line-height:1.2;}
+@media(max-width:520px){.travel-closet-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:340px){.travel-closet-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
 .travel-wardrobe-summary{margin-bottom:12px;}.travel-wardrobe-stat{min-width:0;padding:8px 4px;text-align:center;background:#f0f6fd;border-radius:8px;overflow-wrap:anywhere;}.travel-wardrobe-stat strong{font-size:1.2rem;color:#315d86;}.travel-wardrobe-stat small{font-size:.72rem;line-height:1.2;}.travel-date-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}.travel-date-chips span{background:#f0f6fd;border-radius:6px;padding:5px 8px;font-size:.8rem;white-space:nowrap;}.travel-import-picker{display:grid;gap:8px;margin:12px 0;}.travel-import-picker>.closet-filter-toggle{justify-content:space-between;width:100%;}.travel-import-picker .outfit-look-grid{margin-top:10px;}.travel-import-picker .outfit-look-name{overflow-wrap:anywhere;}
 
