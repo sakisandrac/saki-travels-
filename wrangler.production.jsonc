@@ -29,6 +29,12 @@
       "database_name": "planner-library-db",
       "database_id": "5032025b-403f-4906-a48e-b7f51968d094",
       "migrations_dir": "library-migrations"
+    },
+    {
+      "binding": "CLOSET_DB",
+      "database_name": "saki-closet-db",
+      "database_id": "66f23754-8930-4821-936f-3ff5ea2203cd",
+      "migrations_dir": "closet-migrations"
     }
   ],
   "preview_urls": false,
@@ -36,6 +42,10 @@
     {
       "binding": "DOCUMENTS",
       "bucket_name": "saki-travels-documents"
+    },
+    {
+      "binding": "CLOSET_IMAGES",
+      "bucket_name": "saki-closet-images"
     }
   ],
   "keep_vars": true,
