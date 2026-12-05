@@ -11,3 +11,11 @@
 .closet-shell .closet-item small{color:#345c87}
 main.shell.planner-shell.closet-shell > nav.library-nav{grid-template-columns:1fr;border-color:#bfd5ee}
 main.shell.planner-shell.closet-shell > nav.library-nav button[aria-current=page]{color:#345c87}
+
+.closet-shell.library-shell .library-hero{background:repeating-linear-gradient(90deg,#d5e5f5 0 12px,#e8f1fa 12px 24px)}
+.closet-shell.library-shell .library-hero small,.closet-shell.library-shell .library-hero p{color:#5480a8}
+.closet-shell .library-filters{margin-bottom:14px}
+.closet-shell .library-filters select{border-color:#bfd5ee;background:#f8fbff;color:#345c87;min-height:44px}
+.closet-shell .library-toolbar button:not(.library-inline-back),.closet-shell .library-empty button{background:#dceafa;color:#345c87;border-color:#bfd5ee}
+main.shell.planner-shell.library-shell.closet-shell > nav.library-nav{grid-template-columns:1fr;border-color:#bfd5ee}
+main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[aria-current=page]{color:#345c87;justify-self:center;width:100%}
