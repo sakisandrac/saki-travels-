@@ -1,7 +1,8 @@
-import {ArrowLeft,Plane,Wallet,LockKeyhole,BookOpen,ChevronRight,Sparkles} from 'lucide-react';
+import {ArrowLeft,Shirt,Plane,Wallet,LockKeyhole,BookOpen,ChevronRight,Sparkles} from 'lucide-react';
 import {useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
 const journals=[
+ {to:'/planner/closet',title:'My Closet',description:'Clothes & little looks',Icon:Shirt,tone:'closet',private:true},
  {to:'/trips',title:'Travel',description:'Trips & adventures',Icon:Plane,tone:'travel',private:false},
  {to:'/planner/finances',title:'Finances',description:'Money & monthly plans',Icon:Wallet,tone:'finance',private:true},
  {to:'/planner/library',title:'My Library',description:'Stories & little obsessions',Icon:BookOpen,tone:'library',private:true}
