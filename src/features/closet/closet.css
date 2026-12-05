@@ -19,3 +19,5 @@ main.shell.planner-shell.closet-shell > nav.library-nav button[aria-current=page
 .closet-shell .library-toolbar button:not(.library-inline-back),.closet-shell .library-empty button{background:#dceafa;color:#345c87;border-color:#bfd5ee}
 main.shell.planner-shell.library-shell.closet-shell > nav.library-nav{grid-template-columns:1fr;border-color:#bfd5ee}
 main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[aria-current=page]{color:#345c87;justify-self:center;width:100%}
+
+.closet-shell .library-cover{position:relative}.closet-shell .library-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#edf5fd}.closet-shell details label{margin-top:10px}.closet-shell details summary{cursor:pointer;color:#345c87}.closet-shell .closet-item strong{display:flex;align-items:center;gap:4px}.closet-shell .library-filters input:not([type=checkbox]){width:100%;min-height:44px;box-sizing:border-box}

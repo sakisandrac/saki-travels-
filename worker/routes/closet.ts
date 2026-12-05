@@ -1,18 +1,38 @@
 import type {Database} from '../db/types';
 import {json} from '../http';
-const fields=['name','category','subcategory','brand','size','primary_color','notes'] as const;
-export async function closetRoutes(request:Request,db:Database,owner:string):Promise<Response>{
- const url=new URL(request.url),match=/^\/api\/closet\/items(?:\/([a-zA-Z0-9-]+))?$/.exec(url.pathname);
+export interface ClosetBucket {put(key:string,value:ArrayBuffer,httpMetadata?:{httpMetadata:{contentType:string}}):Promise<unknown>;get(key:string):Promise<{body:ReadableStream;httpMetadata?:{contentType?:string}}|null>;delete(key:string):Promise<void>}
+const fields=['name','category','subcategory','brand','size','primary_color','notes','material','pattern','storage_location','colors','seasons','occasions','aesthetics'] as const;
+export async function closetRoutes(request:Request,db:Database,owner:string,bucket?:ClosetBucket):Promise<Response>{
+ const url=new URL(request.url);
+ const photo=/^\/api\/closet\/items\/([a-zA-Z0-9-]+)\/photo$/.exec(url.pathname);
+ if(photo){
+ if(!bucket)return json({error:'Image storage unavailable'},503);
+ const id=photo[1],found=await db.prepare('SELECT id FROM closet_items WHERE owner_email=? AND id=?').bind(owner,id).all();
+ if(!found.results.length)return json({error:'Not found'},404);
+ const key='closet/'+id;
+ if(request.method==='GET'){const obj=await bucket.get(key);return obj?new Response(obj.body,{headers:{'Content-Type':obj.httpMetadata?.contentType||'application/octet-stream','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}}):json({error:'Not found'},404);}
+ if(request.headers.get('Origin')!==url.origin)return json({error:'Forbidden'},403);
+ if(request.method==='DELETE'){await bucket.delete(key);return json({ok:true});}
+ if(request.method!=='PUT')return json({error:'Method not allowed'},405);
+ const type=request.headers.get('Content-Type')||'';
+ if(!['image/png','image/jpeg','image/webp'].includes(type))return json({error:'Unsupported image'},415);
+ const reader=request.body?.getReader();if(!reader)return json({error:'Missing image'},400);
+ const chunks:Uint8Array[]=[];let length=0;while(true){const {done,value}=await reader.read();if(done)break;length+=value.length;if(length>8*1024*1024){await reader.cancel();return json({error:'Image too large'},413);}chunks.push(value);}
+ const bytes=new Uint8Array(length);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
+ if(!length)return json({error:'Missing image'},400);
+ await bucket.put(key,bytes.buffer,{httpMetadata:{contentType:type}});return json({ok:true});
+ }
+ const match=/^\/api\/closet\/items(?:\/([a-zA-Z0-9-]+))?$/.exec(url.pathname);
  if(!match)return json({error:'Not found'},404);
  const id=match[1],q=(sql:string,...v:string[])=>db.prepare(sql).bind(...v);
- if(!id&&request.method==='GET')return json({items:(await q('SELECT id,'+fields.join(',')+' FROM closet_items WHERE owner_email=? ORDER BY updated_at DESC',owner).all()).results});
+ if(!id&&request.method==='GET')return json({items:(await q('SELECT id,favorite,'+fields.join(',')+' FROM closet_items WHERE owner_email=? ORDER BY updated_at DESC',owner).all()).results});
  if(request.headers.get('Origin')!==url.origin)return json({error:'Forbidden'},403);
- if(id&&request.method==='DELETE'){const r=await q('DELETE FROM closet_items WHERE owner_email=? AND id=? RETURNING id',owner,id).all();return r.results.length?json({ok:true}):json({error:'Not found'},404);}
+ if(id&&request.method==='DELETE'){const existing=await q('SELECT id FROM closet_items WHERE owner_email=? AND id=?',owner,id).all();if(existing.results.length&&bucket)await bucket.delete('closet/'+id);const r=await q('DELETE FROM closet_items WHERE owner_email=? AND id=? RETURNING id',owner,id).all();return r.results.length?json({ok:true}):json({error:'Not found'},404);}
  if(!(!id&&request.method==='POST')&&!(id&&request.method==='PUT'))return json({error:'Method not allowed'},405);
  let raw:unknown;try{raw=await request.json();}catch{return json({error:'Invalid JSON'},400);}
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return json({error:'Invalid item'},400);
- const obj=raw as Record<string,unknown>,values=fields.map(k=>typeof obj[k]==='string'?(obj[k] as string).trim():'');
- if(!values[0]||!values[1]||values.some((v,i)=>v.length>(i===6?4000:200)))return json({error:'Invalid item details'},400);
- if(id){const r=await q('UPDATE closet_items SET '+fields.map(k=>k+'=?').join(',')+',updated_at=CURRENT_TIMESTAMP WHERE owner_email=? AND id=? RETURNING id',...values,owner,id).all();return r.results.length?json({ok:true}):json({error:'Not found'},404);}
- const newId=crypto.randomUUID();await q('INSERT INTO closet_items(id,owner_email,'+fields.join(',')+') VALUES(?,?,'+fields.map(()=>'?').join(',')+')',newId,owner,...values).all();return json({id:newId},201);
+ const obj=raw as Record<string,unknown>,lists=['colors','seasons','occasions','aesthetics'],values=fields.map(k=>lists.includes(k)?JSON.stringify(typeof obj[k]==='string'?(obj[k] as string).split(',').map(v=>v.trim()).filter(Boolean):[]):typeof obj[k]==='string'?(obj[k] as string).trim():'');const favorite=obj.favorite===1?'1':'0';
+ if(!values[0]||!values[1]||values.some((v,i)=>v.length>(i===6||i>=10?4000:200)))return json({error:'Invalid item details'},400);
+ if(id){const r=await q('UPDATE closet_items SET '+fields.map(k=>k+'=?').join(',')+',favorite=?,updated_at=CURRENT_TIMESTAMP WHERE owner_email=? AND id=? RETURNING id',...values,favorite,owner,id).all();return r.results.length?json({ok:true}):json({error:'Not found'},404);}
+ const newId=crypto.randomUUID();await q('INSERT INTO closet_items(id,owner_email,favorite,'+fields.join(',')+') VALUES(?,?,?,'+fields.map(()=>'?').join(',')+')',newId,owner,favorite,...values).all();return json({id:newId},201);
 }
