@@ -17,7 +17,7 @@ import { authenticate, type AccessConfig, type Authenticate } from './auth/acces
 import { json } from './http';
 import type { Database } from './db/types';
 import { tripRoutes } from './routes/trips';
-type Env = AccessConfig & { PLANNER_OWNER_EMAIL?: string; DB?: Database; FINANCE_DB?: Database; DOCUMENTS?: DocumentBucket; GEOAPIFY_API_KEY?: string; ASSETS: { fetch(request: Request): Promise<Response> } };
+type Env = AccessConfig & { PLANNER_OWNER_EMAIL?: string; DB?: Database; FINANCE_DB?: Database; LIBRARY_DB?: Database; DOCUMENTS?: DocumentBucket; GEOAPIFY_API_KEY?: string; ASSETS: { fetch(request: Request): Promise<Response> } };
 
 export function createHandler(verify: Authenticate = authenticate) {
   return async (request: Request, env: Env): Promise<Response> => {
@@ -30,6 +30,16 @@ export function createHandler(verify: Authenticate = authenticate) {
       if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
       const owner = env.PLANNER_OWNER_EMAIL?.trim().toLowerCase();
       return owner && identity.email === owner ? json({ allowed: true }) : json({ error: 'Not found' }, 404);
+    }
+    if (path.startsWith('/api/library/')) {
+      if (!env.PLANNER_OWNER_EMAIL?.trim() || identity.email !== env.PLANNER_OWNER_EMAIL.trim().toLowerCase()) return json({error:'Not found'},404);
+      if (path !== '/api/library/overview') return json({error:'Not found'},404);
+      if (request.method !== 'GET') return json({error:'Method not allowed'},405);
+      if (!env.LIBRARY_DB) return json({error:'Library database unavailable'},503);
+      try {
+        const {results}=await env.LIBRARY_DB.prepare('SELECT status, COUNT(*) AS count FROM library_books WHERE owner_subject = ? GROUP BY status').bind(identity.subject).all<{status:string;count:number}>();
+        return json({counts:results});
+      } catch { return json({error:'Library database unavailable'},503); }
     }
     if (path.startsWith('/api/finance/')) {
       if (!env.PLANNER_OWNER_EMAIL?.trim() || identity.email !== env.PLANNER_OWNER_EMAIL.trim().toLowerCase()) return json({error:'Not found'},404);
