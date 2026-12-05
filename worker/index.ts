@@ -1,3 +1,4 @@
+import {libraryRoutes} from './routes/library';
 import {financeExport} from './routes/financeExport';
 import {financeAccountRoutes} from './routes/financeAccounts';
 import {incomeRoutes} from './routes/income';
@@ -33,7 +34,7 @@ export function createHandler(verify: Authenticate = authenticate) {
     }
     if (path.startsWith('/api/library/')) {
       if (!env.PLANNER_OWNER_EMAIL?.trim() || identity.email !== env.PLANNER_OWNER_EMAIL.trim().toLowerCase()) return json({error:'Not found'},404);
-      if (path !== '/api/library/overview') return json({error:'Not found'},404);
+      if (path !== '/api/library/overview') { if (!env.LIBRARY_DB) return json({error:'Library database unavailable'},503); try { return await libraryRoutes(request,env.LIBRARY_DB,identity.subject); } catch { return json({error:'Library database unavailable'},503); } }
       if (request.method !== 'GET') return json({error:'Method not allowed'},405);
       if (!env.LIBRARY_DB) return json({error:'Library database unavailable'},503);
       try {
