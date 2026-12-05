@@ -63,7 +63,7 @@ export function LiveApp(){
  <Route path="trips/:tripId/currency" element={<CurrencyConverter/>}/>
  <Route path="trips/:tripId/expenses" element={trip?<ExpensesPage subject={subject} key={JSON.stringify([subject,trip.id])} trip={trip} readOnly={record?.role==='viewer'}/>:unavailable}/>
  <Route path="trips/:tripId/bookings" element={trip&&record?<BookingsPage key={record.id} destinations={loaded===selected?destinations:[]} tripId={record.id} readOnly={record.role==='viewer'}/>:unavailable}/>
- <Route path="trips/:tripId/lists" element={record&&subject?<LiveListsPage tripStart={record.startDate} tripEnd={record.endDate} closetAllowed={plannerAllowed} key={JSON.stringify([subject,record.id])} scope={{accountId:subject,tripId:record.id}} readOnly={record.role==='viewer'}/>:unavailable}/>
+ <Route path="trips/:tripId/lists" element={record&&subject?<LiveListsPage destinations={loaded===selected?destinations:[]} tripStart={record.startDate} tripEnd={record.endDate} closetAllowed={plannerAllowed} key={JSON.stringify([subject,record.id])} scope={{accountId:subject,tripId:record.id}} readOnly={record.role==='viewer'}/>:unavailable}/>
  <Route path="*" element={<Navigate to="/trips" replace/>}/>
  </Route></Routes>;
 }
