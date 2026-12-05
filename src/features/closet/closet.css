@@ -135,3 +135,5 @@ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[ari
 .travel-outfit-destinations button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 14px;border:1px solid #b9d1eb;border-radius:12px;background:#e7f0fb;color:#294c78;white-space:nowrap;font:inherit;min-height:44px}
 .travel-outfit-destinations button small{font-size:.78em;color:inherit}
 .travel-outfit-destinations button[aria-pressed=true]{background:#5489c7;color:#fff;border-color:#5489c7}
+
+.travel-outfit-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:4px}.travel-outfit-actions .closet-filter-toggle{width:100%;min-width:0;justify-content:center;gap:6px;padding:9px 6px;font-size:.9rem}.travel-import-picker{margin-bottom:4px}.travel-outfit-destinations{margin:4px 0}.travel-wardrobe-summary{margin:8px 0}
