@@ -34,6 +34,12 @@ export async function closetRoutes(request:Request,db:Database,owner:string,buck
  if(p.get('category')&&p.get('category')!=='all'){where.push('category=?');args.push(p.get('category')!);}
  if(p.get('favorites')==='1')where.push('favorite=1');
  for(const [key,cols] of [['query',['name','brand','primary_color','subcategory']],['filter',['primary_color','colors','seasons','occasions','aesthetics']]] as const){const value=p.get(key)?.trim();if(value){where.push("instr(lower("+cols.map(c=>"coalesce("+c+",'')").join("||' '||")+"),lower(?))>0");args.push(value);}}
+ const facetKeys=['colors','seasons','occasions','aesthetics'] as const;
+ if(p.get('facets')==='1'){
+ const rows=await q("SELECT primary_color,colors,seasons,occasions,aesthetics FROM closet_items WHERE owner_email=?",owner).all<Record<string,string>>();
+ const facets:Record<string,string[]>={};for(const k of facetKeys){const values=new Map<string,string>();for(const row of rows.results){let list:string[]=[];try{list=JSON.parse(row[k]||'[]');}catch{}if(!Array.isArray(list))list=[];if(k==='colors'&&row.primary_color)list.push(row.primary_color);for(const v of list){if(typeof v==='string'&&v.trim())values.set(v.trim().toLowerCase(),v.trim());}}facets[k]=[...values.values()].sort();}return json({facets});
+ }
+ for(const k of facetKeys){let selected:unknown;try{selected=JSON.parse(p.get(k)||'[]');}catch{continue;}if(!Array.isArray(selected))continue;const values=selected.filter((v):v is string=>typeof v==='string'&&!!v.trim()).slice(0,30);if(!values.length)continue;const terms=values.map(v=>{if(k==='colors'){args.push(v,v);return "(lower(trim(coalesce(primary_color,'')))=lower(?) OR EXISTS (SELECT 1 FROM json_each(CASE WHEN json_valid(colors) THEN colors ELSE '[]' END) WHERE lower(trim(value))=lower(?)))";}args.push(v);return "EXISTS (SELECT 1 FROM json_each(CASE WHEN json_valid("+k+") THEN "+k+" ELSE '[]' END) WHERE lower(trim(value))=lower(?))";});where.push('('+terms.join(' OR ')+')');}
  const clause=where.join(' AND '),order=p.get('sort')==='name'?'name COLLATE NOCASE,id':'updated_at DESC,id';
  const sql='SELECT id,favorite,'+fields.join(',')+' FROM closet_items WHERE '+clause+' ORDER BY '+order;
  if(!p.has('limit'))return json({items:(await q(sql,...args).all()).results});
