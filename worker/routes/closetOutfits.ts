@@ -1,18 +1,19 @@
 import type {Database} from '../db/types';
 import {json} from '../http';
-export async function closetOutfits(request:Request,db:Database,owner:string){
+export async function closetOutfits(request:Request,db:Database,owner:string,trip?:string){
  const url=new URL(request.url),match=/^\/api\/closet\/outfits(?:\/([a-zA-Z0-9-]+))?$/.exec(url.pathname);
  if(!match)return json({error:'Not found'},404);
+ const table=trip?'closet_trip_outfits':'closet_outfits',scope=trip?'owner_email=? AND trip_id=?':'owner_email=?',args=trip?[owner,trip]:[owner];
  const id=match[1],q=(sql:string,...v:string[])=>db.prepare(sql).bind(...v);
- if(!id&&request.method==='GET'){const rows=await q('SELECT id,name,details FROM closet_outfits WHERE owner_email=? ORDER BY updated_at DESC',owner).all<{id:string;name:string;details:string}>();return json({outfits:rows.results.map(r=>({...JSON.parse(r.details),id:r.id,name:r.name}))});}
+ if(!id&&request.method==='GET'){const rows=await q('SELECT id,name,details FROM '+table+' WHERE '+scope+' ORDER BY updated_at DESC',...args).all<{id:string;name:string;details:string}>();return json({outfits:rows.results.map(r=>({...JSON.parse(r.details),id:r.id,name:r.name}))});}
  if(request.headers.get('Origin')!==url.origin)return json({error:'Forbidden'},403);
- if(id&&request.method==='DELETE'){await q('DELETE FROM closet_outfits WHERE owner_email=? AND id=?',owner,id).all();return json({ok:true});}
+ if(id&&request.method==='DELETE'){await q('DELETE FROM '+table+' WHERE '+scope+' AND id=?',...args,id).all();return json({ok:true});}
  if(!(id&&request.method==='PUT')&&!(!id&&request.method==='POST'))return json({error:'Method not allowed'},405);
  let raw:Record<string,unknown>;try{raw=await request.json();}catch{return json({error:'Invalid JSON'},400);}
  if(!raw||(raw.name!=null&&(typeof raw.name!=='string'||raw.name.length>200))||!Array.isArray(raw.pieces)||!raw.pieces.length||raw.pieces.length>40)return json({error:'Invalid outfit'},400);
  const owned=await q('SELECT id FROM closet_items WHERE owner_email=?',owner).all<{id:string}>(),ids=new Set(owned.results.map(r=>r.id)),seen=new Set<string>();
  const pieces=[];for(const p of raw.pieces){if(!p||typeof p.id!=='string'||!ids.has(p.id)||seen.has(p.id))return json({error:'Invalid clothing piece'},400);seen.add(p.id);const clamp=(v:unknown,min:number,max:number,fallback:number)=>typeof v==='number'&&Number.isFinite(v)?Math.max(min,Math.min(max,v)):fallback;pieces.push({id:p.id,x:clamp(p.x,0,100,50),y:clamp(p.y,0,100,50),scale:clamp(p.scale,0.3,2,1),rotation:clamp(p.rotation,-180,180,0)});}
  const details=JSON.stringify({pieces,visual:raw.visual===true,favorite:raw.favorite===true,kind:raw.kind==='set'?'set':'outfit',...Object.fromEntries(['seasons','occasions','aesthetics','notes'].map(k=>[k,typeof raw[k]==='string'?(raw[k] as string).slice(0,4000):'']))});
- if(id){const result=await q('UPDATE closet_outfits SET name=?,details=?,updated_at=CURRENT_TIMESTAMP WHERE owner_email=? AND id=? RETURNING id',(typeof raw.name==='string'?raw.name.trim():''),details,owner,id).all();return result.results.length?json({ok:true}):json({error:'Not found'},404);}
- const newId=crypto.randomUUID();await q('INSERT INTO closet_outfits(id,owner_email,name,details) VALUES(?,?,?,?)',newId,owner,(typeof raw.name==='string'?raw.name.trim():''),details).all();return json({id:newId},201);
+ if(id){const result=await q('UPDATE '+table+' SET name=?,details=?,updated_at=CURRENT_TIMESTAMP WHERE '+scope+' AND id=? RETURNING id',(typeof raw.name==='string'?raw.name.trim():''),details,...args,id).all();return result.results.length?json({ok:true}):json({error:'Not found'},404);}
+ const newId=crypto.randomUUID();await q('INSERT INTO '+table+'(id,owner_email,'+(trip?'trip_id,':'')+'name,details) VALUES('+ (trip?'?,?,?,?,?':'?,?,?,?') +')',newId,...args,(typeof raw.name==='string'?raw.name.trim():''),details).all();return json({id:newId},201);
 }
