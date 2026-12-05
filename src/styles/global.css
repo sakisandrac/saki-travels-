@@ -742,15 +742,17 @@ main.shell.planner-shell.bills-shell .bills-summary,main.shell.planner-shell.bil
 .journals-tile small{display:flex;align-items:center;gap:4px;font-size:.7rem;margin-top:auto;padding-top:4px;}
 @media(min-width:650px){.journals-home .journals-hero{flex-direction:row;align-items:center;justify-content:space-between;}.journals-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
 
-/* Scrapbook cover, matching the travel journal's stationery aesthetic. */
-.journals-home .journals-hero{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:18px 16px 24px;background-color:#fff5f8;background-image:linear-gradient(90deg,#eab3ca44 50%,transparent 50%),linear-gradient(#eab3ca44 50%,transparent 50%);background-size:28px 28px;border:1px solid #e5c5d3;overflow:hidden;}
-.journals-home .journals-clock{align-items:center;text-align:center;gap:2px;color:#79415d;}
-.journals-home .journals-clock time{font-size:clamp(1.65rem,5vw,2.4rem);font-weight:600;letter-spacing:-.035em;}
-.journals-home .journals-clock span{font-size:.78rem;color:#79415d;}
-.journals-home .journals-welcome{position:relative;transform:rotate(-1.5deg);background:#fffdf4;border:1px solid #e1c3cf;box-shadow:0 4px 9px #79415d12;text-align:center;padding:26px 22px 30px;margin:6px 6px 4px;}
-.journals-home .journals-welcome:before{content:"";position:absolute;width:76px;height:19px;top:-10px;left:50%;transform:translateX(-50%) rotate(4deg);background:#ce91ad99;}
-.journals-home .journals-welcome small{justify-content:center;text-transform:uppercase;letter-spacing:.15em;font-size:.72rem;}
-.journals-home .journals-welcome h1{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:500;font-size:clamp(1.8rem,6vw,3rem);color:#79415d;margin:8px 0;}
-.journals-home .journals-welcome p{color:#a04b72;font-size:.85rem;}
-.journals-bow{position:absolute;width:54px;height:auto;bottom:-17px;right:-10px;transform:rotate(12deg);pointer-events:none;}
-@media(min-width:650px){.journals-home .journals-hero{flex-direction:row;align-items:center;padding:22px 28px;gap:26px;}.journals-home .journals-clock{flex:0 0 auto;min-width:120px;}.journals-home .journals-welcome{flex:1;min-width:0;}}
+
+/* Coquette-inspired personal planner cover */
+.journals-home .journals-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px 22px;border:1px solid #e5bdcf;border-radius:26px;background:radial-gradient(ellipse at 50% 0%,#fff8fa,#f5dce8);color:#79415d;text-align:center;overflow:hidden;}
+.journals-home .journals-hero:before{content:"";position:absolute;inset:9px;border:1px dashed #c78ba8;border-radius:19px;pointer-events:none;z-index:-1;}
+.journals-home .journals-clock{align-items:center;gap:3px;padding:7px 18px 10px;border-bottom:1px solid #d9aec2;}
+.journals-home .journals-clock time{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.9rem,6vw,2.7rem);letter-spacing:-.035em;}
+.journals-home .journals-clock span{font-size:.78rem;color:#795b6d;}
+.journals-home .journals-welcome{position:relative;padding:12px 8px 22px;}
+.journals-home .journals-welcome small{justify-content:center;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;}
+.journals-home .journals-welcome h1{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:clamp(2rem,7vw,3.3rem);margin:8px 0;color:#79415d;}
+.journals-home .journals-welcome p{color:#945275;font-size:.85rem;}
+.journals-home .journals-welcome:after{content:"♡  ·  ♡  ·  ♡";display:block;margin-top:14px;letter-spacing:.22em;color:#ad6387;font-size:.8rem;}
+.journals-bow{position:absolute;width:40px;height:auto;top:-20px;right:-8px;transform:rotate(15deg);pointer-events:none;}
+@media(min-width:650px){.journals-home .journals-hero{flex-direction:row;justify-content:center;gap:30px;padding:28px 32px;}.journals-home .journals-clock{border-bottom:0;border-right:1px solid #d9aec2;padding:12px 25px 12px 0;flex-shrink:0;}.journals-home .journals-welcome{min-width:0;}}
