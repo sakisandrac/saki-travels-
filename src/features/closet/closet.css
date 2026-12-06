@@ -144,3 +144,16 @@ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[ari
 .card.travel-closet-panel,.travel-closet-panel > div,.travel-closet-panel .closet-outfits,.travel-closet-panel .travel-import-picker,.travel-closet-panel .travel-outfit-actions{min-width:0;max-width:100%;box-sizing:border-box;}
 .travel-closet-panel .travel-outfit-destinations{width:100%;min-width:0;max-width:100%;contain:inline-size;overflow-x:auto;box-sizing:border-box;}
 .travel-closet-panel .outfit-look-grid{min-width:0;max-width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));}
+
+
+/* Compact controls scoped to the packing-list clothing tab. */
+.travel-closet-panel .travel-clothing-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}
+.travel-closet-panel .travel-clothing-toolbar .travel-outfit-destinations{width:auto;flex:1 1 180px;contain:none;margin:0;padding:0;gap:5px}
+.travel-closet-panel .travel-clothing-toolbar .travel-outfit-destinations button{min-height:40px;padding:6px 10px;font-size:.9rem}
+.travel-closet-panel .travel-clothing-add{flex:0 0 auto;min-height:40px;padding:6px 10px;border:1px solid #ead0dc;border-radius:10px;background:#f8dfe9;color:#a13e65;font:inherit;font-size:.9rem;white-space:nowrap}
+.travel-closet-panel .travel-clothing-search{display:flex;align-items:center;gap:8px;flex:1;min-width:0;height:44px;box-sizing:border-box;padding:0 10px;border:1px solid #bfd5ee;border-radius:12px;background:#f8fbff;color:#345c87}
+.travel-closet-panel .travel-clothing-search svg{flex-shrink:0}
+.travel-closet-panel .travel-clothing-search input[type=search]{appearance:none;-webkit-appearance:none;flex:1;min-width:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:inherit;font:inherit}
+.travel-closet-panel .travel-clothing-search input::-webkit-search-decoration{display:none}
+.travel-closet-panel .travel-clothing-search:focus-within{outline:2px solid #5489c7;outline-offset:1px}
+.travel-closet-panel .closet-search-row>.closet-filter-toggle{flex-shrink:0;height:44px;box-sizing:border-box}
