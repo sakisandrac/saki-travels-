@@ -1,7 +1,7 @@
+import {JournalHomeBack} from '../../app/JournalHomeBack';
 import {LibraryStats} from './LibraryStats';
 import {BookImport} from './BookImport';
 import {useEffect,useRef,useState} from 'react';
-import {Link} from 'react-router-dom';
 import {ArrowLeft,BookOpen,Bookmark,Heart,Home,LibraryBig,ChartNoAxesCombined,Plus,SlidersHorizontal,LayoutGrid,List,Pencil,Search,X} from 'lucide-react';
 import {statuses,formats,type Book} from './bookModel';
 const labels:Record<string,string>={tbr:'Want to read',reading:'Reading',finished:'Finished',paused:'Paused',dnf:'DNF'};
@@ -22,10 +22,10 @@ export function LibraryHome(){
  async function updateStatus(book:Book,status:string){if(statusSaving||busy||status===book.status||!statuses.some(s=>s===status))return;setStatusSaving(true);setError('');try{const r=await fetch('/api/library/books/'+book.id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...book,status})});if(!r.ok)throw Error('Unable to update reading status. Please try again.');setBooks(prev=>prev.map(b=>b.id===book.id?{...b,status}:b));}catch(e){setError(e instanceof Error?e.message:'Unable to update reading status.');}finally{setStatusSaving(false);}}
  const statusSelect=(book:Book)=><select className="library-quick-status" aria-label={'Reading status for '+book.title} value={book.status} disabled={statusSaving||busy} onChange={e=>void updateStatus(book,e.target.value)}>{statuses.map(s=><option key={s} value={s}>{labels[s]}</option>)}</select>;
  const detail=books.find(b=>b.id===selected);
- const back=<Link to="/planner" className="library-inline-back" aria-label="My little life" title="My little life"><ArrowLeft size={20}/></Link>;
+ const back=null;
  const counts=(status:string)=>books.filter(b=>b.status===status).length;
  const go=(t:string)=>{setSelected(null);setTab(t);setFilter('all');setFormat('all');setQuery('');};
- return <main className="shell planner-shell library-shell">
+ return <main className="shell planner-shell library-shell"><JournalHomeBack color="#76538c"/>
  <section className={tab==='overview'&&!edit&&!searchOpen&&!detail&&!detail?"library-hero":"library-hero journal-compact"}><div className="library-hero-paper">{tab==='overview'&&!edit&&!searchOpen&&!detail&&<small>MY LITTLE</small>}<h1>{searchOpen?"Import a book":edit?(edit.id?"Edit book":"Add book"):detail?"Book journal":tab==='overview'?"reading diaries":tab==='library'?"Bookshelf":tab==='wishlist'?"Wishlist":"Reading stats"}</h1>{tab==='overview'&&!edit&&!searchOpen&&!detail&&<p>one more chapter ♡</p>}</div><svg className="library-hero-book" viewBox="0 0 80 64" aria-hidden="true"><path d="M8 10Q25 4 40 15Q55 4 72 10V49Q55 43 40 54Q25 43 8 49Z" fill="#fffaf1" stroke="#9670a9" strokeWidth="2"/><path d="M40 15V54M15 20Q26 17 34 23M15 29Q26 26 34 32M46 23Q56 17 65 20M46 32Q56 26 65 29" fill="none" stroke="#b99ac9" strokeWidth="2" strokeLinecap="round"/><path d="M52 9V38L58 33L64 38V8" fill="#d9b9e5" stroke="#9670a9" strokeWidth="1.5"/></svg></section>
  {(searchOpen||edit||detail)&&<div className="library-inline-row"><button className="library-inline-back" aria-label="Back to bookshelf" onClick={()=>{if(busy)return;if(edit)setEdit(null);else if(searchOpen)setSearchOpen(false);else setSelected(null);setError('');}}><ArrowLeft size={20}/></button><h2>{searchOpen?"Import a book":edit?"Book details":"My reading journal"}</h2></div>}
  {error&&<div role="alert" className="card">{error}{!edit&&<button onClick={()=>void load()}>Retry</button>}</div>}
