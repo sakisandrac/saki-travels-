@@ -78,3 +78,8 @@ main.shell > .planner-text-back { margin-inline: 0; }
 @media (max-width: 360px) {
   :root { --journal-cover-size: 1.75rem; --journal-page-size: 1.35rem; --journal-compact-size: 1.35rem; }
 }
+
+/* Compact icon-only header actions with accessible names. */
+.shell .journal-heading-actions { display:flex; align-items:center; flex-wrap:nowrap; gap:4px; margin:0 0 0 auto; flex-shrink:0; }
+.shell .journal-heading-actions .journal-heading-actions { margin:0; }
+.shell .journal-heading-actions .journal-icon-action { display:inline-flex; align-items:center; justify-content:center; width:36px; min-width:36px; height:36px; min-height:36px; padding:6px; margin:0; border:0; background:transparent; box-shadow:none; color:var(--rose); text-decoration:none; }
