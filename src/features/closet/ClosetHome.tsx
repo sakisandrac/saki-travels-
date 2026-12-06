@@ -5,7 +5,7 @@ import {useEffect,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {ArrowLeft,Shirt,Plus,Search,Pencil,X,Heart,Upload,Layers,SlidersHorizontal,ChevronDown,CalendarDays,Check} from 'lucide-react';
 import './closet.css';
-const swatches:Record<string,string>={Black:'#222',White:'#fff',Cream:'#f5ecd9',Beige:'#d8c1a4',Brown:'#795548',Gray:'#999',Pink:'#efaac5',Red:'#c84646',Orange:'#ef984b',Yellow:'#f2d65c',Green:'#79a77b',Blue:'#80b3e5',Navy:'#263d65',Purple:'#ad92d0',Gold:'#c5a04d',Silver:'#c4c7cc',Multicolor:'conic-gradient(red,yellow,green,blue,purple,red)'};
+const swatches:Record<string,string>={Black:'#222',White:'#fff',Cream:'#f5ecd9',Beige:'#d8c1a4',Brown:'#795548',Gray:'#999',Pink:'#efaac5',Red:'#c84646',Orange:'#ef984b',Yellow:'#f2d65c',Green:'#79a77b',Blue:'#80b3e5',Navy:'#263d65',Purple:'#ad92d0',Gold:'#c5a04d',Silver:'#c4c7cc',Multicolor:'conic-gradient(red,yellow,green,blue,purple,red)',Ivory:'#fffff0','Light Blue':'#add8e6',Taupe:'#a8988a'};
 const groups={colors:Object.keys(swatches),seasons:['Spring','Summer','Fall','Winter','All seasons'],occasions:['Casual','Work','Brunch','Date night','Party','Formal','Vacation','Beach','Wedding'],aesthetics:['Girly','Chic','Preppy','Minimalist','Streetwear','Romantic','Coquette']};
 type Facets=Record<keyof typeof groups,string[]>;
 const emptyFacets=():Facets=>({colors:[],seasons:[],occasions:[],aesthetics:[]});
