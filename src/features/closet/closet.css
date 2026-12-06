@@ -207,3 +207,23 @@ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[ari
 .wear-picker .wear-picker-form>input[type=search]{box-sizing:border-box;min-height:36px;padding:6px 10px;width:100%}
 .wear-picker .wear-picker-form>header{padding:0;margin:0}
 @media(max-height:500px){.wear-picker:has(.wear-picker-results){height:96dvh;max-height:96dvh}.wear-picker-form:has(.wear-picker-results){padding:8px;gap:5px}.wear-picker .wear-picker-tabs button{min-height:30px}.wear-picker .wear-picker-actions button{min-height:34px}}
+
+/* Shared editorial lookbook, used in both closet and travel. */
+.closet-outfits .lookbook-view-switch{display:flex;gap:5px;margin:8px 0 12px;align-items:center}
+.closet-outfits .lookbook-view-switch button{flex:1;min-width:0;min-height:36px;padding:5px 8px;font-size:.8rem;background:#fffaf8;color:#765363;border:1px solid #e4ccd4;border-radius:9px}
+.closet-outfits .lookbook-view-switch button[aria-pressed=true]{background:#f1dce4;border-color:#ba8299;color:#78435d}
+.closet-outfits .lookbook-board{position:relative;isolation:isolate;aspect-ratio:4/5;width:100%;overflow:hidden;background:#faf6ef;border:1px solid #e7ddd1;border-radius:7px;box-sizing:border-box}
+.closet-outfits .lookbook-board--editorial{background:linear-gradient(145deg,#fffaf3,#f4ebe3)}
+.closet-outfits .lookbook-garment{position:absolute;display:grid;place-items:center;min-width:0;min-height:0;mix-blend-mode:multiply}
+.closet-outfits .lookbook-garment .outfit-photo{position:relative;width:100%;height:100%;aspect-ratio:auto;min-height:0;overflow:hidden;background:transparent}
+.closet-outfits .lookbook-garment .outfit-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.closet-outfits .lookbook-garment .has-photo .outfit-photo-fallback{display:none}
+.closet-outfits .lookbook-card{background:#fffcfa;border-color:#e5d5d1;gap:6px}
+.closet-outfits .lookbook-card .outfit-look-cover{position:relative;width:100%;padding:0;min-height:0;height:auto;border:0;background:transparent;display:block}
+.closet-outfits .lookbook-card .outfit-look-cover>img{display:block;aspect-ratio:4/5;border-radius:7px;background:#faf6ef}
+.closet-outfits .lookbook-trip-note{display:grid;gap:2px;min-width:0}
+.closet-outfits .lookbook-trip-note small{font-size:.72rem;color:#8b6874;overflow-wrap:anywhere}
+.closet-outfits .lookbook-trip-note strong{font-family:Georgia,serif;font-style:italic;font-weight:normal;font-size:1.1rem;color:#765363}
+.closet-outfits .lookbook-tags{margin:0;padding:0;min-width:0}
+.closet-outfits .lookbook-tags summary{font-size:.72rem;color:#8b6874;cursor:pointer}
+.closet-outfits .lookbook-tags .outfit-look-tags{margin-top:4px}
