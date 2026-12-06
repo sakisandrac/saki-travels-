@@ -1,3 +1,4 @@
+import {ClothingOption} from './ClothingOption';
 import {JournalHomeBack} from '../../app/JournalHomeBack';
 import {ClosetWear,logWear,type WearStats} from './ClosetWear';
 import {ClosetOutfits} from './ClosetOutfits';
@@ -11,13 +12,6 @@ const groups={colors:Object.keys(swatches),seasons:['Spring','Summer','Fall','Wi
 type Facets=Record<keyof typeof groups,string[]>;
 const emptyFacets=():Facets=>({colors:[],seasons:[],occasions:[],aesthetics:[]});
 const typeSuggestions:Record<string,string[]>={Tops:['T-shirt','Tank top','Long sleeve top','Blouse','Sweater','Cardigan','Sweatshirt','Rugby shirt','Crop top'],Bottoms:['Jeans','Trousers','Shorts','Skirt','Pleated skirt','Leggings'], 'Dresses & One-pieces':['Mini dress','Midi dress','Maxi dress','Jumpsuit','Romper'],Outerwear:['Jacket','Coat','Blazer','Puffer'],Shoes:['Sneakers','Boots','Ankle boots','Knee-high boots','Heels','Flats','Sandals'],Bags:['Shoulder bag','Crossbody','Tote','Backpack'],Accessories:['Jewelry','Belt','Hat','Scarf','Sunglasses']};
-function ClothingOption({label,value,options,onChange,searchable=false}:{label:string;value:string;options:string[];onChange:(v:string)=>void;searchable?:boolean}){
- const [open,setOpen]=useState(false),[query,setQuery]=useState('');
- const choices=[...new Map([value,...options].map(v=>v.trim()).filter(Boolean).map(v=>[v.toLowerCase(),v])).values()].sort((a,b)=>a.localeCompare(b));
- const filtered=choices.filter(v=>v.toLowerCase().includes(query.trim().toLowerCase()));
- function choose(v:string){onChange(v);setOpen(false);setQuery('');}
- return <div className="closet-option-field"><label>{label}<button type="button" className="closet-filter-toggle" style={{width:'100%',justifyContent:'space-between'}} aria-expanded={open} onClick={()=>{setOpen(v=>!v);setQuery('');}}>{value||'Select '+label.toLowerCase()}<ChevronDown size={16}/></button></label>{open&&<div className="card" style={{display:'grid',gap:8}}><input aria-label={searchable?'Search brands':'Find or add type'} placeholder={searchable?'Search or add brand…':'Find or add type…'} maxLength={200} value={query} onChange={e=>setQuery(e.target.value)}/><div style={{display:'grid',gap:4,maxHeight:200,overflowY:'auto'}}>{filtered.map(v=><button type="button" key={v} aria-pressed={value===v} onClick={()=>choose(v)}>{v}</button>)}</div>{query.trim()&&!choices.some(v=>v.toLowerCase()===query.trim().toLowerCase())&&<button type="button" onClick={()=>choose(query.trim())}>+ Add “{query.trim()}”</button>}<button type="button" onClick={()=>choose('')}>Clear selection</button><button type="button" onClick={()=>setOpen(false)}>Cancel</button></div>}</div>;
-}
 const categories=['Tops','Bottoms','Dresses & One-pieces','Outerwear','Shoes','Bags','Accessories','Other'];
 type Item={person?:string;id:string;name:string;category:string;subcategory:string;brand:string;size:string;primary_color:string;notes:string;material?:string;pattern?:string;storage_location?:string;colors?:string;seasons?:string;occasions?:string;aesthetics?:string;favorite?:number};
 const blank=():Item=>({id:'',name:'',category:'Tops',subcategory:'',brand:'',size:'',primary_color:'',notes:''});
