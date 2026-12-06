@@ -7,7 +7,7 @@ export type WearRow={id:string;day:string;status:string;name:string;pieces:strin
 export type TripLook={id:string;trip_id:string;name:string;details:string};
 type PieceRef={id:string;x?:number;y?:number;scale?:number;rotation?:number};
 export type LookDetails=Record<string,unknown>&{pieces:PieceRef[];date?:string;person?:string;sourceOutfitId?:string};
-export type CalendarEntry=Omit<WearRow,'pieces'>&{pieces:NamedPiece[];tripId?:string;tripName?:string;person?:string;readOnly?:boolean};
+export type CalendarEntry=Omit<WearRow,'pieces'>&{pieces:NamedPiece[];sourceOutfitId?:string;tripId?:string;tripName?:string;person?:string;readOnly?:boolean};
 
 export function validDay(value:unknown):value is string {
  return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
@@ -49,7 +49,7 @@ export function calendarEntries(wear:WearRow[],looks:TripLook[],trips:CalendarTr
   const worn=snapshot?.status==='worn'&&snapshot.day===d.date?snapshot:undefined;
   if(worn)merged.add(id);
   const pieces=worn?readPieces(worn.pieces):namedPieces(d,byId);
-  entries.push({id:planId(row.id),day:d.date,status:worn?'worn':'planned',name:worn?.name||lookName(row.name,pieces),pieces,outfit_id:row.id,tripId:trip.id,tripName:trip.name,person:lookPerson(d),readOnly:trip.role==='viewer'});
+  entries.push({id:planId(row.id),day:d.date,status:worn?'worn':'planned',name:worn?.name||lookName(row.name,pieces),pieces,outfit_id:row.id,sourceOutfitId:d.sourceOutfitId,tripId:trip.id,tripName:trip.name,person:lookPerson(d),readOnly:trip.role==='viewer'});
  }
  for(const row of wear){
   if(merged.has(row.id))continue;
