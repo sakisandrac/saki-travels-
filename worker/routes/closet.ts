@@ -7,7 +7,7 @@ const fields=['name','category','subcategory','brand','size','primary_color','no
 export async function closetRoutes(request:Request,db:Database,owner:string,bucket?:ClosetBucket):Promise<Response>{
  const url=new URL(request.url);
  if(url.pathname.startsWith('/api/closet/wear'))return closetWear(request,db,owner);
- if(url.pathname.startsWith('/api/closet/outfits'))return closetOutfits(request,db,owner);
+ if(url.pathname.startsWith('/api/closet/outfits'))return closetOutfits(request,db,owner,undefined,bucket);
  const photo=/^\/api\/closet\/items\/([a-zA-Z0-9-]+)\/photo$/.exec(url.pathname);
  if(photo){
  if(!bucket)return json({error:'Image storage unavailable'},503);
