@@ -191,3 +191,19 @@ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[ari
 .wear-picker footer{display:grid;gap:6px;flex-shrink:0}
 .wear-picker-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .wear-picker-actions button{min-height:40px;width:100%}
+
+/* Keep picker rows at their intrinsic height rather than shrinking them into the viewport. */
+.wear-picker:has(.wear-picker-results){height:min(760px,92dvh);max-height:92dvh}
+.wear-picker-form:has(.wear-picker-results){height:100%;max-height:100%;min-height:0;overflow:hidden}
+.wear-picker-form:has(.wear-picker-results)>:not(.wear-picker-results){flex-shrink:0}
+.wear-picker .wear-picker-results{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;grid-auto-rows:max-content;align-items:start;align-content:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));padding:2px}
+.wear-picker .wear-picker-card{height:auto;max-height:none;min-height:0;aspect-ratio:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow:hidden;white-space:normal}
+.wear-picker .wear-picker-card .wear-piece-grid{width:100%;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;align-items:start}
+.wear-picker .wear-picker-results--item .wear-piece-grid{grid-template-columns:minmax(0,1fr)}
+.wear-picker .wear-picker-card .wear-piece{position:relative;width:100%;height:auto;aspect-ratio:1;min-height:0;overflow:hidden}
+.wear-picker .wear-picker-card .wear-piece img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.wear-picker .wear-picker-caption{min-width:0;min-height:24px;flex-shrink:0;white-space:normal}
+.wear-picker .wear-picker-caption small{line-height:1.25;overflow-wrap:anywhere}
+.wear-picker .wear-picker-form>input[type=search]{box-sizing:border-box;min-height:36px;padding:6px 10px;width:100%}
+.wear-picker .wear-picker-form>header{padding:0;margin:0}
+@media(max-height:500px){.wear-picker:has(.wear-picker-results){height:96dvh;max-height:96dvh}.wear-picker-form:has(.wear-picker-results){padding:8px;gap:5px}.wear-picker .wear-picker-tabs button{min-height:30px}.wear-picker .wear-picker-actions button{min-height:34px}}
