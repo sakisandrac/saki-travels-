@@ -157,3 +157,37 @@ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[ari
 .travel-closet-panel .travel-clothing-search input::-webkit-search-decoration{display:none}
 .travel-closet-panel .travel-clothing-search:focus-within{outline:2px solid #5489c7;outline-offset:1px}
 .travel-closet-panel .closet-search-row>.closet-filter-toggle{flex-shrink:0;height:44px;box-sizing:border-box}
+
+/* Calendar outfits: compact visual previews, with readable missing-photo fallbacks. */
+.wear-entry .wear-piece-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-width:100%;align-items:start}
+.wear-entry .wear-piece{aspect-ratio:1;min-width:0;max-width:112px;background:#fff;border:1px solid #e5dce0;border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.wear-entry .wear-piece img{display:block;width:100%;height:100%;object-fit:contain}
+.wear-entry .wear-piece-fallback{display:grid;justify-items:center;gap:3px;padding:4px;min-width:0;text-align:center;color:#786879}
+.wear-entry .wear-piece-fallback small{font-size:.65rem;line-height:1.15;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wear-entry .wear-entry-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wear-entry .wear-entry-date{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.875rem}
+.wear-entry .wear-entry-date input{width:auto;max-width:100%;min-width:0}
+.wear-entry .library-actions{display:flex;flex-wrap:wrap;gap:6px}
+.wear-entry .library-actions button{width:auto;min-height:36px;padding:6px 12px;font-size:.875rem}
+
+.wear-add-button{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:8px}
+.wear-picker{box-sizing:border-box;width:min(640px,calc(100% - 24px));max-height:88dvh;padding:0;border:1px solid #e5d0da;border-radius:16px;background:#fffafa;color:#513b47;overflow:hidden}
+.wear-picker::backdrop{background:rgba(45,30,40,.45)}
+.wear-picker-form{display:flex;flex-direction:column;gap:8px;padding:12px;max-height:88dvh;box-sizing:border-box;overflow:auto}
+.wear-picker header,.wear-picker-caption{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.wear-picker header h2{margin:0;font-size:1.1rem}
+.wear-picker header button{width:auto;min-height:36px;padding:6px}
+.wear-picker-filters{display:flex;flex-wrap:wrap;gap:6px}
+.wear-picker-tabs{display:flex;gap:4px;flex:1;min-width:0}
+.wear-picker-tabs button{flex:1;width:auto;min-height:36px;padding:5px 8px;font-size:.8rem;white-space:nowrap}
+.wear-picker-tabs button[aria-pressed=true],.wear-picker-card[aria-pressed=true]{background:#dceafa;border-color:#5489c7;color:#345c87}
+.wear-picker-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;overflow:auto;min-height:90px;flex:1 1 260px;align-content:start}
+.wear-picker-card{display:grid;gap:5px;min-width:0;padding:6px;background:white;border:1px solid #e5d0da;border-radius:10px;text-align:left;color:inherit;align-content:start}
+.wear-picker-card .wear-piece-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(36px,1fr));gap:3px}
+.wear-picker-card .wear-piece{aspect-ratio:1;min-width:0;display:grid;place-items:center;overflow:hidden;background:white;border-radius:5px}
+.wear-picker-card .wear-piece img{width:100%;height:100%;object-fit:contain;display:block}
+.wear-picker-card .wear-piece-fallback{display:grid;justify-items:center;font-size:.65rem;overflow-wrap:anywhere}
+.wear-picker-caption small{font-size:.75rem;overflow-wrap:anywhere}
+.wear-picker footer{display:grid;gap:6px;flex-shrink:0}
+.wear-picker-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wear-picker-actions button{min-height:40px;width:100%}
