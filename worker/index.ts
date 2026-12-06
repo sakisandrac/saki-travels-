@@ -1,3 +1,5 @@
+import {closetWear} from './routes/closetWear';
+import {listTrips} from './db/trips';
 import {closetOutfits} from './routes/closetOutfits';
 import {closetRoutes,type ClosetBucket} from './routes/closet';
 import {libraryRoutes} from './routes/library';
@@ -39,7 +41,7 @@ export function createHandler(verify: Authenticate = authenticate) {
     if (path.startsWith('/api/closet/')) {
       if (!closetAllowed || !owner) return json({error:'Not found'},404);
       if (!env.CLOSET_DB) return json({error:'Closet database unavailable'},503);
-      try { const trip=new URL(request.url).searchParams.get('trip'); if(trip&&path.startsWith('/api/closet/outfits')){if(!env.DB)return json({error:'Database unavailable'},503);const member=await env.DB.prepare("SELECT m.role FROM trip_members m JOIN users u ON u.id=m.user_id JOIN trips t ON t.id=m.trip_id WHERE m.trip_id=? AND u.access_subject=? AND t.deleted_at IS NULL").bind(trip,identity.subject).all<{role:string}>();if(!member.results.length)return json({error:'Not found'},404);if(request.method!=='GET'&&member.results[0].role==='viewer')return json({error:'Forbidden'},403);return await closetOutfits(request,env.CLOSET_DB,owner,trip,env.CLOSET_IMAGES);} return await closetRoutes(request,env.CLOSET_DB,owner,env.CLOSET_IMAGES); } catch { return json({error:'Closet database unavailable'},503); }
+      try { if(path.startsWith('/api/closet/wear')){if(!env.DB)return json({error:'Travel database unavailable'},503);return await closetWear(request,env.CLOSET_DB,owner,await listTrips(env.DB,identity.subject));} const trip=new URL(request.url).searchParams.get('trip'); if(trip&&path.startsWith('/api/closet/outfits')){if(!env.DB)return json({error:'Database unavailable'},503);const member=await env.DB.prepare("SELECT m.role FROM trip_members m JOIN users u ON u.id=m.user_id JOIN trips t ON t.id=m.trip_id WHERE m.trip_id=? AND u.access_subject=? AND t.deleted_at IS NULL").bind(trip,identity.subject).all<{role:string}>();if(!member.results.length)return json({error:'Not found'},404);if(request.method!=='GET'&&member.results[0].role==='viewer')return json({error:'Forbidden'},403);return await closetOutfits(request,env.CLOSET_DB,owner,trip,env.CLOSET_IMAGES);} return await closetRoutes(request,env.CLOSET_DB,owner,env.CLOSET_IMAGES); } catch { return json({error:'Closet database unavailable'},503); }
     }
     if (path.startsWith('/api/library/')) {
       if (!env.PLANNER_OWNER_EMAIL?.trim() || identity.email !== env.PLANNER_OWNER_EMAIL.trim().toLowerCase()) return json({error:'Not found'},404);
