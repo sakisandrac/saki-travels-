@@ -1,7 +1,8 @@
+import {JournalHomeBack} from '../JournalHomeBack';
 import {useState} from 'react';
 import {formatDate} from '../../lib/dates';
 import {useOnline} from '../../offline/connectivity';
-import { Heart, Settings, ArrowLeft, BookHeart, Archive, CalendarDays, ChevronLeft } from 'lucide-react';
+import { Heart, Settings, BookHeart, Archive, CalendarDays, ChevronLeft } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { navigation } from '../navigation';
 export function AppLayout({demo=true,trip,plannerAllowed=false}:{demo?:boolean;plannerAllowed?:boolean;trip?:{id:string;name:string;startDate:string;endDate:string}}) {
@@ -11,7 +12,7 @@ export function AppLayout({demo=true,trip,plannerAllowed=false}:{demo?:boolean;p
   const [packingStatus,setPackingStatus]=useState('');
   return <div className="shell">
     <a className="skip-link" href="#main">Skip to content</a>
-    {!demo&&!trip&&plannerAllowed&&<Link to="/planner" className="planner-text-back"><ArrowLeft size={18}/> My journals</Link>}
+    {!demo&&!trip&&plannerAllowed&&<JournalHomeBack color="#a3446c"/>}
     {demo?<header><Link className="brand" to="/">saki travels <Heart size={20} aria-hidden="true"/></Link><Link className="demo" to="/trips">My trips · Demo</Link></header>:!trip?<Link to="/trips" aria-label="Travel diaries home" className={"hub-hero journal-hero journal-home-link"+(pathname==="/trips"?"":" journal-home-compact")}><div className="journal-paper"><small>MY LITTLE</small><span className="journal-brand-title">travel diaries</span><p>collect moments, not things ♡</p></div><svg className="journal-bow" viewBox="0 0 80 70" aria-hidden="true"><path d="M39 28C8 0 0 12 9 32Q18 48 39 28C70 0 80 12 71 32Q62 48 39 28M36 33L19 66 35 57 40 65 45 34M43 33L62 66 48 57 43 65" fill="#f3b5ca" stroke="#a3446c" strokeWidth="1.5"/><circle cx="40" cy="29" r="6" fill="#e9a2bd" stroke="#a3446c"/></svg></Link>:null}
     {trip&&<Link className="journal-back-link" to="/trips"><ChevronLeft size={18} aria-hidden="true"/> My journals</Link>}{trip&&<section className="workspace-banner adventure-header" style={{padding:"12px 16px",gap:4}}><small>YOUR CURRENT ADVENTURE</small><strong>{trip.name} ♡</strong><div className="adventure-header-footer" style={{marginTop:4}}> <span>{formatDate(trip.startDate)} – {formatDate(trip.endDate)}</span>{pathname===base+'/lists'&&packingStatus&&<span role="status" style={{fontSize:12,marginLeft:'auto',textAlign:'right',maxWidth:'55%',overflowWrap:'anywhere'}}>{packingStatus}</span>}</div></section>}
     <main id="main" tabIndex={-1}>{!online&&<p role="status">You’re offline. Some features require a connection.</p>}<Outlet context={{setPackingStatus}}/></main>
