@@ -58,26 +58,20 @@ export function LifeDashboard({subject,trips}:{subject:string;trips:MemberTrip[]
  const tripPath=adventure?'/trips/'+encodeURIComponent(adventure.id):'/trips';
  const refresh=()=>{setNow(new Date());setRevision(v=>v+1);calendar.retry();};
  return <main className="shell planner-shell life-dashboard">
-  <JournalHomeBack color="#947044"/>
+  <div className="life-back"><JournalHomeBack color="#947044"/></div>
   <header className="life-heading"><div><small>MY LITTLE LIFE</small><h1>Today, at a glance ♡</h1><p>{now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p></div><button type="button" onClick={refresh} aria-label="Refresh dashboard"><RefreshCw size={18}/></button></header>
-  <div className="life-grid">
-   <Panel title="My next adventure" tone="travel" icon={<Plane size={19}/>} to={tripPath}>
+  <div className="life-grid"><div className="life-column life-column-primary"><Panel title="My next adventure" tone="travel" icon={<Plane size={19}/>} to={tripPath}>
     {adventure?<><Link className="life-trip" to={tripPath}><strong>{adventure.name}</strong><span>{adventure.startDate>today?daysUntil(adventure.startDate,today)+' days to go':'Day '+(daysUntil(today,adventure.startDate)+1)+' of '+(daysUntil(adventure.endDate,adventure.startDate)+1)}</span><small>{formatDate(adventure.startDate)} – {formatDate(adventure.endDate)}</small></Link>{packing.status==='ready'?packing.data&&packing.data.total>0?<Link className="life-packing" to={tripPath+'/lists'}><span>Packed <strong>{packing.data.done}/{packing.data.total}</strong></span><progress aria-label="Packing progress" value={packing.data.done} max={packing.data.total}/></Link>:<p className="life-muted">No packing items yet.</p>:<Status status={packing.status}/>}</>:<p className="life-muted">No upcoming adventures.</p>}
-   </Panel>
-   <Panel title="Today's outfits" tone="closet" icon={<Shirt size={19}/>} to="/planner/closet?tab=calendar">
-    {outfits.status!=='ready'?<Status status={outfits.status}/>:outfits.data.length?outfits.data.map(o=><Link className="life-outfit" key={o.id} to={o.tripId?'/trips/'+encodeURIComponent(o.tripId)+'/lists?closetTab=outfits&outfitId='+encodeURIComponent(o.id.replace(/^trip-plan-/,'')):'/planner/closet?tab=calendar'}><div className="life-garments">{o.pieces.map(p=><Thumbnail key={p.id} src={'/api/closet/items/'+encodeURIComponent(p.id)+'/photo'} label={p.name}/>)}</div><small>{[o.person,o.status==='worn'?'Worn':'Planned',o.tripName].filter(Boolean).join(' · ')}</small></Link>):<p className="life-muted">Nothing planned for today.</p>}
-   </Panel>
-   <Panel title="Upcoming bills" tone="finance" icon={<Wallet size={19}/>} to="/planner/finances">
-    {bills.status!=='ready'?<Status status={bills.status}/>:<><div className="life-bill-total"><strong>{money(bills.data.reduce((sum,b)=>sum+(b.amount_cents??0),0))}</strong><small>Unpaid · next 7 days{bills.data.some(b=>b.amount_cents==null)?' · amounts TBD':''}</small></div>{bills.data.length?bills.data.slice(0,6).map(b=><div className="life-line" key={b.id}><span><strong>{b.name}</strong><small>{b.due_date===today?'Today':formatDate(b.due_date)}{b.person?' · '+b.person:''}</small></span><strong>{b.amount_cents==null?'TBD':money(b.amount_cents)}</strong></div>):<p className="life-muted">No unpaid bills in the next 7 days.</p>}{bills.data.length>6&&<Link className="life-more" to="/planner/finances">View all {bills.data.length} bills →</Link>}</>}
-   </Panel>
-   <Panel title="Currently reading" tone="library" icon={<BookOpen size={19}/>} to="/planner/library">
-    {books.status!=='ready'?<Status status={books.status}/>:books.data.length?<div className="life-books">{books.data.map(b=><Link className="life-book" key={b.id} to="/planner/library"><Thumbnail key={b.cover_url||b.id} src={b.cover_url||''} label={b.title} book/><span><strong>{b.title}</strong><small>{b.author||b.format||'Reading'}</small></span></Link>)}</div>:<p className="life-muted">No books marked as reading.</p>}
-   </Panel>
-   <Panel title="Travel agenda" tone="travel" icon={<CalendarDays size={19}/>} to="/calendar">
+   </Panel><Panel title="Upcoming bills" tone="finance" icon={<Wallet size={19}/>} to="/planner/finances">
+    {bills.status!=='ready'?<Status status={bills.status}/>:<><div className="life-bill-total"><strong>{money(bills.data.reduce((sum,b)=>sum+(b.amount_cents??0),0))}</strong><small>Unpaid · next 7 days{bills.data.some(b=>b.amount_cents==null)?' · amounts TBD':''}</small></div>{bills.data.length?bills.data.slice(0,6).map(b=><div className={'life-line'+(b.due_date===today?' life-due-today':'')} key={b.id}><span><strong>{b.name}</strong><small>{b.due_date===today?'Today':formatDate(b.due_date)}{b.person?' · '+b.person:''}</small></span><strong>{b.amount_cents==null?'TBD':money(b.amount_cents)}</strong></div>):<p className="life-muted">No unpaid bills in the next 7 days.</p>}{bills.data.length>6&&<Link className="life-more" to="/planner/finances">View all {bills.data.length} bills →</Link>}</>}
+   </Panel><Panel title="Travel agenda" tone="travel" icon={<CalendarDays size={19}/>} to="/calendar">
     {calendar.loading?<Status status="loading"/>:!agenda.length&&!calendar.failed?<p className="life-muted">Nothing scheduled today or tomorrow.</p>:null}
     {agenda.slice(0,8).map(a=><Link className="life-line life-agenda-line" key={a.key} to={a.path}><span><strong>{a.title}</strong><small>{a.day===0?'Today':'Tomorrow'} · {a.time||'Anytime'} · {a.detail}</small></span><ChevronRight size={16}/></Link>)}
     {calendar.failed&&<Status status="error"/>}{agenda.length>8&&<Link className="life-more" to="/calendar">View full agenda →</Link>}
-   </Panel>
-  </div>
+   </Panel></div><div className="life-column life-column-secondary"><Panel title="Today's outfits" tone="closet" icon={<Shirt size={19}/>} to="/planner/closet?tab=calendar">
+    {outfits.status!=='ready'?<Status status={outfits.status}/>:outfits.data.length?outfits.data.map(o=><Link className="life-outfit" key={o.id} to={o.tripId?'/trips/'+encodeURIComponent(o.tripId)+'/lists?closetTab=outfits&outfitId='+encodeURIComponent(o.id.replace(/^trip-plan-/,'')):'/planner/closet?tab=calendar'}><div className="life-garments">{o.pieces.map(p=><Thumbnail key={p.id} src={'/api/closet/items/'+encodeURIComponent(p.id)+'/photo'} label={p.name}/>)}</div><small>{[o.person,o.status==='worn'?'Worn':'Planned',o.tripName].filter(Boolean).join(' · ')}</small></Link>):<p className="life-muted life-empty-outfit"><Shirt size={22}/> Nothing planned for today.</p>}
+   </Panel><Panel title="Currently reading" tone="library" icon={<BookOpen size={19}/>} to="/planner/library">
+    {books.status!=='ready'?<Status status={books.status}/>:books.data.length?<div className="life-books">{books.data.map(b=><Link className="life-book" key={b.id} to="/planner/library"><Thumbnail key={b.cover_url||b.id} src={b.cover_url||''} label={b.title} book/><span><strong>{b.title}</strong><small>{b.author||b.format||'Reading'}</small></span></Link>)}</div>:<p className="life-muted">No books marked as reading.</p>}
+   </Panel></div></div>
  </main>;
 }

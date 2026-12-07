@@ -978,3 +978,43 @@ main.shell.planner-shell.scrapbook-home{width:100%;max-width:none;min-width:0;ma
  .scrapbook-home .scrapbook-spread{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr)}
  .scrapbook-home .journal-illustration{height:clamp(38px,16dvh,70px)}
 }
+
+/* Daily scrapbook: independent columns, ticket, ledger and bookshelf. */
+main.shell.planner-shell.life-dashboard{max-width:none;width:100%;padding-inline:10px}
+.life-dashboard .life-back{margin:0 0 4px}
+.life-dashboard .life-heading{padding:9px 12px;margin-bottom:10px;background-color:#fff8df;background-image:radial-gradient(#e9dcb7 1px,transparent 1px);background-size:13px 13px;border-radius:18px}
+.life-dashboard .life-heading h1{margin:2px 0;font-size:clamp(1.3rem,3.2vw,1.9rem)}
+.life-dashboard .life-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.life-dashboard .life-column{display:flex;flex-direction:column;gap:10px;min-width:0}
+.life-dashboard .life-panel{position:relative;gap:7px;padding:12px;border-radius:18px;box-shadow:0 2px 5px #6549560b}
+.life-dashboard .life-panel-heading h2{font:italic 500 1.12rem Georgia,serif}
+.life-dashboard .life-trip{padding:10px 12px;background:#fffaf8;border:1px dashed var(--life-border);border-radius:10px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.life-dashboard .life-trip>strong{grid-column:1/-1;font-size:1.35rem}
+.life-dashboard .life-trip>span{color:var(--life-accent);font-size:1rem}
+.life-dashboard .life-trip>small{text-align:right}
+.life-dashboard .life-packing progress{height:10px}
+.life-dashboard .life-bill-total{padding:8px 10px;background:#e4eee0;border-radius:10px}
+.life-dashboard .life-line{padding:5px 4px;gap:6px}
+.life-dashboard .life-due-today{background:#f9e8df;border-radius:6px;border-top-color:transparent;color:#8c4d3e}
+.life-dashboard .life-due-today small{color:#8c4d3e;font-weight:600}
+.life-dashboard .life-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:12px 8px;align-items:start}
+.life-dashboard .life-book{display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center;min-width:0;font-size:.72rem}
+.life-dashboard .life-book-cover{width:min(100%,85px);aspect-ratio:2/3;box-shadow:2px 3px 3px #79558e26;border-radius:3px 6px 6px 3px}
+.life-dashboard .life-book-cover img{object-fit:contain}
+.life-dashboard .life-book>span:last-child{width:100%;line-height:1.2}
+.life-dashboard .life-book small{font-size:.65rem}
+.life-dashboard .life-empty-outfit{display:flex;align-items:center;gap:8px;padding:6px 0}
+.life-dashboard .life-garments{display:flex;flex-wrap:wrap;justify-content:center;gap:0;padding:8px;background:#f8f3eb;border-radius:12px}
+.life-dashboard .life-garment{width:clamp(55px,20%,100px);max-width:none;border:0;background:transparent;margin-inline:-2px}
+@media(max-width:559px){.life-dashboard .life-column{display:contents}.life-dashboard .life-column-primary>.life-panel:nth-child(1){order:0}.life-dashboard .life-column-secondary>.life-panel:nth-child(1){order:1}.life-dashboard .life-column-primary>.life-panel:nth-child(2){order:2}.life-dashboard .life-column-secondary>.life-panel:nth-child(2){order:3}.life-dashboard .life-column-primary>.life-panel:nth-child(3){order:4}}
+@media(min-width:560px){.life-dashboard .life-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.life-dashboard .life-books{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}}
+@media(min-width:600px) and (orientation:landscape){.life-dashboard .life-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.life-dashboard .life-panel{padding:10px}.life-dashboard .life-books{grid-template-columns:repeat(auto-fit,minmax(86px,1fr))}}
+/* Edge-to-edge open notebook, rounded outer corners and balanced pages. */
+@media(min-width:600px) and (orientation:landscape){
+ main.shell.planner-shell.scrapbook-home{padding:3px;min-height:100dvh;min-height:100svh;max-width:none;width:100%;box-sizing:border-box}
+ .scrapbook-home .scrapbook-spread{box-sizing:border-box;flex:1 0 auto;min-height:calc(100svh - 6px);min-height:calc(100dvh - 6px);padding:5px;border-radius:24px}
+ .scrapbook-home .scrapbook-cover-page,.scrapbook-home .journals-hero{border-radius:19px 4px 4px 19px;box-sizing:border-box}
+ .scrapbook-home .scrapbook-journal-page{border-radius:4px 19px 19px 4px;box-sizing:border-box}
+ .scrapbook-home .journals-tile{border-radius:20px}
+ .scrapbook-home .journals-tile::before{border-radius:15px}
+}
