@@ -1,0 +1,27 @@
+.dashboard.travel-scrapbook{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start;width:100%;max-width:none}
+.travel-scrapbook .dash-summary{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0}
+.travel-scrapbook .dash-section,.travel-scrapbook .dash-hero{min-width:0;margin:0;border:1px solid #e6cbd5;border-radius:18px;padding:14px;background:#fffaf8;box-shadow:0 3px 9px #80516b0a}
+.travel-scrapbook .dash-heading{gap:8px;margin-bottom:10px;align-items:center}
+.travel-scrapbook .dash-heading h2{font-family:Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(19px,2.5vw,25px);color:#94516c;margin:0}
+.travel-scrapbook .dash-heading a{font-size:12px;white-space:nowrap}
+.travel-scrapbook .dash-countdown{order:-1;background:repeating-linear-gradient(90deg,#f9e8ef 0 12px,#f4dce7 12px 24px);padding:12px}
+.travel-scrapbook .dash-paper{background:#fffcf2;border:1px solid #e5d6bc;border-radius:4px;padding:12px;position:relative;text-align:center;box-shadow:0 2px 5px #80604a15}
+.travel-scrapbook .dash-paper:before{content:"";position:absolute;top:-8px;left:calc(50% - 24px);width:48px;height:13px;background:#e9d5aa99;transform:rotate(-3deg)}
+.travel-scrapbook .scrap-eyebrow{font-size:10px;letter-spacing:.15em;color:#93667a}
+.travel-scrapbook .dash-status{display:flex;flex-direction:column-reverse;gap:3px;margin:5px 0 0}
+.travel-scrapbook .dash-status strong{font:italic 26px Georgia,serif;color:#984968}
+.travel-scrapbook .dash-status span{font-size:12px}
+.travel-scrapbook .dash-booking{background:#f9e9ef;border-style:dashed}
+.travel-scrapbook .dash-row{padding:8px 0;gap:8px}
+.travel-scrapbook .dash-row small{font-size:12px;overflow-wrap:anywhere}
+.travel-scrapbook .dash-destinations{display:grid;gap:8px;background:transparent;padding:0}
+.travel-scrapbook .dash-journey-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:10px;border:1px solid #ead4dc;border-radius:10px;background:#fffdf9;min-width:0;text-decoration:none}
+.travel-scrapbook .dash-journey-row:nth-child(even){background:#fcf0f4}
+.travel-scrapbook .dash-date{background:#f2dce6;border-radius:5px;padding:6px;font-size:11px}
+.travel-scrapbook .dash-journey-copy{min-width:0;display:grid;gap:2px}
+.travel-scrapbook .dash-journey-copy small{font-size:12px}
+.travel-scrapbook .scrap-stamp{border:1px dashed #d7a7bb;padding:5px;border-radius:4px;transform:rotate(5deg)}
+.travel-scrapbook .dash-packing{background:#fff5df;border-color:#e8d8b4}
+.travel-scrapbook .dash-signoff{grid-column:1/-1;text-align:center;font:italic 14px Georgia,serif;color:#a8788c;margin:4px}
+@media(min-width:600px) and (orientation:portrait){.dashboard.travel-scrapbook{grid-template-columns:repeat(2,minmax(0,1fr))}.travel-scrapbook .dash-summary{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.travel-scrapbook .dash-journey{grid-column:1/-1}.travel-scrapbook .dash-destinations{grid-template-columns:repeat(2,minmax(0,1fr))}.travel-scrapbook .dash-packing{grid-column:1/-1}}
+@media(min-width:700px) and (orientation:landscape){.dashboard.travel-scrapbook{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;padding:12px;box-sizing:border-box;border:1px solid #e7cdd8;border-radius:20px;background:linear-gradient(90deg,#fff8ed 0%,#fff8ed 49%,#e5cbd7 49.7%,#f6e4eb 50.3%,#fff9fa 51%,#fff9fa 100%)}.travel-scrapbook .dash-summary{grid-column:1;grid-row:span 2;align-self:start}.travel-scrapbook .dash-journey{grid-column:2}.travel-scrapbook .dash-packing{grid-column:2}.travel-scrapbook .dash-schedule{grid-column:1/-1}.travel-scrapbook .dash-destinations{grid-template-columns:repeat(2,minmax(0,1fr))}.travel-scrapbook .dash-journey-row{grid-template-columns:minmax(0,1fr) auto auto}.travel-scrapbook .dash-date{grid-column:1/-1;justify-self:start}}
