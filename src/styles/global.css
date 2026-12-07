@@ -834,3 +834,48 @@ main.shell.planner-shell:has(.finance-shared-header),main.shell.planner-shell.li
 
 .library-shell select.library-quick-status{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;font-size:.8rem;padding:6px 8px;margin:6px 0 0;border:1px solid #d9c7e5;border-radius:8px;background:#f3eaf8;color:#735184;cursor:pointer}.library-detail select.library-quick-status{width:auto}.library-list .library-book{flex-wrap:wrap}.library-list select.library-quick-status{width:auto;max-width:100%}.library-shell select.library-quick-status:disabled{opacity:.65;cursor:wait}
 .library-detail-status select.library-quick-status{margin:0;min-width:0;max-width:100%}
+
+/* Owner-only daily dashboard. The home banner keeps its existing scrapbook styling. */
+.journals-home .journals-dashboard-link{text-decoration:none;cursor:pointer}
+.journals-dashboard-link:focus-visible{outline:2px solid #b18c53;outline-offset:3px}
+.journals-dashboard-hint{display:flex;align-items:center;gap:3px;font-size:.72rem;color:#80633e}
+.life-dashboard{color:#654956;max-width:1060px;margin-inline:auto;padding-bottom:24px}
+.life-dashboard .life-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 12px;background:#fff8df;border:1px solid #eee1bc;border-radius:14px;margin-bottom:10px;color:#80633e}
+.life-heading h1{font:italic 500 clamp(1.45rem,4vw,2rem) Georgia,serif;margin:4px 0;color:inherit}
+.life-heading small{font-size:.7rem;letter-spacing:.12em}
+.life-heading p{font-size:.8rem;margin:0}
+.life-dashboard .life-heading button{width:auto;min-height:36px;padding:7px;background:#fffdf5;color:#80633e;border:1px solid #e5d4ad;border-radius:9px;display:grid;place-items:center}
+.life-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.life-panel{display:grid;gap:8px;padding:12px;border:1px solid var(--life-border);background:var(--life-bg);border-radius:14px;min-width:0}
+.life-travel{--life-border:#efd2dd;--life-bg:#fff8fa;--life-accent:#a3446c}
+.life-closet{--life-border:#d2e2f3;--life-bg:#f5f9fe;--life-accent:#345c87}
+.life-finance{--life-border:#d7e5d6;--life-bg:#f7fbf5;--life-accent:#557758}
+.life-library{--life-border:#e4d5ed;--life-bg:#fcf8ff;--life-accent:#89649f}
+.life-panel a{text-decoration:none;color:inherit}
+.life-panel-heading,.life-panel-heading>span{display:flex;align-items:center;gap:7px;color:var(--life-accent)}
+.life-panel-heading{justify-content:space-between}
+.life-panel-heading h2{margin:0;font-size:1rem;color:inherit}
+.life-trip{display:grid;gap:3px;padding:5px 0}
+.life-trip>strong{font:italic 500 1.25rem Georgia,serif;color:var(--life-accent)}
+.life-trip>span{font-weight:600;font-size:.92rem}
+.life-panel small,.life-muted{display:block;color:var(--life-accent);font-size:.76rem;line-height:1.3;overflow-wrap:anywhere}
+.life-muted{margin:0}
+.life-packing{display:grid;gap:5px;font-size:.8rem}
+.life-packing>span{display:flex;justify-content:space-between}
+.life-packing progress{width:100%;height:8px;accent-color:var(--life-accent)}
+.life-outfit{display:grid;gap:5px;min-width:0}
+.life-garments{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,52px),1fr));gap:4px}
+.life-garment,.life-book-cover{display:grid;place-items:center;background:white;border:1px solid var(--life-border);border-radius:6px;overflow:hidden;color:var(--life-accent)}
+.life-garment{aspect-ratio:1;max-width:78px}
+.life-garment img,.life-book-cover img{display:block;width:100%;height:100%;object-fit:contain}
+.life-bill-total{display:grid;gap:2px;padding:4px 0}
+.life-bill-total>strong{font-size:1.45rem;color:var(--life-accent)}
+.life-line{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--life-border);padding-top:7px;font-size:.83rem}
+.life-line>span,.life-book>span:last-child{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.life-line>strong{white-space:nowrap;font-size:.8rem}
+.life-books{display:grid;gap:8px}
+.life-book{display:flex;align-items:center;gap:9px;font-size:.85rem}
+.life-book-cover{width:44px;aspect-ratio:2/3;flex-shrink:0}
+.life-more{font-size:.78rem;color:var(--life-accent)!important}
+@media(min-width:560px){.life-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.life-panel:last-child{grid-column:1/-1}.life-books{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}}
+@media(max-height:600px){.life-dashboard .life-heading{padding:9px 12px;margin-bottom:7px}.life-panel{padding:9px;gap:6px}.life-grid{gap:7px}.life-panel-heading h2{font-size:.9rem}}
