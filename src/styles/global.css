@@ -1094,3 +1094,93 @@ main.shell.planner-shell.life-dashboard{max-width:none;width:100%;padding-inline
 .scrapbook-home .journals-personal .journals-welcome{flex:0 0 auto;height:auto;min-height:0;padding:12px 8px 16px}
 .home-mini-calendar [aria-current=date]{display:grid;place-items:center;justify-self:center;align-self:center;width:1.65em;height:1.65em;padding:0;box-sizing:border-box;border-radius:50%}
 @media(max-height:440px) and (orientation:landscape){.scrapbook-home .journals-personal .journals-welcome{padding:5px}}
+
+
+/* Match the travel planner's unfolded navigation on the three journals.
+   Keep the full bottom tabs in portrait, desktop browsers and short landscape. */
+@media (display-mode:standalone) and (orientation:landscape) and (min-width:600px) and (min-height:360px) and (pointer:coarse){
+ main.shell.planner-shell:has(.finance-bottom-nav),
+ main.shell.planner-shell.library-shell:has(>nav.library-nav){
+  --journal-rail-width:52px;
+  --journal-rail-gutter:8px;
+  --journal-rail-inset:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px),calc(var(--journal-rail-width) + 2 * var(--journal-rail-gutter)));
+  padding-inline:var(--journal-rail-inset);
+  padding-bottom:max(24px,env(safe-area-inset-bottom,0px));
+  --journal-rail-active:#dcebdc;
+  --journal-rail-color:#55745b;
+  --journal-rail-border:#cbdcc8;
+ }
+ main.shell.planner-shell.library-shell:has(>nav.library-nav){
+  --journal-rail-active:#eee0f4;
+  --journal-rail-color:#735184;
+  --journal-rail-border:#e5d5ed;
+ }
+ main.shell.planner-shell.library-shell.closet-shell:has(>nav.library-nav){
+  --journal-rail-active:#dceafa;
+  --journal-rail-color:#345c87;
+  --journal-rail-border:#bfd5ee;
+ }
+ main.shell.planner-shell .finance-bottom-nav,
+ main.shell.planner-shell.library-shell > nav.library-nav{
+  position:fixed;
+  inset:auto max(var(--journal-rail-gutter),calc((env(safe-area-inset-right,0px) - var(--journal-rail-width)) / 2)) max(12px,env(safe-area-inset-bottom,0px)) auto;
+  width:var(--journal-rail-width);
+  max-width:none;
+  max-height:calc(100dvh - max(72px,env(safe-area-inset-top,0px)) - max(12px,env(safe-area-inset-bottom,0px)));
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:2px;
+  margin:0;
+  padding:3px;
+  border:1px solid var(--journal-rail-border);
+  border-radius:28px;
+  background:var(--surface);
+  box-shadow:0 3px 12px #563b4914;
+  transform:none;
+  overflow-y:auto;
+  z-index:1000;
+  box-sizing:border-box;
+ }
+ main.shell.planner-shell .finance-bottom-nav button,
+ main.shell.planner-shell.library-shell > nav.library-nav button,
+ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[aria-current=page]{
+  display:flex;
+  flex:0 0 44px;
+  width:44px;
+  max-width:100%;
+  min-height:44px;
+  height:44px;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  padding:0;
+  border-radius:50%;
+  font-size:0;
+  line-height:0;
+  overflow:hidden;
+ }
+ main.shell.planner-shell :is(.finance-bottom-nav,.library-nav) button svg{
+  flex-shrink:0;
+  width:22px;
+  height:22px;
+ }
+ main.shell.planner-shell .finance-bottom-nav button[aria-current=page],
+ main.shell.planner-shell.library-shell > nav.library-nav button[aria-current=page],
+ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[aria-current=page]{
+  color:var(--journal-rail-color);
+  background:var(--journal-rail-active);
+ }
+ main.shell.planner-shell :is(.finance-bottom-nav,.library-nav) button:focus-visible{outline-offset:-3px}
+ main.shell.planner-shell .finance-bottom-nav button span{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+ }
+}
