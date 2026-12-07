@@ -1073,7 +1073,7 @@ main.shell.planner-shell.life-dashboard{max-width:none;width:100%;padding-inline
 .home-mini-calendar [aria-current=date]{background:#e9bfd0;border-radius:50%;font-weight:700;color:#70475a}
 .scrapbook-home .journals-personal>.journals-dashboard-hint{align-self:center;text-decoration:none;color:#795f42;display:flex;align-items:center;gap:4px;flex:none}
 @media(min-width:600px) and (orientation:landscape){
- .scrapbook-home .scrapbook-spread{grid-template-columns:minmax(0,2fr) 16px minmax(0,3fr);min-width:0;width:100%;box-sizing:border-box}
+ .scrapbook-home .scrapbook-spread{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);min-width:0;width:100%;box-sizing:border-box}
  .scrapbook-home .scrapbook-cover-page,.scrapbook-home .scrapbook-journal-page,.scrapbook-home .journals-grid,.scrapbook-home .journals-tile{box-sizing:border-box;min-width:0}
  .scrapbook-home .journals-personal{padding:8px;gap:7px}
  .home-snapshot{grid-template-columns:minmax(0,1fr)}
@@ -1088,3 +1088,9 @@ main.shell.planner-shell.life-dashboard{max-width:none;width:100%;padding-inline
  .home-mini-calendar span,.home-mini-calendar small{padding:0}
  .scrapbook-home .journals-personal .journals-welcome{padding:5px}
 }
+
+/* Keep the personal welcome note content-sized at every screen width. */
+.scrapbook-home .journals-personal .journals-welcome-link{flex:0 0 auto;min-height:0}
+.scrapbook-home .journals-personal .journals-welcome{flex:0 0 auto;height:auto;min-height:0;padding:12px 8px 16px}
+.home-mini-calendar [aria-current=date]{display:grid;place-items:center;justify-self:center;align-self:center;width:1.65em;height:1.65em;padding:0;box-sizing:border-box;border-radius:50%}
+@media(max-height:440px) and (orientation:landscape){.scrapbook-home .journals-personal .journals-welcome{padding:5px}}
