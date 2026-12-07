@@ -1,0 +1,37 @@
+.reading-diary .reading-diary-hero{min-height:0;height:auto;padding:12px 16px;background-color:#eee4f4}
+.reading-diary .reading-diary-hero .library-hero-paper{min-height:0;height:auto;padding:10px 30px;transform:none}
+.reading-diary .reading-diary-hero h1{font-size:clamp(1.35rem,4vw,2rem);margin:3px 0}
+.reading-diary .reading-diary-hero p{margin:3px 0}
+.reading-diary .reading-diary-hero .library-hero-book{width:42px;height:36px}
+.reading-diary .library-counts{gap:6px;margin:8px 0}
+.reading-diary .library-counts button{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 3px;min-height:0;background:#f8f1fa;border:1px solid #e1d2e9;font-size:.72rem}
+.reading-diary .library-counts button strong{display:block;font-size:1.15rem}
+.reading-current{padding:8px 0;border-bottom:1px dashed #dfcfe7}
+.reading-current header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.reading-current h2{font:italic 1.2rem Georgia,serif;margin:0;color:#76538c}
+.reading-diary .reading-current header button{background:none;border:0;padding:3px;font-size:.75rem;color:#76538c}
+.reading-current-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.reading-diary .reading-current-card{display:flex;align-items:center;text-align:left;gap:7px;min-width:0;padding:6px;background:#fffaf5;border:1px solid #e3d5e9;border-radius:10px;color:#684979}
+.reading-current-card .library-cover{width:46px;height:68px;flex:none;aspect-ratio:auto}
+.reading-current-card>div:last-child{min-width:0;display:grid;gap:3px}
+.reading-current-card strong,.reading-current-card small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem}
+.reading-current-card small{font-weight:400;font-size:.65rem}
+.reading-current-card progress{width:100%;height:5px;accent-color:#b59ac8}
+.reading-status-tabs{display:flex;gap:4px;overflow-x:auto;padding:3px 0 6px}
+.reading-diary .reading-status-tabs button{flex:none;min-height:30px;padding:4px 8px;font-size:.72rem;background:#fffafd;border:1px solid #dfd0e7;color:#76538c;border-radius:8px}
+.reading-diary .reading-status-tabs button[aria-pressed=true]{background:#e7d7ef;font-weight:600}
+.reading-diary .reading-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.reading-diary .library-book{position:relative;min-width:0}
+.reading-diary .reading-shelf .library-book{padding:4px;background:#fffaf7;border:1px solid #e6dce9;border-radius:9px;display:flex;flex-direction:column;gap:3px}
+.reading-diary .reading-shelf .library-book-open{min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left;flex:1}
+.reading-diary .reading-shelf .library-cover{width:100%;height:auto;aspect-ratio:2/3;overflow:hidden;border-radius:5px}
+.reading-diary .reading-shelf .library-cover img{width:100%;height:100%;object-fit:contain}
+.reading-diary .reading-shelf .library-book-open>div:last-child{min-width:0;width:100%}
+.reading-diary .reading-shelf .library-book-open strong,.reading-diary .reading-shelf .library-book-open small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem}
+.reading-diary .reading-shelf .library-book-open small{font-size:.65rem}
+.reading-diary .reading-heart{position:absolute;top:6px;right:6px;z-index:2;display:grid;place-items:center;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#fffafdeF;border:1px solid #dfd0e7;color:#94618f}
+.reading-diary .library-list .reading-heart{position:static;flex:none}
+.reading-diary .reading-shelf .library-quick-status{width:100%;min-width:0;min-height:24px;padding:2px;font-size:.65rem;border-radius:5px}
+@media(min-width:600px){.reading-diary .reading-shelf{grid-template-columns:repeat(5,minmax(0,1fr))}.reading-current-card .library-cover{width:54px;height:78px}}
+@media(min-width:900px) and (orientation:landscape){.reading-diary .reading-shelf{grid-template-columns:repeat(7,minmax(0,1fr))}.reading-diary .reading-diary-hero{padding:8px 14px}.reading-diary .reading-diary-hero .library-hero-paper{padding:5px 30px}}
+@media(min-width:1250px) and (orientation:landscape){.reading-diary .reading-shelf{grid-template-columns:repeat(8,minmax(0,1fr))}}
