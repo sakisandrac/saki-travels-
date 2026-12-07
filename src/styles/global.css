@@ -1052,3 +1052,39 @@ main.shell.planner-shell.life-dashboard{max-width:none;width:100%;padding-inline
 @media(max-width:559px){.life-dashboard .daily-grid{display:flex;flex-direction:column}.life-dashboard .daily-grid>.life-column{display:flex;width:100%}.life-dashboard .daily-sidebar{order:0}.life-dashboard .life-column-primary{order:1}.life-dashboard .life-column-secondary{order:2}.life-dashboard .daily-calendar{order:2}.life-dashboard .life-panel{order:0!important}}
 @media(min-width:560px) and (orientation:portrait){.life-dashboard .daily-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.life-dashboard .daily-sidebar{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 @media(min-width:600px) and (orientation:landscape), (min-width:1000px){.life-dashboard .daily-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr)}.life-dashboard .daily-sidebar{grid-column:auto;display:flex}.life-dashboard .life-heading{padding:6px}.life-dashboard .life-heading>div{padding:4px 20px}.daily-shortcut svg{height:clamp(30px,8dvh,60px)}}
+
+/* Personal scrapbook cover: useful daily snapshot, no nested links. */
+.scrapbook-home .journals-personal{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:8px;box-sizing:border-box;min-width:0}
+.journals-welcome-link{display:flex;flex-direction:column;align-items:center;gap:5px;color:inherit;text-decoration:none;min-width:0}
+.scrapbook-home .journals-personal .journals-welcome{align-self:stretch;width:auto;box-sizing:border-box;margin:4px 5px;padding:10px 8px}
+.scrapbook-home .journals-personal .journals-welcome h1{font-size:clamp(1.25rem,3vw,2.1rem)}
+.scrapbook-home .journals-personal .journals-clock time{font-size:clamp(1.3rem,3.8dvh,2.2rem)}
+.home-snapshot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+.home-snapshot section{min-width:0;border:1px solid #e6d8b7;border-radius:12px;background:#fffdf4d9;padding:8px;display:flex;flex-direction:column;gap:5px;color:#795f42}
+.home-snapshot h3{font:italic 500 .98rem Georgia,serif;margin:0 0 2px;color:#88674c}
+.home-snapshot a{color:inherit;text-decoration:none;min-width:0}
+.home-countdown a{display:flex;flex-direction:column;gap:4px;font-size:.78rem}
+.home-countdown strong{font:italic 600 1.1rem Georgia,serif;overflow-wrap:anywhere}
+.home-countdown progress{width:100%;height:7px;accent-color:#bd8b9f}
+.home-little-things a{display:flex;justify-content:space-between;gap:4px;font-size:.75rem;padding:3px 0;border-bottom:1px dashed #e7d9c1}
+.home-mini-calendar{grid-column:1/-1}
+.home-mini-calendar>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:2px;font-size:.7rem}
+.home-mini-calendar span,.home-mini-calendar small{padding:2px}
+.home-mini-calendar [aria-current=date]{background:#e9bfd0;border-radius:50%;font-weight:700;color:#70475a}
+.scrapbook-home .journals-personal>.journals-dashboard-hint{align-self:center;text-decoration:none;color:#795f42;display:flex;align-items:center;gap:4px;flex:none}
+@media(min-width:600px) and (orientation:landscape){
+ .scrapbook-home .scrapbook-spread{grid-template-columns:minmax(0,2fr) 16px minmax(0,3fr);min-width:0;width:100%;box-sizing:border-box}
+ .scrapbook-home .scrapbook-cover-page,.scrapbook-home .scrapbook-journal-page,.scrapbook-home .journals-grid,.scrapbook-home .journals-tile{box-sizing:border-box;min-width:0}
+ .scrapbook-home .journals-personal{padding:8px;gap:7px}
+ .home-snapshot{grid-template-columns:minmax(0,1fr)}
+ .home-mini-calendar{grid-column:auto}
+ .home-mini-calendar>div{gap:0}
+}
+@media(max-height:440px) and (orientation:landscape) and (min-width:600px){
+ .scrapbook-home .journals-personal{gap:4px;padding:5px}
+ .home-snapshot{gap:4px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-mini-calendar{grid-column:1/-1}
+ .home-snapshot section{padding:4px;gap:2px}
+ .home-mini-calendar span,.home-mini-calendar small{padding:0}
+ .scrapbook-home .journals-personal .journals-welcome{padding:5px}
+}
