@@ -1,21 +1,22 @@
-import {Shirt,Plane,Wallet,LockKeyhole,BookOpen,ChevronRight,Sparkles} from 'lucide-react';
+import {LockKeyhole,ChevronRight,Sparkles} from 'lucide-react';
+import {JournalIllustration} from './JournalIllustration';
 import {useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
 const journals=[
- {to:'/planner/closet',title:'My Closet',description:'Clothes & little looks',Icon:Shirt,tone:'closet',private:true},
- {to:'/trips',title:'Travel',description:'Trips & adventures',Icon:Plane,tone:'travel',private:false},
- {to:'/planner/finances',title:'Finances',description:'Money & monthly plans',Icon:Wallet,tone:'finance',private:true},
- {to:'/planner/library',title:'My Library',description:'Stories & little obsessions',Icon:BookOpen,tone:'library',private:true}
-];
+ {to:'/planner/closet',title:'My Closet',description:'little looks & pretty things',tone:'closet',private:true},
+ {to:'/trips',title:'Travel',description:'collecting little memories',tone:'travel',private:false},
+ {to:'/planner/finances',title:'Finances',description:'our little fortune',tone:'finance',private:true},
+ {to:'/planner/library',title:'My Library',description:'one more chapter',tone:'library',private:true}
+] as const;
 export function PlannerHome({financeAllowed=false}:{financeAllowed?:boolean}={}){
  const [now,setNow]=useState(()=>new Date());
  useEffect(()=>{const timer=window.setInterval(()=>setNow(new Date()),1000);return()=>window.clearInterval(timer);},[]);
  const hour=now.getHours(),greeting=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
- return <main className="shell planner-shell journals-home">
-  {financeAllowed?<Link to="/planner/dashboard" className="journals-hero journals-dashboard-link" aria-label="Open my private dashboard"><JournalBanner now={now} greeting={greeting}/><span className="journals-dashboard-hint">My dashboard <ChevronRight size={14}/></span></Link>:<section className="journals-hero"><JournalBanner now={now} greeting={greeting}/></section>}
-
-  <h2 className="journals-label">My journals</h2>
-  <div className="journals-grid">{journals.filter(journal=>(journal.tone!=='finance'&&journal.tone!=='library')||financeAllowed).map(({to,title,description,Icon,tone,private:isPrivate})=><Link key={to} to={to} className={'journals-tile journals-'+tone}><div className="journals-tile-top"><span className="journals-tile-icon"><Icon size={24}/></span><ChevronRight size={18}/></div><h2>{title}</h2><p>{description}</p>{isPrivate&&tone!=='closet'&&<small><LockKeyhole size={12}/> Private</small>}</Link>)}</div>
+ return <main className="shell planner-shell journals-home scrapbook-home">
+  <div className="scrapbook-spread"><div className="scrapbook-cover-page">{financeAllowed?<Link to="/planner/dashboard" className="journals-hero journals-dashboard-link" aria-label="Open my private dashboard"><JournalBanner now={now} greeting={greeting}/><span className="journals-dashboard-hint">My dashboard <ChevronRight size={14}/></span></Link>:<section className="journals-hero"><JournalBanner now={now} greeting={greeting}/></section>}</div>
+  <div className="scrapbook-binding" aria-hidden="true">{Array.from({length:8},(_,i)=><span key={i}/>)}</div>
+  <section className="scrapbook-journal-page"><h2 className="journals-label">My journals ♡</h2>
+  <div className="journals-grid">{journals.filter(journal=>(journal.tone!=='finance'&&journal.tone!=='library')||financeAllowed).map(({to,title,description,tone,private:isPrivate})=><Link key={to} to={to} className={'journals-tile journals-'+tone}><JournalIllustration tone={tone}/><h2>{title}</h2><p>{description}</p>{isPrivate&&tone!=='closet'&&<small><LockKeyhole size={12}/> Private</small>}</Link>)}</div></section></div>
  </main>;
 }
 
