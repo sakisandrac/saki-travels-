@@ -2,7 +2,7 @@ import './travel-scrapbook.css';
 import {PageHeading} from '../../../components/ui/PageHeading';
 import {useEffect,useState} from 'react';
 import {Link} from 'react-router-dom';
-import {Ticket,MapPin,ChevronRight,Home} from 'lucide-react';
+import {Ticket,MapPin,ChevronRight,Home,Luggage,CalendarDays,Folder} from 'lucide-react';
 import {Progress} from '../../../components/ui/Progress';
 import {localDate,formatDate,daysUntil} from '../../../lib/dates';
 import {checklistApi} from '../../checklists/api';
@@ -33,7 +33,7 @@ export function DashboardPage({trip,destinations=[],subject='',demoItems}:{trip:
  const rows=agendaEntries({trip:{id:trip.id,name:trip.name} as Parameters<typeof agendaEntries>[0]['trip'],bookings:bookings.result.status==='ready'?bookings.result.data:[],plans:plans.result.status==='ready'?plans.result.data:[]},now);
  const nextLater=next&&agendaDay(next.startDate,next.startZone,now)<0?next:undefined;
  const packed=(items??[]).filter(i=>i.kind==='packing');
- const packingSection=<section className="dash-section dash-packing"><div className="dash-heading"><h2>{phase==='before'?'Getting ready':'Packing & tasks'}</h2><Link to={demo?"/lists":"/trips/"+trip.id+"/lists"}>View lists →</Link></div>{items?<><Progress label="Packed items" completed={packed.filter(i=>i.done).length} total={packed.length}/>{progress('tasks')}</>:<SectionStatus status={packing.result.status==='error'?'error':'loading'} retry={packing.retry}/>}</section>;
+ const packingSection=<section className="dash-section dash-packing"><div className="dash-heading"><Luggage size={22}/><h2>{phase==='before'?'Getting ready':'Packing & tasks'}</h2><Link to={demo?"/lists":"/trips/"+trip.id+"/lists"}>View lists →</Link></div>{items?<div className="scrap-progress"><Progress label="Packed items" completed={packed.filter(i=>i.done).length} total={packed.length}/>{progress('tasks')}</div>:<SectionStatus status={packing.result.status==='error'?'error':'loading'} retry={packing.retry}/>}</section>;
  return <><PageHeading title="Trip overview" icon={Home}/><div className="dashboard travel-scrapbook">
  {!demo&&[0,1].map(day=>{const entries=rows.filter(r=>r.day===day);return entries.length?<section className="dash-section dash-schedule" key={day}><div className="dash-heading"><h2>{day===0?"Today's schedule":"Tomorrow"}</h2><Link to={'/trips/'+trip.id+'/calendar'}>Calendar →</Link></div><div className="dash-list">{entries.map(e=><Link className="dash-row" key={e.key} to={e.path}><span className="dash-icon">{e.booking?<Ticket size={20}/>:<MapPin size={20}/>}</span><span><strong>{e.title}</strong><small>{e.time||'Anytime'} · {e.detail}</small></span><ChevronRight size={16}/></Link>)}</div></section>:null;})}
  {!demo&&plans.result.status!=='ready'&&<SectionStatus status={plans.result.status} retry={plans.retry}/>}
@@ -43,6 +43,6 @@ export function DashboardPage({trip,destinations=[],subject='',demoItems}:{trip:
  {phase==='during'&&<progress aria-label="Trip progress" value={day} max={totalDays}/>}</div></section></div>
  {(<section className="dash-section dash-journey"><div className="dash-heading"><h2>Our journey ♡</h2><Link to={demo?"/explore":"/trips/"+trip.id+"/explore"}>Explore →</Link></div><div className="dash-destinations">{trip.destinations.map(d=><Link className="dash-journey-row" key={d.id} to={(demo?'':'/trips/'+trip.id)+'/explore/'+d.id}><span className="dash-date">{formatDate(d.arrivalDate)}</span><span className="dash-journey-copy"><strong>{d.city}</strong><small>{d.id===current?.id?'Currently here':d.country}</small></span><span className="scrap-stamp" aria-hidden="true">{d.flag}</span><ChevronRight size={16}/></Link>)}</div>{!trip.destinations.length&&<Link to={demo?"/trips":"/trips/"+trip.id+"/manage"}>Add destinations</Link>}</section>)}
  {phase!=='after'&&packingSection}
- <p className="dash-signoff">collecting little memories ♡</p>
+ <nav className="scrap-quick" aria-label="Quick access">{[{label:"Itinerary",path:"calendar",Icon:CalendarDays},{label:"Bookings",path:"bookings",Icon:Ticket},{label:"Packing",path:"lists",Icon:Luggage},{label:"Documents",path:"documents",Icon:Folder}].map(({label,path,Icon})=><Link key={path} to={(demo?"":"/trips/"+trip.id)+"/"+path}><Icon size={23}/><span>{label}</span></Link>)}</nav><p className="dash-signoff">collecting little memories ♡</p>
  {demo&&<p className="preview-note">Demo · live bookings and itinerary are not connected.</p>}</div></>;
 }
