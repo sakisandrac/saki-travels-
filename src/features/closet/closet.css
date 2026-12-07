@@ -238,3 +238,44 @@ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[ari
  .closet-outfits .lookbook-board,.closet-outfits .lookbook-card .outfit-look-cover>img{aspect-ratio:5/4}
  .closet-shell .closet-outfits .lookbook-card{padding:5px;gap:3px}
 }
+
+/* Inventory-only journal gallery; keep outfit and calendar layouts unchanged. */
+.closet-gallery-home.library-shell .library-hero{min-height:0;height:auto;padding:10px 14px;margin-bottom:8px;background:repeating-linear-gradient(90deg,#dceafa 0 8px,#edf4fb 8px 16px)}
+.closet-gallery-home .library-hero-paper{min-height:0;height:auto;padding:8px 18px}
+.closet-gallery-home .library-hero h1{font-family:Georgia,serif;font-style:italic;font-size:clamp(1.3rem,3vw,1.9rem);margin:2px 0}
+.closet-gallery-home .library-hero p{margin:2px 0;font-size:.78rem}
+.closet-gallery-layout,.closet-gallery-content,.closet-gallery-sidebar{min-width:0}
+.closet-gallery-layout{display:grid;gap:8px}
+.closet-gallery-sidebar{display:grid;gap:6px;align-content:start}
+.closet-gallery-heading{display:flex;justify-content:space-between;align-items:center;color:#345c87;font-family:Georgia,serif;font-style:italic}
+.closet-gallery-heading small{font:normal .72rem system-ui}
+.closet-category-strip{display:flex;gap:5px;overflow-x:auto;padding:2px 0;scrollbar-width:thin}
+.closet-gallery-home .closet-category-strip button,.closet-gallery-home .closet-density button{flex:none;min-height:30px;padding:4px 9px;border:1px solid #c4d8eb;border-radius:9px;background:#f8fbff;color:#345c87;font-size:.75rem;white-space:nowrap}
+.closet-gallery-home .closet-category-strip button[aria-pressed=true],.closet-gallery-home .closet-density button[aria-pressed=true]{background:#dceafa;border-color:#7da4c8;font-weight:600}
+.closet-density{display:flex;gap:5px}
+.closet-gallery-home .closet-search-row{margin-bottom:7px}
+.closet-gallery-home .closet-search-row .library-search-field{min-height:36px}
+.closet-gallery-home .closet-grid.closet-density-compact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.closet-gallery-home .closet-density-compact .closet-item{padding:5px;gap:2px;border-radius:12px;background:#fffcfa;min-width:0}
+.closet-gallery-home .closet-density-compact .library-book-open{display:flex;flex-direction:column;gap:3px;padding:0;min-height:0;width:100%;text-align:left;background:transparent;border:0}
+.closet-gallery-home .closet-density-compact .library-cover{width:100%;height:auto;aspect-ratio:5/4;min-height:0;border-radius:7px;background:#f7f4ef;overflow:hidden}
+.closet-gallery-home .closet-density-compact .library-cover img{background:transparent;mix-blend-mode:multiply}
+.closet-gallery-home .closet-density-compact .closet-item strong{font-size:.75rem;line-height:1.25;width:100%;min-width:0;white-space:nowrap}
+.closet-gallery-home .closet-item strong span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.closet-gallery-home .closet-item strong svg{flex:none}
+.closet-gallery-home .closet-density-compact .closet-card-actions{flex-wrap:nowrap;gap:2px}
+.closet-gallery-home .closet-density-compact .closet-card-actions small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.65rem}
+.closet-gallery-home .closet-density-compact .closet-card-actions button{min-width:28px;min-height:28px;padding:3px}
+@media(min-width:600px){.closet-gallery-home .closet-grid.closet-density-compact{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:800px) and (orientation:portrait){.closet-gallery-home .closet-grid.closet-density-compact{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:850px) and (orientation:landscape){
+.closet-gallery-layout{grid-template-columns:minmax(130px,16%) minmax(0,1fr);align-items:start}
+.closet-gallery-sidebar{background:#f0f5fb;border:1px solid #c4d8eb;border-radius:12px;padding:9px}
+.closet-gallery-heading{display:grid;gap:4px}
+.closet-category-strip{display:grid;overflow:visible}
+.closet-gallery-home .closet-category-strip button{text-align:left}
+.closet-density{flex-wrap:wrap}
+.closet-gallery-home .closet-grid.closet-density-compact{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(min-width:1150px) and (orientation:landscape){.closet-gallery-home .closet-grid.closet-density-compact{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-height:600px){.closet-gallery-home .closet-density-compact .library-cover{aspect-ratio:3/2}}
