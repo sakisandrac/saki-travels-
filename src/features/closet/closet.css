@@ -227,3 +227,14 @@ main.shell.planner-shell.library-shell.closet-shell > nav.library-nav button[ari
 .closet-outfits .lookbook-tags{margin:0;padding:0;min-width:0}
 .closet-outfits .lookbook-tags summary{font-size:.72rem;color:#8b6874;cursor:pointer}
 .closet-outfits .lookbook-tags .outfit-look-tags{margin-top:4px}
+
+/* Compact lookbook cards for short mobile and foldable viewports. */
+.closet-shell .closet-outfits .outfit-look-grid{gap:8px}
+.closet-shell .closet-outfits .lookbook-card{padding:6px;gap:4px}
+.closet-outfits .lookbook-board,.closet-outfits .lookbook-card .outfit-look-cover>img{aspect-ratio:1/1}
+.closet-outfits .lookbook-trip-note{gap:0}
+.closet-outfits .lookbook-tags summary{line-height:1.2;padding:2px 0}
+@media(max-height:600px){
+ .closet-outfits .lookbook-board,.closet-outfits .lookbook-card .outfit-look-cover>img{aspect-ratio:5/4}
+ .closet-shell .closet-outfits .lookbook-card{padding:5px;gap:3px}
+}
