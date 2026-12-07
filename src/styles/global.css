@@ -410,8 +410,8 @@ summary { cursor:pointer; color:var(--rose); padding:10px 0; }
  .shell:has(> :is(.trip-navigation,.hub-navigation)){
   --trip-rail-width:52px;
   --trip-rail-gutter:8px;
-  --trip-content-inset:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px),calc(var(--trip-rail-width) + 2 * var(--trip-rail-gutter)));
-  padding-inline:var(--trip-content-inset);
+  --unfolded-rail-width:var(--trip-rail-width);
+  --unfolded-rail-gutter:var(--trip-rail-gutter);
  }
  .shell:has(> :is(.trip-navigation,.hub-navigation))>main{
   padding-bottom:max(24px,env(safe-area-inset-bottom,0px));
@@ -1103,8 +1103,8 @@ main.shell.planner-shell.life-dashboard{max-width:none;width:100%;padding-inline
  main.shell.planner-shell.library-shell:has(>nav.library-nav){
   --journal-rail-width:52px;
   --journal-rail-gutter:8px;
-  --journal-rail-inset:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px),calc(var(--journal-rail-width) + 2 * var(--journal-rail-gutter)));
-  padding-inline:var(--journal-rail-inset);
+  --unfolded-rail-width:var(--journal-rail-width);
+  --unfolded-rail-gutter:var(--journal-rail-gutter);
   padding-bottom:max(24px,env(safe-area-inset-bottom,0px));
   --journal-rail-active:#dcebdc;
   --journal-rail-color:#55745b;
@@ -1182,5 +1182,31 @@ main.shell.planner-shell.life-dashboard{max-width:none;width:100%;padding-inline
   overflow:hidden;
   clip-path:inset(50%);
   white-space:nowrap;
+ }
+}
+
+/* Shared unfolded journal geometry: reserve the rail only on its own side.
+   The rail may sit inside the right safe area, so do not count it twice. */
+@media (display-mode:standalone) and (orientation:landscape) and (min-width:600px) and (min-height:360px) and (pointer:coarse){
+ .shell:has(> :is(.trip-navigation,.hub-navigation)),
+ main.shell.planner-shell:has(.finance-bottom-nav),
+ main.shell.planner-shell.library-shell:has(>nav.library-nav){
+  --unfolded-rail-right:max(var(--unfolded-rail-gutter),calc((env(safe-area-inset-right,0px) - var(--unfolded-rail-width)) / 2));
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(env(safe-area-inset-right,0px),calc(var(--unfolded-rail-right) + var(--unfolded-rail-width) + 12px));
+  padding-top:max(8px,env(safe-area-inset-top,0px));
+ }
+ /* Travel's inner main and masthead already have their own portrait gutters. */
+ .shell:has(> :is(.trip-navigation,.hub-navigation))>main{
+  padding-inline:0;
+ }
+ .shell:has(> :is(.trip-navigation,.hub-navigation))> :is(.journal-home-link,.journal-back-link,.workspace-banner){
+  margin-inline:0;
+ }
+ .shell:has(> :is(.trip-navigation,.hub-navigation))> :is(.journal-home-link,.journal-back-link){
+  margin-top:0;
  }
 }
