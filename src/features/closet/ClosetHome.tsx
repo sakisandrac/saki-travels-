@@ -27,7 +27,7 @@ export function ClosetHome(){
  const [detail,setDetail]=useState<Item|null>(null);
  function open(item:Item){void load();setPhoto(null);setRemovePhoto(false);setEdit(item);}
  const [importOpen,setImportOpen]=useState(false);
- const [tab,setTab]=useState<'closet'|'outfits'|'calendar'>('closet');
+ const [tab,setTab]=useState<'closet'|'outfits'|'calendar'>(()=>new URLSearchParams(window.location.search).get('tab')==='calendar'?'calendar':'closet');
  const [filtersOpen,setFiltersOpen]=useState(false);
  const activeFilters=Number(category!=='all')+Object.values(facets).reduce((n,v)=>n+v.length,0)+Number(sort!=='recent')+Number(favorites);
  function resetFilters(){setCategory('all');setFacets(emptyFacets());setSort('recent');setFavorites(false);}
