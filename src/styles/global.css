@@ -1088,3 +1088,9 @@ main.shell.planner-shell.life-dashboard{max-width:none;width:100%;padding-inline
  .home-mini-calendar span,.home-mini-calendar small{padding:0}
  .scrapbook-home .journals-personal .journals-welcome{padding:5px}
 }
+
+/* Keep the personal welcome note content-sized at every screen width. */
+.scrapbook-home .journals-personal .journals-welcome-link{flex:0 0 auto;min-height:0}
+.scrapbook-home .journals-personal .journals-welcome{flex:0 0 auto;height:auto;min-height:0;padding:12px 8px 16px}
+.home-mini-calendar [aria-current=date]{display:grid;place-items:center;justify-self:center;align-self:center;width:1.65em;height:1.65em;padding:0;box-sizing:border-box;border-radius:50%}
+@media(max-height:440px) and (orientation:landscape){.scrapbook-home .journals-personal .journals-welcome{padding:5px}}
