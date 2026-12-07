@@ -881,7 +881,7 @@ main.shell.planner-shell:has(.finance-shared-header),main.shell.planner-shell.li
 @media(max-height:600px){.life-dashboard .life-heading{padding:9px 12px;margin-bottom:7px}.life-panel{padding:9px;gap:6px}.life-grid{gap:7px}.life-panel-heading h2{font-size:.9rem}}
 
 /* Illustrated journal covers; responsive scrapbook spread stays in document flow. */
-main.shell.planner-shell.scrapbook-home{max-width:1100px;margin-inline:auto;padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}
+main.shell.planner-shell.scrapbook-home{width:100%;max-width:none;min-width:0;margin-inline:auto;padding-inline:12px;box-sizing:border-box}
 .scrapbook-home .scrapbook-spread{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
 .scrapbook-home .scrapbook-cover-page,.scrapbook-home .scrapbook-journal-page{min-width:0}
 .scrapbook-home .scrapbook-binding{display:none}
@@ -943,4 +943,38 @@ main.shell.planner-shell.scrapbook-home{max-width:1100px;margin-inline:auto;padd
  .scrapbook-home .journals-tile small{font-size:.58rem;padding-top:1px}
  .scrapbook-home .journals-hero{gap:5px;padding:8px}
  .scrapbook-home .journals-welcome{padding:10px 5px 12px}
+}
+
+/* Full-width homepage: match the other journals instead of reserving a
+   permanent side gutter for the Duo's floating system controls. */
+.scrapbook-home .scrapbook-spread{width:100%}
+.scrapbook-home .scrapbook-cover-page,.scrapbook-home .scrapbook-journal-page{width:100%;min-width:0}
+.scrapbook-home .journals-hero,.scrapbook-home .journals-grid{width:100%}
+.scrapbook-home .journals-dashboard-hint{background:#efdfb8;border-radius:7px;padding:5px 12px}
+/* Fill the usable viewport in landscape without locking the page height:
+   larger text and unusually short viewports can still scroll naturally. */
+@media(min-width:600px) and (orientation:landscape), (min-width:1000px) and (orientation:landscape){
+ main.shell.planner-shell.scrapbook-home{
+  --scrapbook-top:max(8px,env(safe-area-inset-top,0px));
+  --scrapbook-bottom:max(8px,env(safe-area-inset-bottom,0px));
+  padding:var(--scrapbook-top) 8px var(--scrapbook-bottom);
+  min-height:100dvh;display:flex;flex-direction:column;
+ }
+ .scrapbook-home .scrapbook-spread{
+  flex:1 0 auto;min-height:calc(100dvh - var(--scrapbook-top) - var(--scrapbook-bottom));
+  grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);align-items:stretch;
+ }
+ .scrapbook-home .scrapbook-cover-page{align-self:stretch}
+ .scrapbook-home .scrapbook-journal-page{display:flex;flex-direction:column;min-height:0;gap:6px}
+ .scrapbook-home .journals-label{margin:0;flex:none}
+ .scrapbook-home .journals-grid{flex:1;grid-auto-rows:1fr;align-content:stretch;min-height:0}
+ .scrapbook-home .journals-tile{justify-content:center;min-height:0}
+ .scrapbook-home .journals-tile small{margin-top:0}
+ .scrapbook-home .journal-illustration{height:clamp(52px,22dvh,180px);max-width:280px}
+ .scrapbook-home .journals-clock time{font-size:clamp(1.5rem,5dvh,3.2rem)}
+ .scrapbook-home .journals-welcome h1{font-size:clamp(1.5rem,4vw,3rem)}
+}
+@media(max-height:440px) and (min-width:600px) and (orientation:landscape){
+ .scrapbook-home .scrapbook-spread{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr)}
+ .scrapbook-home .journal-illustration{height:clamp(38px,16dvh,70px)}
 }
