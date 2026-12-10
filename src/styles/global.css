@@ -1210,3 +1210,51 @@ main.shell.planner-shell.life-dashboard{max-width:none;width:100%;padding-inline
   margin-top:0;
  }
 }
+
+
+/* Keep the dashboard's illustrated shortcuts centered and reserve their
+   fixed footprint so the last dashboard card can scroll above the bar. */
+@media (min-width:600px) and (orientation:landscape){
+ main.shell.planner-shell.life-dashboard{
+  --daily-nav-card-height:58px;
+  --daily-nav-bottom:max(8px,env(safe-area-inset-bottom,0px));
+  --daily-nav-height:calc(var(--daily-nav-card-height) + 12px + var(--daily-nav-bottom));
+  padding-bottom:calc(var(--daily-nav-height) + 16px);
+ }
+ main.shell.planner-shell.life-dashboard > nav.daily-shortcuts{
+  position:fixed;
+  inset:auto 0 0;
+  width:100%;
+  max-width:none;
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,160px));
+  justify-content:center;
+  justify-items:stretch;
+  align-items:center;
+  gap:8px;
+  margin:0;
+  padding:6px max(12px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)) var(--daily-nav-bottom);
+  border:0;
+  border-top:1px solid var(--border);
+  border-radius:0;
+  background:var(--surface);
+  z-index:1000;
+ }
+ main.shell.planner-shell.life-dashboard > nav.daily-shortcuts > a.daily-shortcut{
+  width:100%;
+  max-width:none;
+  height:var(--daily-nav-card-height);
+  min-height:0;
+  box-sizing:border-box;
+  padding:4px 6px;
+  gap:2px;
+  font-size:.85rem;
+  line-height:1.1;
+ }
+ main.shell.planner-shell.life-dashboard > nav.daily-shortcuts > a.daily-shortcut svg{
+  width:100%;
+  height:30px;
+  flex-shrink:0;
+ }
+}
