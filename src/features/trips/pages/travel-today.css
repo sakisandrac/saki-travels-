@@ -1,0 +1,15 @@
+.travel-today{display:grid;gap:12px;min-width:0}
+.travel-today .dash-section{margin:0 0 10px;padding:12px;min-width:0;overflow-wrap:anywhere}
+.travel-today h2{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+.travel-today p{margin:6px 0}
+.today-intro,.today-next{background:#f5e9c7;color:#594b30;border-radius:14px}
+.today-intro progress{display:block;width:100%;accent-color:#a58b4c;margin:8px 0}
+.today-columns{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.today-columns>div{min-width:0}
+.today-actions,.today-shortcuts,.today-switch{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.today-actions a,.today-actions button,.today-shortcuts a,.today-switch button{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid #d9cba8;border-radius:8px;background:#fffaf0;color:#665431;font:inherit;font-size:.85rem;text-decoration:none}
+.today-activity{border-bottom:1px solid #e8e0cf;padding-bottom:8px;margin-bottom:8px}
+.today-activity .dash-row{margin-bottom:4px}
+.today-switch{margin-bottom:12px}
+.today-switch input{max-width:100%}
+@media (min-width:720px),(orientation:landscape) and (min-width:560px){.today-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
