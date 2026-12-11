@@ -13,3 +13,16 @@
 .today-switch{margin-bottom:12px}
 .today-switch input{max-width:100%}
 @media (min-width:720px),(orientation:landscape) and (min-width:560px){.today-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* Today owns its inner grid; do not nest it inside a single scrapbook page. */
+.dashboard.travel-scrapbook:has(>.travel-today){grid-template-columns:minmax(0,1fr);background:none;border:0;padding:0;gap:0}
+.dashboard.travel-scrapbook>.travel-today{grid-column:1/-1;width:100%;min-width:0}
+.travel-today .today-intro,.travel-today .today-next{background:#f9e9ef;color:#70465a}
+.travel-today .today-intro progress{accent-color:#b76b8a}
+.today-actions a,.today-actions button,.today-shortcuts a,.today-switch button{background:#fff8fb;border-color:#e3c4d2;color:#984968}
+.today-switch button[aria-pressed="true"]{background:#f2dce6;border-color:#d4a1b6}
+.travel-today nav.today-shortcuts{position:static;inset:auto;transform:none;width:auto;max-width:none;box-shadow:none;background:transparent;padding:0;margin:0;z-index:auto}
+@media (orientation:landscape) and (min-width:560px){
+.travel-today nav.today-shortcuts{display:none}
+.travel-today .today-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+}
